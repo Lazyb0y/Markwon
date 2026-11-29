@@ -2,14 +2,11 @@ apply plugin: 'com.android.library'
 
 android {
 
-    compileSdkVersion config['compile-sdk']
-    buildToolsVersion config['build-tools']
+    namespace = 'io.noties.markwon.test'
+    compileSdk = config['compile-sdk']
 
     defaultConfig {
-        minSdkVersion config['min-sdk']
-        targetSdkVersion config['target-sdk']
-        versionCode 1
-        versionName version
+        minSdk = config['min-sdk']
     }
 }
 
