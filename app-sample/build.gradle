@@ -50,6 +50,13 @@ android {
         }
     }
 
+    // AllSamples runs every sample under Robolectric, and samples use app resources and assets
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
+
     // do not sign in CI
     if (!project.hasProperty('CI')) {
         signingConfigs {
