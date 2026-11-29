@@ -123,6 +123,9 @@ dependencies {
         kapt it['prism4j-bundler']
     }
 
+    // the sample is written in Kotlin; gradle.properties turns off the automatic kotlin-stdlib dependency
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+
     implementation project(':markwon-core')
     implementation project(':markwon-editor')
     implementation project(':markwon-ext-latex')
