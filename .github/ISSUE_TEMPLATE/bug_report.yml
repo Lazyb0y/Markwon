@@ -1,0 +1,97 @@
+name: Bug report
+description: Report something in Markwon that doesn't work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Search existing issues first. Don't include personal information, passwords or other secrets, and report security problems privately through the Security tab, never in an issue.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: markdown
+    attributes:
+      label: Markdown that shows the problem
+      description: The smallest input that reproduces it, if the problem depends on the input.
+      render: markdown
+  - type: textarea
+    id: setup
+    attributes:
+      label: How Markwon is set up
+      description: The code that builds your Markwon instance, with its plugins, and how the text is set on the view.
+      placeholder: |
+        Markwon.builder(context)
+            .usePlugin(TablePlugin.create(context))
+            .build()
+            .setMarkdown(textView, markdown)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Markwon version
+      placeholder: 4.6.2
+    validations:
+      required: true
+  - type: dropdown
+    id: modules
+    attributes:
+      label: Modules
+      description: The Markwon modules involved.
+      multiple: true
+      options:
+        - markwon-core
+        - markwon-editor
+        - markwon-ext-latex
+        - markwon-ext-strikethrough
+        - markwon-ext-tables
+        - markwon-ext-tasklist
+        - markwon-html
+        - markwon-image
+        - markwon-image-coil
+        - markwon-image-glide
+        - markwon-image-picasso
+        - markwon-inline-parser
+        - markwon-linkify
+        - markwon-recycler
+        - markwon-recycler-table
+        - markwon-simple-ext
+        - markwon-syntax-highlight
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+      description: Settings > About phone > Android version, or the emulator's API level.
+      placeholder: Android 16
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: The manufacturer and model, or "emulator".
+      placeholder: Google Pixel 9
+    validations:
+      required: true
+  - type: textarea
+    id: stacktrace
+    attributes:
+      label: Stack trace
+      description: Optional. For a crash, the full stack trace from Logcat.
+      render: text
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional information
+      description: Optional. Screenshots or screen recordings. Review them first and remove anything personal.

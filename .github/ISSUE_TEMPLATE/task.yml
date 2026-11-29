@@ -1,0 +1,47 @@
+name: Task
+description: Plan a piece of work, with its scope, acceptance criteria and compatibility.
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: What the task achieves, and why.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: The modules and what's included, and what's deliberately left out.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: The checks that show the task is done.
+      placeholder: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Optional. Issues or decisions the task waits for.
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility
+      description: Optional. Public API or rendering changes for existing users, and how they're handled.
+  - type: textarea
+    id: testing
+    attributes:
+      label: Testing
+      description: Optional. The tests to add or run, and the devices or emulators to check on.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional.
