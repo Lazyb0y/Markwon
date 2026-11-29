@@ -11,17 +11,23 @@ def gitSha = { ->
 
 android {
 
-    compileSdkVersion config['compile-sdk']
-    buildToolsVersion config['build-tools']
+    namespace = 'io.noties.markwon.app'
+    compileSdk = config['compile-sdk']
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    androidResources {
+        localeFilters += ['en']
+    }
 
     defaultConfig {
-        applicationId 'io.noties.markwon.app'
-        minSdkVersion 23
-        targetSdkVersion config['target-sdk']
-        versionCode 1
-        versionName version
-
-        resConfig 'en'
+        applicationId = 'io.noties.markwon.app'
+        minSdk = 23
+        targetSdk = config['target-sdk']
+        versionCode = 1
+        versionName = version
 
         buildConfigField 'String', 'GIT_SHA', "\"${gitSha()}\""
         buildConfigField 'String', 'GIT_REPOSITORY', '"https://github.com/noties/Markwon"'
@@ -33,14 +39,9 @@ android {
         ]
     }
 
-    dexOptions {
-        preDexLibraries true
-        javaMaxHeapSize '5g'
-    }
-
     compileOptions {
-        targetCompatibility JavaVersion.VERSION_1_8
-        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_1_8
     }
 
     kotlinOptions {
