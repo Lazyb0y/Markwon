@@ -41,11 +41,8 @@
                     android:host="noties.io"
                     android:scheme="https" />
 
+                <!-- covers /Markwon/app/sample/ID and /Markwon/app/search, which Deeplink.kt parses -->
                 <data android:pathPrefix="/Markwon/app"/>
-
-                <data android:pathPattern="sample/.*" />
-                <data android:pathPattern="search" />
-
             </intent-filter>
         </activity>
 
