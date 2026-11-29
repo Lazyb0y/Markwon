@@ -36,18 +36,19 @@ jobs:
       # The init script resolves Maven Central artifacts from Google's mirror, because Maven Central
       # rate-limits GitHub's runners. -PCI skips the sample app's signing config, which needs keystore
       # passwords that aren't in the repository.
-      - name: Build and test
-        run: ./gradlew --init-script .github/gradle/maven-central-mirror.init.gradle assembleDebug testDebugUnitTest -PCI
+      - name: Build, test and lint
+        run: ./gradlew --init-script .github/gradle/maven-central-mirror.init.gradle assembleDebug testDebugUnitTest lintDebug -PCI
 
-      # When the build fails, keeps every module's unit test reports for two weeks. Each attempt gets its
-      # own name, because a re-run is the same run.
-      - name: Upload test reports
+      # When the build fails, keeps every module's unit test and lint reports for two weeks. Each attempt
+      # gets its own name, because a re-run is the same run.
+      - name: Upload reports
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: test-reports-attempt-${{ github.run_attempt }}
+          name: reports-attempt-${{ github.run_attempt }}
           path: |
             */build/reports/tests/testDebugUnitTest/
             */build/test-results/testDebugUnitTest/
+            */build/reports/lint-results-debug.html
           if-no-files-found: ignore
           retention-days: 14
