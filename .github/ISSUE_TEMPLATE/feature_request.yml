@@ -1,0 +1,50 @@
+name: Feature request
+description: Suggest a new feature or an improvement.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Search existing issues first; the idea may already be there.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How should it work?
+      description: For new Markdown syntax or rendering, include an example input and how it should look.
+    validations:
+      required: true
+  - type: dropdown
+    id: modules
+    attributes:
+      label: Modules
+      description: Optional. The Markwon modules it concerns, if you know.
+      multiple: true
+      options:
+        - markwon-core
+        - markwon-editor
+        - markwon-ext-latex
+        - markwon-ext-strikethrough
+        - markwon-ext-tables
+        - markwon-ext-tasklist
+        - markwon-html
+        - markwon-image
+        - markwon-image-coil
+        - markwon-image-glide
+        - markwon-image-picasso
+        - markwon-inline-parser
+        - markwon-linkify
+        - markwon-recycler
+        - markwon-recycler-table
+        - markwon-simple-ext
+        - markwon-syntax-highlight
+        - A new module
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Existing alternatives
+      description: Optional. How do you handle this today, for example with a custom plugin or another library?

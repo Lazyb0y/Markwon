@@ -1,0 +1,7 @@
+# Blank issues stay available for the maintainer's own notes, which fit none of the forms. Private vulnerability
+# reporting is on, so GitHub adds a "Report a security vulnerability" link to the issue chooser by itself.
+blank_issues_enabled: true
+contact_links:
+  - name: Markwon documentation
+    url: https://noties.io/Markwon/
+    about: How to set up Markwon and its plugins.
