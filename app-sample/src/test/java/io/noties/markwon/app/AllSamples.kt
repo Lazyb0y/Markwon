@@ -29,7 +29,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(org.robolectric.ParameterizedRobolectricTestRunner::class)
-@Config(manifest = "src/main/AndroidManifest.xml", sdk = [Build.VERSION_CODES.O])
+@Config(sdk = [Build.VERSION_CODES.O])
 class AllSamples(private val sample: Sample) {
 
     @Test
@@ -105,7 +105,7 @@ class AllSamples(private val sample: Sample) {
             textView.apply {
                 `when`(text)
                         .thenReturn(SpannableString(""))
-                `when`(getTag(eq(R.id.markwon_drawables_scheduler_last_text_hashcode)))
+                `when`(getTag(eq(io.noties.markwon.R.id.markwon_drawables_scheduler_last_text_hashcode)))
                         .thenReturn(0)
             }
             return textView

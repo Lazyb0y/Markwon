@@ -35,9 +35,9 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 @RunWith(RobolectricTestRunner.class)
+// Robolectric 4.18 runs API 24 and newer, so JELLY_BEAN (16) and M (23) can no longer be tested here
 @Config(manifest = Config.NONE, sdk = {
-        Build.VERSION_CODES.JELLY_BEAN,
-        Build.VERSION_CODES.M,
+        Build.VERSION_CODES.N,
         Build.VERSION_CODES.O
 })
 // although it is called SyntaxHighlightTest all it does is check that spans are in the correct order
