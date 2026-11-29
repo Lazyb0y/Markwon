@@ -34,8 +34,8 @@ task clean(type: Delete) {
 }
 
 wrapper {
-    gradleVersion '6.1.1'
-    distributionType 'all'
+    gradleVersion = '9.9.3'
+    distributionType = Wrapper.DistributionType.ALL
 }
 
 if (hasProperty('local')) {
