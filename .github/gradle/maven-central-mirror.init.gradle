@@ -1,0 +1,21 @@
+// CI only. Maven Central rate-limits the shared IP addresses of GitHub's runners (HTTP 429), and the
+// Robolectric runtime alone is a 165 MB download. Resolve Maven Central artifacts from Google's mirror of
+// it first; the repositories the build declares still follow, for everything the mirror doesn't have.
+def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+
+allprojects {
+    buildscript {
+        repositories {
+            maven {
+                name = 'MavenCentralMirror'
+                url = mirror
+            }
+        }
+    }
+    repositories {
+        maven {
+            name = 'MavenCentralMirror'
+            url = mirror
+        }
+    }
+}

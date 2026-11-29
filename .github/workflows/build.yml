@@ -33,10 +33,11 @@ jobs:
       # Gradle cache only from main.
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
 
-      # -PCI skips the sample app's signing config, which needs keystore passwords that aren't in the
-      # repository.
+      # The init script resolves Maven Central artifacts from Google's mirror, because Maven Central
+      # rate-limits GitHub's runners. -PCI skips the sample app's signing config, which needs keystore
+      # passwords that aren't in the repository.
       - name: Build and test
-        run: ./gradlew assembleDebug testDebugUnitTest -PCI
+        run: ./gradlew --init-script .github/gradle/maven-central-mirror.init.gradle assembleDebug testDebugUnitTest -PCI
 
       # When the build fails, keeps every module's unit test reports for two weeks. Each attempt gets its
       # own name, because a re-run is the same run.
