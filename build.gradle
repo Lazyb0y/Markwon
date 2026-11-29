@@ -1,6 +1,6 @@
 buildscript {
     ext.agp_version = '9.5.3'
-    ext.kotlin_version = '1.4.10'
+    ext.kotlin_version = '2.4.21'
     repositories {
         google()
         mavenCentral()
@@ -8,6 +8,8 @@ buildscript {
     }
     dependencies {
         classpath "com.android.tools.build:gradle:$agp_version"
+        // provides 'com.android.legacy-kapt' (kapt for AGP's built-in Kotlin), used by the sample app
+        classpath "com.android.tools.build:gradle-kotlin:$agp_version"
         classpath 'com.github.ben-manes:gradle-versions-plugin:0.54.0'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
     }
