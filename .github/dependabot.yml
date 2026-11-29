@@ -1,0 +1,27 @@
+version: 2
+updates:
+  # The Gradle plugins, the Gradle wrapper and the dependencies in build.gradle. AndroidX and Kotlin
+  # updates come grouped, so each group arrives as one pull request. An update to a dependency the
+  # libraries expose changes what apps using Markwon resolve, so review those like an API change.
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      androidx:
+        patterns:
+          - androidx.*
+      kotlin:
+        patterns:
+          - org.jetbrains.kotlin*
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
+      include: scope
