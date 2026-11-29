@@ -1,7 +1,6 @@
 apply plugin: 'com.android.application'
-apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-kapt'
-apply plugin: 'kotlin-android-extensions'
+apply plugin: 'com.android.legacy-kapt'
+apply plugin: 'kotlin-parcelize'
 
 def gitSha = { ->
     return providers.exec {
@@ -39,13 +38,10 @@ android {
         ]
     }
 
+    // Kotlin is compiled by AGP's built-in Kotlin support, whose jvmTarget follows these
     compileOptions {
         targetCompatibility = JavaVersion.VERSION_1_8
         sourceCompatibility = JavaVersion.VERSION_1_8
-    }
-
-    kotlinOptions {
-        jvmTarget = "1.8"
     }
 
     sourceSets {
@@ -108,12 +104,10 @@ base {
     archivesName = 'markwon'
 }
 
-androidExtensions {
-    features = ["parcelize"]
-}
-
 configurations.all {
     exclude group: 'org.jetbrains', module: 'annotations-java5'
+    // coil 0.13.0 brings it; kotlin-parcelize-runtime contains the same classes
+    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-android-extensions-runtime'
 }
 
 dependencies {
@@ -121,8 +115,6 @@ dependencies {
     deps['annotationProcessor'].with {
         kapt it['prism4j-bundler']
     }
-
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
 
     implementation project(':markwon-core')
     implementation project(':markwon-editor')
