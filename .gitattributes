@@ -1,0 +1,33 @@
+* text=auto eol=lf
+
+# Windows reads batch files, such as gradlew.bat, only with CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Shell scripts, such as gradlew, run only with LF on Linux and macOS.
+gradlew text eol=lf
+*.sh text eol=lf
+
+# Binary files: never convert line endings or show text diffs.
+*.jar binary
+*.jks binary
+*.keystore binary
+*.p12 binary
+*.apk binary
+*.aab binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.zip binary
+*.pdf binary
+*.mp4 binary
+*.epgz binary
+
+*.java diff=java
+*.kt diff=kotlin
+*.kts diff=kotlin
