@@ -6,6 +6,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.DefaultItemAnimator
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -17,6 +18,8 @@ import io.noties.markwon.MarkwonConfiguration
 import io.noties.markwon.MarkwonVisitor
 import io.noties.markwon.app.R
 import io.noties.markwon.app.utils.ReadMeUtils
+import io.noties.markwon.app.utils.applyNavigationBarAndKeyboardInsets
+import io.noties.markwon.app.utils.applyStatusBarInset
 import io.noties.markwon.app.utils.hidden
 import io.noties.markwon.app.utils.loadReadMe
 import io.noties.markwon.app.utils.textOrHide
@@ -49,6 +52,7 @@ class ReadMeActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_read_me)
+        findViewById<ViewGroup>(android.R.id.content).getChildAt(0).applyNavigationBarAndKeyboardInsets()
 
         progressBar = findViewById(R.id.progress_bar)
 
@@ -92,6 +96,7 @@ class ReadMeActivity : Activity() {
 
     private fun initAppBar(data: Uri?) {
         val appBar = findViewById<View>(R.id.app_bar)
+        appBar.applyStatusBarInset()
         appBar.findViewById<View>(R.id.app_bar_icon).setOnClickListener { onBackPressed() }
 
         val (title: String, subtitle: String?) = if (data == null) {

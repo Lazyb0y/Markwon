@@ -34,6 +34,8 @@ import io.noties.markwon.app.sample.ui.adapt.SampleItem
 import io.noties.markwon.app.sample.ui.adapt.VersionItem
 import io.noties.markwon.app.utils.Cancellable
 import io.noties.markwon.app.utils.UpdateUtils
+import io.noties.markwon.app.utils.applyNavigationBarAndKeyboardInsets
+import io.noties.markwon.app.utils.applyStatusBarInset
 import io.noties.markwon.app.utils.displayName
 import io.noties.markwon.app.utils.hidden
 import io.noties.markwon.app.utils.onPreDraw
@@ -87,6 +89,7 @@ class SampleListFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         initAppBar(view)
+        view.applyNavigationBarAndKeyboardInsets()
 
         val context = requireContext()
 
@@ -167,6 +170,7 @@ class SampleListFragment : Fragment() {
 
     private fun initAppBar(view: View) {
         val appBar = view.findViewById<View>(R.id.app_bar)
+        appBar.applyStatusBarInset()
 
         val appBarIcon: ImageView = appBar.findViewById(R.id.app_bar_icon)
         val appBarTitle: TextView = appBar.findViewById(R.id.app_bar_title)
