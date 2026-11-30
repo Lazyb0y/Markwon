@@ -39,8 +39,8 @@ android {
 
     // Kotlin is compiled by AGP's built-in Kotlin support, whose jvmTarget follows these
     compileOptions {
-        targetCompatibility = JavaVersion.VERSION_1_8
-        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_11
     }
 
     sourceSets {
