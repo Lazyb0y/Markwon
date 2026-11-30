@@ -27,13 +27,6 @@ robolectric = "4.18.1"
 mockito = "5.25.0"
 
 [libraries]
-# Gradle plugins on the build script's classpath. gradle-kotlin provides com.android.legacy-kapt
-# (kapt for AGP's built-in Kotlin), which the sample app uses.
-android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
-android-gradleKotlin = { group = "com.android.tools.build", name = "gradle-kotlin", version.ref = "agp" }
-kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
-gradleVersionsPlugin = { group = "com.github.ben-manes", name = "gradle-versions-plugin", version.ref = "gradleVersionsPlugin" }
-
 androidx-annotation = { group = "androidx.annotation", name = "annotation", version.ref = "annotation" }
 androidx-recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
 androidx-core = { group = "androidx.core", name = "core", version.ref = "core" }
@@ -71,3 +64,13 @@ robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "
 mockito-core = { group = "org.mockito", name = "mockito-core", version.ref = "mockito" }
 ixjava = { group = "com.github.akarnokd", name = "ixjava", version.ref = "ixjava" }
 commons-io = { group = "commons-io", name = "commons-io", version.ref = "commonsIo" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+# kapt for AGP's built-in Kotlin, used by the sample app
+android-legacyKapt = { id = "com.android.legacy-kapt", version.ref = "agp" }
+# Never applied: declaring it sets the Kotlin version that AGP's built-in Kotlin compiles with
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }
+gradleVersions = { id = "com.github.ben-manes.versions", version.ref = "gradleVersionsPlugin" }
