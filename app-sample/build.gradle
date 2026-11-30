@@ -57,31 +57,23 @@ android {
         }
     }
 
-    // do not sign in CI
-    if (!project.hasProperty('CI')) {
+    // Sign with the sample's own key only when its passwords are set. Without them, debug builds
+    // use the default debug key and release builds stay unsigned, so the project still syncs and
+    // builds in an IDE and in CI.
+    final def keystoreFile = project.file('keystore.jks')
+    final def keystoreFilePassword = 'MARKWON_KEYSTORE_FILE_PASSWORD'
+    final def keystoreAlias = 'MARKWON_KEY_ALIAS'
+    final def keystoreAliasPassword = 'MARKWON_KEY_ALIAS_PASSWORD'
+
+    final def signingProperties = [
+            keystoreFilePassword,
+            keystoreAlias,
+            keystoreAliasPassword
+    ]
+
+    if (keystoreFile.exists() && signingProperties.every { project.hasProperty(it) }) {
         signingConfigs {
             config {
-
-                final def keystoreFile = project.file('keystore.jks')
-                final def keystoreFilePassword = 'MARKWON_KEYSTORE_FILE_PASSWORD'
-                final def keystoreAlias = 'MARKWON_KEY_ALIAS'
-                final def keystoreAliasPassword = 'MARKWON_KEY_ALIAS_PASSWORD'
-
-                final def properties = [
-                        keystoreFilePassword,
-                        keystoreAlias,
-                        keystoreAliasPassword
-                ]
-
-                if (!keystoreFile.exists()) {
-                    throw new IllegalStateException("No '${keystoreFile.name}' file is found.")
-                }
-
-                final def missingProperties = properties.findAll { !project.hasProperty(it) }
-                if (!missingProperties.isEmpty()) {
-                    throw new IllegalStateException("Missing required signing properties: $missingProperties")
-                }
-
                 storeFile keystoreFile
                 storePassword project[keystoreFilePassword]
 
