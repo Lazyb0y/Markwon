@@ -1,4 +1,7 @@
 [versions]
+compileSdk = "36"
+targetSdk = "36"
+minSdk = "24"
 agp = "9.5.3"
 kotlin = "2.4.21"
 gradleVersionsPlugin = "0.54.0"
@@ -27,6 +30,9 @@ robolectric = "4.18.1"
 mockito = "5.25.0"
 
 [libraries]
+# for build-logic
+android-gradleApi = { group = "com.android.tools.build", name = "gradle-api", version.ref = "agp" }
+
 androidx-annotation = { group = "androidx.annotation", name = "annotation", version.ref = "annotation" }
 androidx-recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
 androidx-core = { group = "androidx.core", name = "core", version.ref = "core" }
