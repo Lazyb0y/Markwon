@@ -12,13 +12,11 @@ android {
 
 dependencies {
     api project(':markwon-core')
-    api deps['x-annotations']
-    api deps['commonmark']
+    api libs.androidx.annotation
+    api libs.commonmark
 
-    deps['test'].with {
-        testImplementation it['junit']
-        testImplementation it['commonmark-test-util']
-    }
+    testImplementation libs.junit
+    testImplementation libs.commonmarkTestUtil
 }
 
 registerArtifact(this)

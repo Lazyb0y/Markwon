@@ -12,7 +12,7 @@ android {
 
 dependencies {
     api project(':markwon-core')
-    api deps['glide']
+    api libs.glide
 }
 
 registerArtifact(this)

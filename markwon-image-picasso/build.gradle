@@ -12,7 +12,7 @@ android {
 
 dependencies {
     api project(':markwon-core')
-    api deps['picasso']
+    api libs.picasso
 }
 
 registerArtifact(this)

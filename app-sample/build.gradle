@@ -111,12 +111,10 @@ configurations.all {
 
 dependencies {
     kapt project(':sample-utils:processor')
-    deps['annotationProcessor'].with {
-        kapt it['prism4j-bundler']
-    }
+    kapt libs.prism4jBundler
 
     // the sample is written in Kotlin; gradle.properties turns off the automatic kotlin-stdlib dependency
-    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+    implementation libs.kotlin.stdlib
 
     implementation project(':markwon-core')
     implementation project(':markwon-editor')
@@ -137,24 +135,20 @@ dependencies {
     implementation project(':markwon-image-glide')
     implementation project(':markwon-image-coil')
 
-    deps.with {
-//        implementation it['x-appcompat']
-        implementation it['x-recycler-view']
-        implementation it['x-cardview']
-        implementation it['x-fragment']
-        implementation it['okhttp']
-        implementation it['prism4j']
-        implementation it['gson']
-        implementation it['adapt']
-        implementation it['debug']
-        implementation it['android-svg']
-        implementation it['android-gif']
-        implementation it['coil']
-    }
+//    implementation libs.androidx.appcompat
+    implementation libs.androidx.recyclerview
+    implementation libs.androidx.cardview
+    implementation libs.androidx.fragment
+    implementation libs.okhttp
+    implementation libs.prism4j
+    implementation libs.gson
+    implementation libs.noties.adapt
+    implementation libs.noties.debug
+    implementation libs.androidsvg
+    implementation libs.androidGifDrawable
+    implementation libs.coil
 
-    deps['test'].with {
-        testImplementation it['junit']
-        testImplementation it['robolectric']
-        testImplementation it['mockito']
-    }
+    testImplementation libs.junit
+    testImplementation libs.robolectric
+    testImplementation libs.mockito.core
 }

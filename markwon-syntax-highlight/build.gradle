@@ -14,9 +14,7 @@ dependencies {
 
     api project(':markwon-core')
 
-    deps.with {
-        api it['prism4j']
-    }
+    api libs.prism4j
 }
 
 registerArtifact(this)

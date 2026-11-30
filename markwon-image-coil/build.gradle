@@ -15,8 +15,8 @@ dependencies {
 
     // @since 4.5.1 declare `coil-base` as api dependency (would require users
     //  to have explicit coil dependency)
-    api deps['coil-base']
-    compileOnly deps['coil']
+    api libs.coilBase
+    compileOnly libs.coil
 }
 
 registerArtifact(this)

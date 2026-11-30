@@ -12,10 +12,8 @@ android {
 
 dependencies {
 
-    api deps['x-annotations']
-    api deps['ix-java']
+    api libs.androidx.annotation
+    api libs.ixjava
 
-    deps['test'].with {
-        api it['junit']
-    }
+    api libs.junit
 }

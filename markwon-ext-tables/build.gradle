@@ -14,14 +14,10 @@ dependencies {
 
     api project(':markwon-core')
 
-    deps.with {
-        api it['commonmark-table']
-    }
+    api libs.commonmarkExtGfmTables
 
-    deps['test'].with {
-        testImplementation it['junit']
-        testImplementation it['robolectric']
-    }
+    testImplementation libs.junit
+    testImplementation libs.robolectric
 }
 
 registerArtifact(this)

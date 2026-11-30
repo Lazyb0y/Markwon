@@ -1,0 +1,73 @@
+[versions]
+agp = "9.5.3"
+kotlin = "2.4.21"
+gradleVersionsPlugin = "0.54.0"
+annotation = "1.1.0"
+recyclerview = "1.0.0"
+core = "1.0.2"
+appcompat = "1.1.0"
+cardview = "1.0.0"
+fragment = "1.0.0"
+commonmark = "0.13.0"
+androidsvg = "1.4"
+androidGifDrawable = "1.2.20"
+jlatexmathAndroid = "0.2.0"
+okhttp = "3.9.0"
+prism4j = "2.0.0"
+notiesDebug = "5.1.0"
+notiesAdapt = "2.2.0"
+picasso = "2.71828"
+glide = "4.11.0"
+coil = "0.13.0"
+ixjava = "1.0.0"
+gson = "2.8.6"
+commonsIo = "2.6"
+junit = "4.13.2"
+robolectric = "4.18.1"
+mockito = "5.25.0"
+
+[libraries]
+# Gradle plugins on the build script's classpath. gradle-kotlin provides com.android.legacy-kapt
+# (kapt for AGP's built-in Kotlin), which the sample app uses.
+android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
+android-gradleKotlin = { group = "com.android.tools.build", name = "gradle-kotlin", version.ref = "agp" }
+kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
+gradleVersionsPlugin = { group = "com.github.ben-manes", name = "gradle-versions-plugin", version.ref = "gradleVersionsPlugin" }
+
+androidx-annotation = { group = "androidx.annotation", name = "annotation", version.ref = "annotation" }
+androidx-recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
+androidx-core = { group = "androidx.core", name = "core", version.ref = "core" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+androidx-cardview = { group = "androidx.cardview", name = "cardview", version.ref = "cardview" }
+androidx-fragment = { group = "androidx.fragment", name = "fragment", version.ref = "fragment" }
+kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlin" }
+
+commonmark = { group = "com.atlassian.commonmark", name = "commonmark", version.ref = "commonmark" }
+commonmarkExtGfmStrikethrough = { group = "com.atlassian.commonmark", name = "commonmark-ext-gfm-strikethrough", version.ref = "commonmark" }
+commonmarkExtGfmTables = { group = "com.atlassian.commonmark", name = "commonmark-ext-gfm-tables", version.ref = "commonmark" }
+commonmarkTestUtil = { group = "com.atlassian.commonmark", name = "commonmark-test-util", version.ref = "commonmark" }
+
+androidsvg = { group = "com.caverock", name = "androidsvg", version.ref = "androidsvg" }
+# markwon-image only compiles against android-gif-drawable (compileOnly): apps that show GIFs add the
+# version they want themselves. The sample app uses the same version.
+androidGifDrawable = { group = "pl.droidsonroids.gif", name = "android-gif-drawable", version.ref = "androidGifDrawable" }
+jlatexmathAndroid = { group = "ru.noties", name = "jlatexmath-android", version.ref = "jlatexmathAndroid" }
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+prism4j = { group = "io.noties", name = "prism4j", version.ref = "prism4j" }
+prism4jBundler = { group = "io.noties", name = "prism4j-bundler", version.ref = "prism4j" }
+picasso = { group = "com.squareup.picasso", name = "picasso", version.ref = "picasso" }
+glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "glide" }
+coil = { group = "io.coil-kt", name = "coil", version.ref = "coil" }
+coilBase = { group = "io.coil-kt", name = "coil-base", version.ref = "coil" }
+
+# The sample app and the annotation processor
+noties-debug = { group = "io.noties", name = "debug", version.ref = "notiesDebug" }
+noties-adapt = { group = "io.noties", name = "adapt", version.ref = "notiesAdapt" }
+gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
+
+# Tests
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
+mockito-core = { group = "org.mockito", name = "mockito-core", version.ref = "mockito" }
+ixjava = { group = "com.github.akarnokd", name = "ixjava", version.ref = "ixjava" }
+commons-io = { group = "commons-io", name = "commons-io", version.ref = "commonsIo" }
