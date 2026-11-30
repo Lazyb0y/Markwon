@@ -58,6 +58,17 @@ public class TableRowSpanTest {
         assertNull(span.findLayoutForHorizontalOffset(0));
     }
 
+    // a cell's text is centered between the row's borders: the space above it equals the space below
+    @Test
+    public void cell_text_is_centered_between_the_borders() {
+        // a 100 px row whose bottom border is 1 px: 30 px of text leaves 34 px above, 35 below the border
+        assertEquals(34, TableRowSpan.cellTop(0, 99, 30));
+        // the first row also has its top border inside it
+        assertEquals(35, TableRowSpan.cellTop(1, 99, 30));
+        // text taller than the row starts at the top border
+        assertEquals(1, TableRowSpan.cellTop(1, 99, 98));
+    }
+
     @NonNull
     private static TableRowSpan span(int cellPadding, int columns) {
         final TableTheme theme = TableTheme.emptyBuilder()
