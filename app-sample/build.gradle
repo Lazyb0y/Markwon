@@ -23,7 +23,7 @@ android {
 
     defaultConfig {
         applicationId = 'io.noties.markwon.app'
-        minSdk = 23
+        minSdk = config['min-sdk']
         targetSdk = config['target-sdk']
         versionCode = 1
         versionName = version
