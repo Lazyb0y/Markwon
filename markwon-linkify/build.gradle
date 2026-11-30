@@ -1,15 +1,9 @@
 plugins {
-    alias(libs.plugins.android.library)
+    id 'markwon.android.library'
 }
 
 android {
-
     namespace = 'io.noties.markwon.linkify'
-    compileSdk = config['compile-sdk']
-
-    defaultConfig {
-        minSdk = config['min-sdk']
-    }
 }
 
 dependencies {

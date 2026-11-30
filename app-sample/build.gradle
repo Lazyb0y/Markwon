@@ -13,7 +13,7 @@ def gitSha = { ->
 android {
 
     namespace = 'io.noties.markwon.app'
-    compileSdk = config['compile-sdk']
+    compileSdk = libs.versions.compileSdk.get().toInteger()
 
     buildFeatures {
         buildConfig = true
@@ -25,8 +25,8 @@ android {
 
     defaultConfig {
         applicationId = 'io.noties.markwon.app'
-        minSdk = config['min-sdk']
-        targetSdk = config['target-sdk']
+        minSdk = libs.versions.minSdk.get().toInteger()
+        targetSdk = libs.versions.targetSdk.get().toInteger()
         versionCode = 1
         versionName = version
 

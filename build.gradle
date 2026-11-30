@@ -24,16 +24,6 @@ allprojects {
     tasks.withType(Javadoc) {
         enabled = false
     }
-
-    // AGP 9 defaults to Java 11 bytecode; keep the libraries on Java 8 as before
-    plugins.withId('com.android.library') {
-        android {
-            compileOptions {
-                sourceCompatibility = JavaVersion.VERSION_1_8
-                targetCompatibility = JavaVersion.VERSION_1_8
-            }
-        }
-    }
 }
 
 task clean(type: Delete) {
@@ -56,9 +46,6 @@ if (hasProperty('local')) {
 ext {
 
     config = [
-            'compile-sdk'    : 36,
-            'target-sdk'     : 36,
-            'min-sdk'        : 24,
             'push-aar-gradle': 'https://raw.githubusercontent.com/noties/gradle-mvn-push/master/gradle-mvn-push-aar.gradle'
     ]
 
@@ -81,17 +68,5 @@ def registerArtifact(project) {
         }
 
         project.apply from: config['push-aar-gradle']
-    }
-
-    project.afterEvaluate {
-
-        // print test status (for CI)
-        project.android.testOptions.unitTests.all {
-            testLogging {
-                events "passed", "skipped", "failed"
-                exceptionFormat "short"
-                showStandardStreams = true
-            }
-        }
     }
 }
