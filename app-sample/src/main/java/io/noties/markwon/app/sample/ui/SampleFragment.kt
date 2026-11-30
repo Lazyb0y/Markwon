@@ -10,6 +10,8 @@ import androidx.fragment.app.FragmentTransaction
 import io.noties.markwon.app.R
 import io.noties.markwon.app.sample.Sample
 import io.noties.markwon.app.utils.active
+import io.noties.markwon.app.utils.applyNavigationBarAndKeyboardInsets
+import io.noties.markwon.app.utils.applyStatusBarInset
 
 class SampleFragment : Fragment() {
 
@@ -29,10 +31,14 @@ class SampleFragment : Fragment() {
 
         initAppBar(view)
         initTabBar(view)
+
+        view.applyNavigationBarAndKeyboardInsets()
     }
 
     private fun initAppBar(view: View) {
         val appBar: View = view.findViewById(R.id.app_bar)
+        appBar.applyStatusBarInset()
+
         val icon: View = appBar.findViewById(R.id.app_bar_icon)
         val title: TextView = appBar.findViewById(R.id.app_bar_title)
 
