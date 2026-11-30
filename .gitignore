@@ -1,14 +1,40 @@
-*.iml
-.gradle
-/local.properties
-/.idea
-.DS_Store
-/captures
-.externalNativeBuild
-**/build
-**/dist
-**/node_modules
-# Kotlin 2 keeps its daemon and session data here
-/.kotlin
+# Gradle
+.gradle/
+build/
+.kotlin/
 # Android Studio writes Gradle's daemon JVM criteria here; each setup picks its own Gradle JDK
 /gradle/gradle-daemon-jvm.properties
+
+# Local configuration, such as the SDK path
+local.properties
+
+# Android Studio and IntelliJ. Formatting is shared through .editorconfig instead.
+.idea/
+*.iml
+captures/
+*.hprof
+
+# Build output left outside build/
+*.apk
+*.aab
+*.ap_
+output-metadata.json
+
+# Signing keys and their passwords. app-sample/keystore.jks was committed before this rule and stays
+# tracked until the sample app is signed with a new key.
+*.jks
+*.keystore
+*.p12
+keystore.properties
+
+# The documentation site's npm build
+node_modules/
+docs/.vuepress/dist/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+[Tt]humbs.db
+[Dd]esktop.ini
