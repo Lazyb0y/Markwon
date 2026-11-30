@@ -8,6 +8,7 @@ import io.noties.debug.Debug
 import io.noties.markwon.app.App
 import io.noties.markwon.app.sample.ui.SampleFragment
 import io.noties.markwon.app.sample.ui.SampleListFragment
+import io.noties.markwon.app.samples.notification.shared.NotificationUtils
 
 class MainActivity : FragmentActivity() {
 
@@ -38,5 +39,16 @@ class MainActivity : FragmentActivity() {
                         .commit()
             }
         }
+    }
+
+    override fun onRequestPermissionsResult(
+            requestCode: Int,
+            permissions: Array<String>,
+            grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+
+        // the notification samples ask for the notification permission
+        NotificationUtils.onRequestPermissionsResult(this, requestCode, grantResults)
     }
 }
