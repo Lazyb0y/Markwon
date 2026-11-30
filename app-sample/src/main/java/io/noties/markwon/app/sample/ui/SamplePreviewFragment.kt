@@ -20,7 +20,7 @@ class SamplePreviewFragment : Fragment() {
     }
 
     private val markwonSample: MarkwonSample by lazy(LazyThreadSafetyMode.NONE) {
-        val sample: Sample = arguments!!.getParcelable<Sample>(ARG_SAMPLE)!!
+        val sample: Sample = requireArguments().getParcelable<Sample>(ARG_SAMPLE)!!
         Class.forName(sample.javaClassName).newInstance() as MarkwonSample
     }
 
