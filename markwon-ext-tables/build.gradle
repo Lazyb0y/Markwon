@@ -17,6 +17,11 @@ dependencies {
     deps.with {
         api it['commonmark-table']
     }
+
+    deps['test'].with {
+        testImplementation it['junit']
+        testImplementation it['robolectric']
+    }
 }
 
 registerArtifact(this)
