@@ -12,5 +12,3 @@ dependencies {
 
     api libs.androidx.recyclerview
 }
-
-registerArtifact(this)

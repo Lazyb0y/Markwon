@@ -10,12 +10,8 @@ plugins {
 
 allprojects {
     repositories {
-        if (project.hasProperty('LOCAL_MAVEN_URL')) {
-            maven { url LOCAL_MAVEN_URL }
-        }
         google()
         mavenCentral()
-//        maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
     }
     version = VERSION_NAME
     group = GROUP
@@ -35,38 +31,6 @@ wrapper {
     distributionType = Wrapper.DistributionType.ALL
 }
 
-if (hasProperty('local')) {
-    if (!hasProperty('LOCAL_MAVEN_URL')) {
-        throw new RuntimeException('Cannot publish to local maven as no such property exists: LOCAL_MAVEN_URL')
-    }
-    ext.RELEASE_REPOSITORY_URL = LOCAL_MAVEN_URL
-    ext.SNAPSHOT_REPOSITORY_URL = LOCAL_MAVEN_URL
-}
-
-ext {
-
-    config = [
-            'push-aar-gradle': 'https://raw.githubusercontent.com/noties/gradle-mvn-push/master/gradle-mvn-push-aar.gradle'
-    ]
-
-    registerArtifact = this.&registerArtifact
-}
-
 task checkUpdates {
     dependsOn 'dependencyUpdates'
-}
-
-def registerArtifact(project) {
-
-    if (hasProperty('release')) {
-
-        // to be used in github actions (to publish a snapshot)
-        // but only if we have snapshot in the version name
-        if (hasProperty('CI') && VERSION_NAME.contains('SNAPSHOT')) {
-            ext.NEXUS_USERNAME = System.getenv('NEXUS_USERNAME')
-            ext.NEXUS_PASSWORD = System.getenv('NEXUS_PASSWORD')
-        }
-
-        project.apply from: config['push-aar-gradle']
-    }
 }

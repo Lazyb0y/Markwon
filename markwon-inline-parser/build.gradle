@@ -14,5 +14,3 @@ dependencies {
     testImplementation libs.junit
     testImplementation libs.commonmarkTestUtil
 }
-
-registerArtifact(this)
