@@ -59,6 +59,14 @@ public class TableTheme {
     // by default columns have equal widths
     protected final boolean tableColumnsSizedToContent;
 
+    // @since $SNAPSHOT;
+    // by default -1: the line under the header is as wide as the other borders
+    protected final int tableHeaderBorderWidth;
+
+    // @since $SNAPSHOT;
+    // by default true
+    protected final boolean tableVerticalBorders;
+
     protected TableTheme(@NonNull Builder builder) {
         this.tableCellPadding = builder.tableCellPadding;
         this.tableBorderColor = builder.tableBorderColor;
@@ -67,6 +75,8 @@ public class TableTheme {
         this.tableEvenRowBackgroundColor = builder.tableEvenRowBackgroundColor;
         this.tableHeaderRowBackgroundColor = builder.tableHeaderRowBackgroundColor;
         this.tableColumnsSizedToContent = builder.tableColumnsSizedToContent;
+        this.tableHeaderBorderWidth = builder.tableHeaderBorderWidth;
+        this.tableVerticalBorders = builder.tableVerticalBorders;
     }
 
     /**
@@ -81,7 +91,9 @@ public class TableTheme {
                 .tableOddRowBackgroundColor(tableOddRowBackgroundColor)
                 .tableEvenRowBackgroundColor(tableEvenRowBackgroundColor)
                 .tableHeaderRowBackgroundColor(tableHeaderRowBackgroundColor)
-                .tableColumnsSizedToContent(tableColumnsSizedToContent);
+                .tableColumnsSizedToContent(tableColumnsSizedToContent)
+                .tableHeaderBorderWidth(tableHeaderBorderWidth)
+                .tableVerticalBorders(tableVerticalBorders);
     }
 
     /**
@@ -107,6 +119,29 @@ public class TableTheme {
             out = tableBorderWidth;
         }
         return out;
+    }
+
+    /**
+     * The width of the line under the header row. By default it's as wide as the other borders
+     * ({@link #tableBorderWidth(Paint)}). It can be set wider, or be the only line when the border
+     * width is 0.
+     *
+     * @since $SNAPSHOT;
+     */
+    public int tableHeaderBorderWidth(@NonNull Paint paint) {
+        return tableHeaderBorderWidth == -1
+                ? tableBorderWidth(paint)
+                : tableHeaderBorderWidth;
+    }
+
+    /**
+     * Whether the lines between columns, and on the table's left and right edges, are drawn.
+     * {@code true} by default; without them a table is made of horizontal lines only.
+     *
+     * @since $SNAPSHOT;
+     */
+    public boolean tableVerticalBorders() {
+        return tableVerticalBorders;
     }
 
     public void applyTableBorderStyle(@NonNull Paint paint) {
@@ -160,6 +195,8 @@ public class TableTheme {
         private int tableEvenRowBackgroundColor; // @since 1.1.1
         private int tableHeaderRowBackgroundColor; // @since 1.1.1
         private boolean tableColumnsSizedToContent; // @since $SNAPSHOT;
+        private int tableHeaderBorderWidth = -1; // @since $SNAPSHOT;
+        private boolean tableVerticalBorders = true; // @since $SNAPSHOT;
 
         @NonNull
         public Builder tableCellPadding(@Px int tableCellPadding) {
@@ -204,6 +241,26 @@ public class TableTheme {
         @NonNull
         public Builder tableColumnsSizedToContent(boolean tableColumnsSizedToContent) {
             this.tableColumnsSizedToContent = tableColumnsSizedToContent;
+            return this;
+        }
+
+        /**
+         * @see TableTheme#tableHeaderBorderWidth(Paint)
+         * @since $SNAPSHOT;
+         */
+        @NonNull
+        public Builder tableHeaderBorderWidth(@Px int tableHeaderBorderWidth) {
+            this.tableHeaderBorderWidth = tableHeaderBorderWidth;
+            return this;
+        }
+
+        /**
+         * @see TableTheme#tableVerticalBorders()
+         * @since $SNAPSHOT;
+         */
+        @NonNull
+        public Builder tableVerticalBorders(boolean tableVerticalBorders) {
+            this.tableVerticalBorders = tableVerticalBorders;
             return this;
         }
 
