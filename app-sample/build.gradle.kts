@@ -104,8 +104,6 @@ base {
 
 configurations.all {
     exclude(group = "org.jetbrains", module = "annotations-java5")
-    // coil 0.13.0 brings it; kotlin-parcelize-runtime contains the same classes
-    exclude(group = "org.jetbrains.kotlin", module = "kotlin-android-extensions-runtime")
 }
 
 dependencies {
@@ -146,6 +144,7 @@ dependencies {
     implementation(libs.androidsvg)
     implementation(libs.androidGifDrawable)
     implementation(libs.coil)
+    implementation(libs.coilNetworkOkhttp)
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)

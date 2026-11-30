@@ -21,7 +21,7 @@ notiesDebug = "5.1.0"
 notiesAdapt = "2.2.0"
 picasso = "2.8"
 glide = "4.16.0"
-coil = "0.13.0"
+coil = "3.5.0"
 ixjava = "1.0.0"
 gson = "2.15.0"
 commonsIo = "2.22.0"
@@ -56,8 +56,9 @@ prism4j = { group = "io.noties", name = "prism4j", version.ref = "prism4j" }
 prism4jBundler = { group = "io.noties", name = "prism4j-bundler", version.ref = "prism4j" }
 picasso = { group = "com.squareup.picasso", name = "picasso", version.ref = "picasso" }
 glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "glide" }
-coil = { group = "io.coil-kt", name = "coil", version.ref = "coil" }
-coilBase = { group = "io.coil-kt", name = "coil-base", version.ref = "coil" }
+coil = { group = "io.coil-kt.coil3", name = "coil", version.ref = "coil" }
+coilCore = { group = "io.coil-kt.coil3", name = "coil-core", version.ref = "coil" }
+coilNetworkOkhttp = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil" }
 
 # The sample app and the annotation processor
 noties-debug = { group = "io.noties", name = "debug", version.ref = "notiesDebug" }
