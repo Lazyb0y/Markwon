@@ -64,7 +64,7 @@ public class TableAwareMovementMethod implements MovementMethod {
             // line top as basis
             final int rowY = layout.getLineTop(line);
             final int rowLine = rowLayout.getLineForVertical(y - rowY);
-            final int rowOffset = rowLayout.getOffsetForHorizontal(rowLine, x % span.cellWidth());
+            final int rowOffset = rowLayout.getOffsetForHorizontal(rowLine, span.cellLocalX(x));
             final ClickableSpan[] rowClickableSpans = ((Spanned) rowLayout.getText())
                     .getSpans(rowOffset, rowOffset, ClickableSpan.class);
             if (rowClickableSpans.length > 0) {

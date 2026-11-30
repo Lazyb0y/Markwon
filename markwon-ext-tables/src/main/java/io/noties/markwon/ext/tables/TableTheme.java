@@ -55,6 +55,10 @@ public class TableTheme {
     // by default no background
     protected final int tableHeaderRowBackgroundColor;
 
+    // @since $SNAPSHOT;
+    // by default columns have equal widths
+    protected final boolean tableColumnsSizedToContent;
+
     protected TableTheme(@NonNull Builder builder) {
         this.tableCellPadding = builder.tableCellPadding;
         this.tableBorderColor = builder.tableBorderColor;
@@ -62,6 +66,7 @@ public class TableTheme {
         this.tableOddRowBackgroundColor = builder.tableOddRowBackgroundColor;
         this.tableEvenRowBackgroundColor = builder.tableEvenRowBackgroundColor;
         this.tableHeaderRowBackgroundColor = builder.tableHeaderRowBackgroundColor;
+        this.tableColumnsSizedToContent = builder.tableColumnsSizedToContent;
     }
 
     /**
@@ -75,7 +80,19 @@ public class TableTheme {
                 .tableBorderWidth(tableBorderWidth)
                 .tableOddRowBackgroundColor(tableOddRowBackgroundColor)
                 .tableEvenRowBackgroundColor(tableEvenRowBackgroundColor)
-                .tableHeaderRowBackgroundColor(tableHeaderRowBackgroundColor);
+                .tableHeaderRowBackgroundColor(tableHeaderRowBackgroundColor)
+                .tableColumnsSizedToContent(tableColumnsSizedToContent);
+    }
+
+    /**
+     * Whether a table's columns get widths that fit their content, instead of equal widths. Each
+     * column is then at least as wide as its longest word, and the rest of the table's width goes to
+     * the columns with the most text.
+     *
+     * @since $SNAPSHOT;
+     */
+    public boolean tableColumnsSizedToContent() {
+        return tableColumnsSizedToContent;
     }
 
     public int tableCellPadding() {
@@ -142,6 +159,7 @@ public class TableTheme {
         private int tableOddRowBackgroundColor;
         private int tableEvenRowBackgroundColor; // @since 1.1.1
         private int tableHeaderRowBackgroundColor; // @since 1.1.1
+        private boolean tableColumnsSizedToContent; // @since $SNAPSHOT;
 
         @NonNull
         public Builder tableCellPadding(@Px int tableCellPadding) {
@@ -176,6 +194,16 @@ public class TableTheme {
         @NonNull
         public Builder tableHeaderRowBackgroundColor(@ColorInt int tableHeaderRowBackgroundColor) {
             this.tableHeaderRowBackgroundColor = tableHeaderRowBackgroundColor;
+            return this;
+        }
+
+        /**
+         * @see TableTheme#tableColumnsSizedToContent()
+         * @since $SNAPSHOT;
+         */
+        @NonNull
+        public Builder tableColumnsSizedToContent(boolean tableColumnsSizedToContent) {
+            this.tableColumnsSizedToContent = tableColumnsSizedToContent;
             return this;
         }
 

@@ -17,10 +17,12 @@ import androidx.annotation.IntDef;
 import androidx.annotation.IntRange;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import io.noties.markwon.core.spans.TextLayoutSpan;
@@ -83,21 +85,44 @@ public class TableRowSpan extends ReplacementSpan {
     private final Rect rect = new Rect();
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
+    // @since $SNAPSHOT; shared by the rows of one table when columns are sized to their content
+    @Nullable
+    private final TableColumns columns;
+
     private int width;
     private int height;
     private Invalidator invalidator;
+
+    // @since $SNAPSHOT; the width of each cell in the current layouts, and the version of the
+    // shared column widths they were made with
+    private int[] cellWidths = new int[0];
+    private int columnsVersion;
 
     public TableRowSpan(
             @NonNull TableTheme theme,
             @NonNull List<Cell> cells,
             boolean header,
             boolean odd) {
+        this(theme, cells, header, odd, null);
+    }
+
+    // @since $SNAPSHOT;
+    TableRowSpan(
+            @NonNull TableTheme theme,
+            @NonNull List<Cell> cells,
+            boolean header,
+            boolean odd,
+            @Nullable TableColumns columns) {
         this.theme = theme;
         this.cells = cells;
         this.layouts = new ArrayList<>(cells.size());
         this.textPaint = new TextPaint();
         this.header = header;
         this.odd = odd;
+        this.columns = columns;
+        if (columns != null) {
+            columns.addRow(cells, header);
+        }
     }
 
     @Override
@@ -255,7 +280,7 @@ public class TableRowSpan extends ReplacementSpan {
             final int save = canvas.save();
             try {
 
-                canvas.translate(x + (i * w), top);
+                canvas.translate(x + cellLeft(i), top);
 
                 // @since 4.3.1
                 if (drawBorder) {
@@ -270,10 +295,14 @@ public class TableRowSpan extends ReplacementSpan {
 
                     if (i == (size - 1)) {
                         // @since 4.6.0 subtract rounding offset for the last vertical divider
+                        // @since $SNAPSHOT; columns sized to their content add up to the row's width
+                        final int right = columns != null
+                                ? cellWidths[i]
+                                : w - roundingDiff;
                         rect.set(
-                                w - borderWidth - roundingDiff,
+                                right - borderWidth,
                                 borderTop,
-                                w - roundingDiff,
+                                right,
                                 borderBottom
                         );
                         canvas.drawRect(rect, paint);
@@ -301,22 +330,32 @@ public class TableRowSpan extends ReplacementSpan {
 
     private boolean recreateLayouts(int newWidth) {
         // width starts at 0, so a first draw at width 0 must still create the layouts
-        return width != newWidth || layouts.isEmpty();
+        return width != newWidth
+                || layouts.isEmpty()
+                || (columns != null && columnsVersion != columns.version());
     }
 
     private void makeNewLayouts() {
 
         textPaint.setFakeBoldText(header);
 
-        final int columns = cells.size();
+        final int size = cells.size();
         final int padding = theme.tableCellPadding() * 2;
-        // a column narrower than its padding leaves no room for text; StaticLayout throws on a negative width
-        final int w = Math.max(0, cellWidth(columns) - padding);
+
+        cellWidths = new int[size];
+        if (columns != null) {
+            final int[] widths = columns.widths(width, textPaint, theme.tableCellPadding());
+            System.arraycopy(widths, 0, cellWidths, 0, Math.min(size, widths.length));
+            columnsVersion = columns.version();
+        } else {
+            Arrays.fill(cellWidths, cellWidth(size));
+        }
 
         this.layouts.clear();
 
-        for (int i = 0, size = cells.size(); i < size; i++) {
-            makeLayout(i, w, cells.get(i));
+        for (int i = 0; i < size; i++) {
+            // a column narrower than its padding leaves no room for text; StaticLayout throws on a negative width
+            makeLayout(i, Math.max(0, cellWidths[i] - padding), cells.get(i));
         }
     }
 
@@ -327,6 +366,10 @@ public class TableRowSpan extends ReplacementSpan {
             public void run() {
                 final Invalidator invalidator = TableRowSpan.this.invalidator;
                 if (invalidator != null) {
+                    if (columns != null) {
+                        // the content changed, so the columns of the whole table may need new widths
+                        columns.invalidate();
+                    }
                     layouts.remove(index);
                     makeLayout(index, width, cell);
                     invalidator.invalidate();
@@ -391,19 +434,53 @@ public class TableRowSpan extends ReplacementSpan {
      */
     @Nullable
     public Layout findLayoutForHorizontalOffset(int x) {
-        final int size = layouts.size();
-        final int w = cellWidth(size);
-        if (w <= 0) {
-            return null;
-        }
-        final int i = x / w;
-        if (i >= size) {
-            return null;
-        }
-        return layouts.get(i);
+        final int i = cellIndex(x);
+        return i < 0 ? null : layouts.get(i);
     }
 
     /**
+     * The horizontal offset {@code x} relative to the start of the cell it falls in.
+     *
+     * @since $SNAPSHOT;
+     */
+    int cellLocalX(int x) {
+        final int i = cellIndex(x);
+        return i < 0 ? x : x - cellLeft(i);
+    }
+
+    // @since $SNAPSHOT;
+    @VisibleForTesting
+    int cellWidthAt(int index) {
+        return cellWidths[index];
+    }
+
+    // @since $SNAPSHOT; the cell at the horizontal offset x, or -1
+    private int cellIndex(int x) {
+        final int size = Math.min(layouts.size(), cellWidths.length);
+        int left = 0;
+        for (int i = 0; i < size; i++) {
+            final int right = left + cellWidths[i];
+            if (x >= left && x < right) {
+                return i;
+            }
+            left = right;
+        }
+        return -1;
+    }
+
+    // @since $SNAPSHOT;
+    private int cellLeft(int index) {
+        int left = 0;
+        for (int i = 0; i < index; i++) {
+            left += cellWidths[i];
+        }
+        return left;
+    }
+
+    /**
+     * The width of a cell when columns have equal widths. With columns sized to their content
+     * ({@link TableTheme#tableColumnsSizedToContent()}), cells differ in width.
+     *
      * @since 4.6.0
      */
     public int cellWidth() {
