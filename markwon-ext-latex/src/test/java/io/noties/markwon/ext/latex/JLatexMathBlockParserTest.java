@@ -5,6 +5,7 @@ import androidx.annotation.NonNull;
 import org.commonmark.internal.BlockContinueImpl;
 import org.commonmark.internal.BlockStartImpl;
 import org.commonmark.internal.util.Parsing;
+import org.commonmark.parser.SourceLine;
 import org.commonmark.parser.block.BlockStart;
 import org.commonmark.parser.block.ParserState;
 import org.junit.Before;
@@ -153,7 +154,7 @@ public class JLatexMathBlockParserTest {
 
         when(state.getIndent()).thenReturn(i);
         when(state.getNextNonSpaceIndex()).thenReturn(i);
-        when(state.getLine()).thenReturn(line);
+        when(state.getLine()).thenReturn(SourceLine.of(line, null));
 
         return state;
     }

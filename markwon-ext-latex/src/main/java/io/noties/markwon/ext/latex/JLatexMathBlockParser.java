@@ -2,14 +2,15 @@ package io.noties.markwon.ext.latex;
 
 import androidx.annotation.NonNull;
 
-import org.commonmark.internal.util.Parsing;
 import org.commonmark.node.Block;
+import org.commonmark.parser.SourceLine;
 import org.commonmark.parser.block.AbstractBlockParser;
 import org.commonmark.parser.block.AbstractBlockParserFactory;
 import org.commonmark.parser.block.BlockContinue;
 import org.commonmark.parser.block.BlockStart;
 import org.commonmark.parser.block.MatchedBlockParser;
 import org.commonmark.parser.block.ParserState;
+import org.commonmark.text.Characters;
 
 /**
  * @since 4.3.0 (although there was a class with the same name,
@@ -19,6 +20,9 @@ class JLatexMathBlockParser extends AbstractBlockParser {
 
     private static final char DOLLAR = '$';
     private static final char SPACE = ' ';
+
+    // lines indented by 4 or more spaces are indented code
+    private static final int CODE_BLOCK_INDENT = 4;
 
     private final JLatexMathBlock block = new JLatexMathBlock();
 
@@ -38,15 +42,15 @@ class JLatexMathBlockParser extends AbstractBlockParser {
     @Override
     public BlockContinue tryContinue(ParserState parserState) {
         final int nextNonSpaceIndex = parserState.getNextNonSpaceIndex();
-        final CharSequence line = parserState.getLine();
+        final CharSequence line = parserState.getLine().getContent();
         final int length = line.length();
 
         // check for closing
-        if (parserState.getIndent() < Parsing.CODE_BLOCK_INDENT) {
+        if (parserState.getIndent() < CODE_BLOCK_INDENT) {
             if (consume(DOLLAR, line, nextNonSpaceIndex, length) == signs) {
                 // okay, we have our number of signs
                 // let's consume spaces until the end
-                if (Parsing.skip(SPACE, line, nextNonSpaceIndex + signs, length) == length) {
+                if (Characters.skip(SPACE, line, nextNonSpaceIndex + signs, length) == length) {
                     return BlockContinue.finished();
                 }
             }
@@ -56,8 +60,8 @@ class JLatexMathBlockParser extends AbstractBlockParser {
     }
 
     @Override
-    public void addLine(CharSequence line) {
-        builder.append(line);
+    public void addLine(SourceLine line) {
+        builder.append(line.getContent());
         builder.append('\n');
     }
 
@@ -72,7 +76,7 @@ class JLatexMathBlockParser extends AbstractBlockParser {
         public BlockStart tryStart(ParserState state, MatchedBlockParser matchedBlockParser) {
 
             // let's define the spec:
-            //  * 0-3 spaces before are allowed (Parsing.CODE_BLOCK_INDENT = 4)
+            //  * 0-3 spaces before are allowed (CODE_BLOCK_INDENT = 4)
             //  * 2+ subsequent `$` signs
             //  * any optional amount of spaces
             //  * new line
@@ -81,12 +85,12 @@ class JLatexMathBlockParser extends AbstractBlockParser {
             final int indent = state.getIndent();
 
             // check if it's an indented code block
-            if (indent >= Parsing.CODE_BLOCK_INDENT) {
+            if (indent >= CODE_BLOCK_INDENT) {
                 return BlockStart.none();
             }
 
             final int nextNonSpaceIndex = state.getNextNonSpaceIndex();
-            final CharSequence line = state.getLine();
+            final CharSequence line = state.getLine().getContent();
             final int length = line.length();
 
             final int signs = consume(DOLLAR, line, nextNonSpaceIndex, length);
@@ -97,7 +101,7 @@ class JLatexMathBlockParser extends AbstractBlockParser {
             }
 
             // consume spaces until the end of the line, if any other content is found -> NONE
-            if (Parsing.skip(SPACE, line, nextNonSpaceIndex + signs, length) != length) {
+            if (Characters.skip(SPACE, line, nextNonSpaceIndex + signs, length) != length) {
                 return BlockStart.none();
             }
 

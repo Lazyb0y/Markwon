@@ -3,35 +3,35 @@ package io.noties.markwon.inlineparser;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import org.commonmark.internal.Bracket;
-import org.commonmark.internal.Delimiter;
-import org.commonmark.node.Link;
 import org.commonmark.node.LinkReferenceDefinition;
 import org.commonmark.node.Node;
 import org.commonmark.node.Text;
+import org.commonmark.parser.beta.InlineParserState;
 
-import java.util.Map;
 import java.util.regex.Pattern;
 
-public interface MarkwonInlineParserContext {
+/**
+ * The state of the inline parser that an {@link InlineProcessor} works with: the input as a
+ * {@code String} with an index into it, or the parser's {@link #scanner()}. Both move together.
+ * The scanner is available since $SNAPSHOT;
+ */
+public interface MarkwonInlineParserContext extends InlineParserState {
 
     @NonNull
     Node block();
 
+    /**
+     * The whole inline content being parsed, with lines separated by {@code \n}.
+     */
     @NonNull
     String input();
 
+    /**
+     * The current index in {@link #input()}.
+     */
     int index();
 
     void setIndex(int index);
-
-    Bracket lastBracket();
-
-    Delimiter lastDelimiter();
-
-    void addBracket(Bracket bracket);
-
-    void removeLastBracket();
 
     void spnl();
 
@@ -51,14 +51,4 @@ public interface MarkwonInlineParserContext {
 
     @Nullable
     LinkReferenceDefinition getLinkReferenceDefinition(String label);
-
-    @Nullable
-    String parseLinkDestination();
-
-    @Nullable
-    String parseLinkTitle();
-
-    int parseLinkLabel();
-
-    void processDelimiters(Delimiter stackBottom);
 }

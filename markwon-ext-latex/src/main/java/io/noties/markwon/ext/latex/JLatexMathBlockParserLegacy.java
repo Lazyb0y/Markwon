@@ -1,6 +1,7 @@
 package io.noties.markwon.ext.latex;
 
 import org.commonmark.node.Block;
+import org.commonmark.parser.SourceLine;
 import org.commonmark.parser.block.AbstractBlockParser;
 import org.commonmark.parser.block.AbstractBlockParserFactory;
 import org.commonmark.parser.block.BlockContinue;
@@ -35,13 +36,13 @@ class JLatexMathBlockParserLegacy extends AbstractBlockParser {
     }
 
     @Override
-    public void addLine(CharSequence line) {
+    public void addLine(SourceLine line) {
 
         if (builder.length() > 0) {
             builder.append('\n');
         }
 
-        builder.append(line);
+        builder.append(line.getContent());
 
         final int length = builder.length();
         if (length > 1) {
@@ -63,7 +64,10 @@ class JLatexMathBlockParserLegacy extends AbstractBlockParser {
         @Override
         public BlockStart tryStart(ParserState state, MatchedBlockParser matchedBlockParser) {
 
-            final CharSequence line = state.getLine();
+            final SourceLine sourceLine = state.getLine();
+            final CharSequence line = sourceLine != null
+                    ? sourceLine.getContent()
+                    : null;
             final int length = line != null
                     ? line.length()
                     : 0;

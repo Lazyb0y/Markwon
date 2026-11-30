@@ -1,10 +1,11 @@
 package io.noties.markwon.inlineparser;
 
-import org.commonmark.node.Link;
-import org.commonmark.node.Node;
-import org.commonmark.node.Text;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
-import java.util.regex.Pattern;
+import org.commonmark.internal.inline.AutolinkInlineParser;
+import org.commonmark.node.Node;
+import org.commonmark.parser.beta.InlineContentParserFactory;
 
 /**
  * Parses autolinks, for example {@code <me@mydoma.in>}
@@ -13,32 +14,20 @@ import java.util.regex.Pattern;
  */
 public class AutolinkInlineProcessor extends InlineProcessor {
 
-    private static final Pattern EMAIL_AUTOLINK = Pattern
-            .compile("^<([a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*)>");
-
-    private static final Pattern AUTOLINK = Pattern
-            .compile("^<[a-zA-Z][a-zA-Z0-9.+-]{1,31}:[^<>\u0000-\u0020]*>");
-
     @Override
     public char specialCharacter() {
         return '<';
     }
 
+    @Nullable
     @Override
-    protected Node parse() {
-        String m;
-        if ((m = match(EMAIL_AUTOLINK)) != null) {
-            String dest = m.substring(1, m.length() - 1);
-            Link node = new Link("mailto:" + dest, null);
-            node.appendChild(new Text(dest));
-            return node;
-        } else if ((m = match(AUTOLINK)) != null) {
-            String dest = m.substring(1, m.length() - 1);
-            Link node = new Link(dest, null);
-            node.appendChild(new Text(dest));
-            return node;
-        } else {
-            return null;
-        }
+    public Node parse(@NonNull MarkwonInlineParserContext context) {
+        return parseWith(new AutolinkInlineParser(), context);
+    }
+
+    @NonNull
+    @Override
+    InlineContentParserFactory factory() {
+        return new AutolinkInlineParser.Factory();
     }
 }

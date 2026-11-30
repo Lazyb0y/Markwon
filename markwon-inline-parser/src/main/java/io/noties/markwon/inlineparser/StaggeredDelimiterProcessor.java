@@ -1,17 +1,22 @@
 package io.noties.markwon.inlineparser;
 
-import org.commonmark.node.Text;
 import org.commonmark.parser.delimiter.DelimiterProcessor;
 import org.commonmark.parser.delimiter.DelimiterRun;
 
 import java.util.LinkedList;
 import java.util.ListIterator;
 
+/**
+ * Dispatches to one of several delimiter processors for the same character, depending on the
+ * length of the delimiter run. All of them must have different minimum lengths. A run goes to the
+ * processor with the largest minimum length it reaches, or to the one with the largest minimum
+ * length if it reaches none. From commonmark-java.
+ */
 class StaggeredDelimiterProcessor implements DelimiterProcessor {
 
     private final char delim;
     private int minLength = 0;
-    private LinkedList<DelimiterProcessor> processors = new LinkedList<>(); // in reverse getMinLength order
+    private final LinkedList<DelimiterProcessor> processors = new LinkedList<>(); // in reverse getMinLength order
 
     StaggeredDelimiterProcessor(char delim) {
         this.delim = delim;
@@ -64,12 +69,7 @@ class StaggeredDelimiterProcessor implements DelimiterProcessor {
     }
 
     @Override
-    public int getDelimiterUse(DelimiterRun opener, DelimiterRun closer) {
-        return findProcessor(opener.length()).getDelimiterUse(opener, closer);
-    }
-
-    @Override
-    public void process(Text opener, Text closer, int delimiterUse) {
-        findProcessor(delimiterUse).process(opener, closer, delimiterUse);
+    public int process(DelimiterRun openingRun, DelimiterRun closingRun) {
+        return findProcessor(openingRun.length()).process(openingRun, closingRun);
     }
 }
