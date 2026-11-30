@@ -342,15 +342,12 @@ public class TableRowSpan extends ReplacementSpan {
             spannable = new SpannableString(cell.text);
         }
 
-        final Layout layout = new StaticLayout(
-                spannable,
-                textPaint,
-                width,
-                alignment(cell.alignment),
-                1.0F,
-                0.0F,
-                false
-        );
+        // the same settings as the deprecated StaticLayout constructor this replaces
+        final Layout layout = StaticLayout.Builder.obtain(spannable, 0, spannable.length(), textPaint, width)
+                .setAlignment(alignment(cell.alignment))
+                .setLineSpacing(0.0F, 1.0F)
+                .setIncludePad(false)
+                .build();
 
         // @since 4.4.0
         TextLayoutSpan.applyTo(spannable, layout);
