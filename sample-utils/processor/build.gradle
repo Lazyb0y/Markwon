@@ -10,9 +10,7 @@ sourceSets {
 }
 
 dependencies {
-    deps.with {
-        implementation it['x-annotations']
-        implementation it['gson']
-        implementation it['commons-io']
-    }
+    implementation libs.androidx.annotation
+    implementation libs.gson
+    implementation libs.commons.io
 }

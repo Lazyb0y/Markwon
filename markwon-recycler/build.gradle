@@ -14,9 +14,7 @@ dependencies {
 
     api project(':markwon-core')
 
-    deps.with {
-        api it['x-recycler-view']
-    }
+    api libs.androidx.recyclerview
 }
 
 registerArtifact(this)

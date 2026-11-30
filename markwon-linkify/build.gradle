@@ -11,11 +11,9 @@ android {
 }
 
 dependencies {
-    deps.with {
-        // To use LinkifyCompat
-        // note that this dependency must be added on a client side explicitly
-        compileOnly it['x-core']
-    }
+    // To use LinkifyCompat
+    // note that this dependency must be added on a client side explicitly
+    compileOnly libs.androidx.core
 
     api project(':markwon-core')
 }
