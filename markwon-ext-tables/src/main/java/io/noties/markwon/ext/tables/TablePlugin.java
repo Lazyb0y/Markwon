@@ -104,6 +104,9 @@ public class TablePlugin extends AbstractMarkwonPlugin {
         private boolean tableRowIsHeader;
         private int tableRows;
 
+        // @since $SNAPSHOT; the columns of the table being visited, when sized to their content
+        private TableColumns tableColumns;
+
         TableVisitor(@NonNull TableTheme tableTheme) {
             this.tableTheme = tableTheme;
         }
@@ -112,6 +115,7 @@ public class TablePlugin extends AbstractMarkwonPlugin {
             pendingTableRow = null;
             tableRowIsHeader = false;
             tableRows = 0;
+            tableColumns = null;
         }
 
         void configure(@NonNull MarkwonVisitor.Builder builder) {
@@ -125,7 +129,13 @@ public class TablePlugin extends AbstractMarkwonPlugin {
 
                             final int length = visitor.length();
 
+                            tableColumns = tableTheme.tableColumnsSizedToContent()
+                                    ? new TableColumns()
+                                    : null;
+
                             visitor.visitChildren(tableBlock);
+
+                            tableColumns = null;
 
                             // @since 4.3.1 apply table span for the full table
                             visitor.setSpans(length, new TableSpan());
@@ -207,7 +217,8 @@ public class TablePlugin extends AbstractMarkwonPlugin {
                         tableTheme,
                         pendingTableRow,
                         tableRowIsHeader,
-                        tableRows % 2 == 1);
+                        tableRows % 2 == 1,
+                        tableColumns);
 
                 tableRows = tableRowIsHeader
                         ? 0

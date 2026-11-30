@@ -1,5 +1,18 @@
 [
   {
+    "javaClassName": "io.noties.markwon.app.samples.table.TableColumnsSizedToContentSample",
+    "id": "20261130160000",
+    "title": "Table columns sized to content",
+    "description": "Columns as wide as their text needs, instead of equal widths",
+    "artifacts": [
+      "EXT_TABLES"
+    ],
+    "tags": [
+      "rendering",
+      "theme"
+    ]
+  },
+  {
     "javaClassName": "io.noties.markwon.app.samples.CopyCodeBlockSample",
     "id": "20210315112847",
     "title": "Copy code block",
