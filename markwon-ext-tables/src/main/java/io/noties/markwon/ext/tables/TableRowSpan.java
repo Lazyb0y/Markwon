@@ -152,7 +152,8 @@ public class TableRowSpan extends ReplacementSpan {
             int bottom,
             @NonNull Paint p) {
 
-        final int spanWidth = SpanUtils.width(canvas, text);
+        // a TextView narrower than its horizontal padding leaves a negative width
+        final int spanWidth = Math.max(0, SpanUtils.width(canvas, text));
         if (recreateLayouts(spanWidth)) {
             width = spanWidth;
             // @since 4.3.1 it's important to cast to TextPaint in order to display links, etc
@@ -299,7 +300,8 @@ public class TableRowSpan extends ReplacementSpan {
     }
 
     private boolean recreateLayouts(int newWidth) {
-        return width != newWidth;
+        // width starts at 0, so a first draw at width 0 must still create the layouts
+        return width != newWidth || layouts.isEmpty();
     }
 
     private void makeNewLayouts() {
@@ -308,7 +310,8 @@ public class TableRowSpan extends ReplacementSpan {
 
         final int columns = cells.size();
         final int padding = theme.tableCellPadding() * 2;
-        final int w = cellWidth(columns) - padding;
+        // a column narrower than its padding leaves no room for text; StaticLayout throws on a negative width
+        final int w = Math.max(0, cellWidth(columns) - padding);
 
         this.layouts.clear();
 
@@ -393,6 +396,9 @@ public class TableRowSpan extends ReplacementSpan {
     public Layout findLayoutForHorizontalOffset(int x) {
         final int size = layouts.size();
         final int w = cellWidth(size);
+        if (w <= 0) {
+            return null;
+        }
         final int i = x / w;
         if (i >= size) {
             return null;
