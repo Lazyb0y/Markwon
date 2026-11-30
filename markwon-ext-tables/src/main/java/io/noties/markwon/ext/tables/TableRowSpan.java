@@ -248,9 +248,6 @@ public class TableRowSpan extends ReplacementSpan {
         final int borderWidth = theme.tableBorderWidth(paint);
         final boolean drawBorder = borderWidth > 0;
 
-        // why divided by 4 gives a more or less good result is still not clear (shouldn't it be 2?)
-        final int heightDiff = (bottom - top - height) / 4;
-
         // required for borderTop calculation
         final boolean isFirstTableRow;
 
@@ -334,7 +331,7 @@ public class TableRowSpan extends ReplacementSpan {
                     }
                 }
 
-                canvas.translate(padding, padding + heightDiff);
+                canvas.translate(padding, cellTop(borderTop, borderBottom, layout.getHeight()));
                 layout.draw(canvas);
 
                 if (layout.getHeight() > maxHeight) {
@@ -351,6 +348,18 @@ public class TableRowSpan extends ReplacementSpan {
                 invalidator.invalidate();
             }
         }
+    }
+
+    /**
+     * Where a cell's text starts, so that it's centered vertically between the row's borders: the
+     * space above and below it is the same, the cell padding plus half of any line spacing the
+     * TextView adds to the row.
+     *
+     * @since $SNAPSHOT;
+     */
+    @VisibleForTesting
+    static int cellTop(int borderTop, int borderBottom, int textHeight) {
+        return borderTop + (borderBottom - borderTop - textHeight) / 2;
     }
 
     private boolean recreateLayouts(int newWidth, boolean newRtl) {
