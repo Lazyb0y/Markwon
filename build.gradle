@@ -1,16 +1,11 @@
 // Versions of the plugins and the libraries are in gradle/libs.versions.toml
-buildscript {
-    repositories {
-        google()
-        mavenCentral()
-        gradlePluginPortal()
-    }
-    dependencies {
-        classpath libs.android.gradlePlugin
-        classpath libs.android.gradleKotlin
-        classpath libs.gradleVersionsPlugin
-        classpath libs.kotlin.gradlePlugin
-    }
+plugins {
+    alias(libs.plugins.android.application) apply false
+    alias(libs.plugins.android.library) apply false
+    alias(libs.plugins.android.legacyKapt) apply false
+    alias(libs.plugins.kotlin.android) apply false
+    alias(libs.plugins.kotlin.parcelize) apply false
+    alias(libs.plugins.gradleVersions)
 }
 
 allprojects {
@@ -71,7 +66,6 @@ ext {
 }
 
 task checkUpdates {
-    apply plugin: 'com.github.ben-manes.versions'
     dependsOn 'dependencyUpdates'
 }
 
