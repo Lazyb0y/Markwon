@@ -1,10 +1,11 @@
 package io.noties.markwon.inlineparser;
 
-import org.commonmark.internal.util.Escaping;
-import org.commonmark.internal.util.Html5Entities;
-import org.commonmark.node.Node;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
-import java.util.regex.Pattern;
+import org.commonmark.internal.inline.EntityInlineParser;
+import org.commonmark.node.Node;
+import org.commonmark.parser.beta.InlineContentParserFactory;
 
 /**
  * Parses HTML entities {@code &amp;}
@@ -13,20 +14,20 @@ import java.util.regex.Pattern;
  */
 public class EntityInlineProcessor extends InlineProcessor {
 
-    private static final Pattern ENTITY_HERE = Pattern.compile('^' + Escaping.ENTITY, Pattern.CASE_INSENSITIVE);
-
     @Override
     public char specialCharacter() {
         return '&';
     }
 
+    @Nullable
     @Override
-    protected Node parse() {
-        String m;
-        if ((m = match(ENTITY_HERE)) != null) {
-            return text(Html5Entities.entityToString(m));
-        } else {
-            return null;
-        }
+    public Node parse(@NonNull MarkwonInlineParserContext context) {
+        return parseWith(new EntityInlineParser(), context);
+    }
+
+    @NonNull
+    @Override
+    InlineContentParserFactory factory() {
+        return new EntityInlineParser.Factory();
     }
 }

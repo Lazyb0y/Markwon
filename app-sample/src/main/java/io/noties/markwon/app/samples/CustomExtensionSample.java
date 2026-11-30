@@ -293,38 +293,38 @@ class IconProcessor implements DelimiterProcessor {
   }
 
   @Override
-  public int getDelimiterUse(DelimiterRun opener, DelimiterRun closer) {
-    return opener.length() >= 1 && closer.length() >= 1 ? 1 : 0;
-  }
+  public int process(DelimiterRun openingRun, DelimiterRun closingRun) {
+    if (openingRun.length() < 1 || closingRun.length() < 1) {
+      return 0;
+    }
 
-  @Override
-  public void process(Text opener, Text closer, int delimiterUse) {
+    final Text opener = openingRun.getOpener();
+    final Text closer = closingRun.getCloser();
 
     final IconGroupNode iconGroupNode = new IconGroupNode();
 
-    final Node next = opener.getNext();
-
     boolean handled = false;
 
-    // process only if we have exactly one Text node
-    if (next instanceof Text && next.getNext() == closer) {
+    // process only if there is only text between the delimiters
+    final String text = textBetween(opener, closer);
 
-      final String text = ((Text) next).getLiteral();
+    if (!TextUtils.isEmpty(text)) {
 
-      if (!TextUtils.isEmpty(text)) {
-
-        // attempt to match
-        final Matcher matcher = PATTERN.matcher(text);
-        if (matcher.matches()) {
-          final IconNode iconNode = new IconNode(
-            matcher.group(1),
-            matcher.group(2),
-            matcher.group(3)
-          );
-          iconGroupNode.appendChild(iconNode);
-          next.unlink();
-          handled = true;
+      // attempt to match
+      final Matcher matcher = PATTERN.matcher(text);
+      if (matcher.matches()) {
+        final IconNode iconNode = new IconNode(
+          matcher.group(1),
+          matcher.group(2),
+          matcher.group(3)
+        );
+        iconGroupNode.appendChild(iconNode);
+        Node node;
+        for (Node tmp = opener.getNext(); tmp != null && tmp != closer; tmp = node) {
+          node = tmp.getNext();
+          tmp.unlink();
         }
+        handled = true;
       }
     }
 
@@ -345,6 +345,22 @@ class IconProcessor implements DelimiterProcessor {
     }
 
     opener.insertBefore(iconGroupNode);
+
+    return 1;
+  }
+
+  // The text between the delimiters, or null if there is something other than text. The parser
+  // merges adjacent text only at the end, so a name with `_` is still split into several nodes.
+  @Nullable
+  private static String textBetween(@NonNull Node opener, @NonNull Node closer) {
+    final StringBuilder builder = new StringBuilder();
+    for (Node node = opener.getNext(); node != null && node != closer; node = node.getNext()) {
+      if (!(node instanceof Text)) {
+        return null;
+      }
+      builder.append(((Text) node).getLiteral());
+    }
+    return builder.toString();
   }
 
   private static int iconDefinitionEnd(int index, @NonNull StringBuilder builder) {

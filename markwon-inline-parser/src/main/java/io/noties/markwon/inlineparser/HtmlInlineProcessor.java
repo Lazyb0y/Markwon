@@ -1,10 +1,11 @@
 package io.noties.markwon.inlineparser;
 
-import org.commonmark.internal.util.Parsing;
-import org.commonmark.node.HtmlInline;
-import org.commonmark.node.Node;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
-import java.util.regex.Pattern;
+import org.commonmark.internal.inline.HtmlInlineParser;
+import org.commonmark.node.Node;
+import org.commonmark.parser.beta.InlineContentParserFactory;
 
 /**
  * Parses inline HTML tags
@@ -13,28 +14,20 @@ import java.util.regex.Pattern;
  */
 public class HtmlInlineProcessor extends InlineProcessor {
 
-    private static final String HTMLCOMMENT = "<!---->|<!--(?:-?[^>-])(?:-?[^-])*-->";
-    private static final String PROCESSINGINSTRUCTION = "[<][?].*?[?][>]";
-    private static final String DECLARATION = "<![A-Z]+\\s+[^>]*>";
-    private static final String CDATA = "<!\\[CDATA\\[[\\s\\S]*?\\]\\]>";
-    private static final String HTMLTAG = "(?:" + Parsing.OPENTAG + "|" + Parsing.CLOSETAG + "|" + HTMLCOMMENT
-            + "|" + PROCESSINGINSTRUCTION + "|" + DECLARATION + "|" + CDATA + ")";
-    private static final Pattern HTML_TAG = Pattern.compile('^' + HTMLTAG, Pattern.CASE_INSENSITIVE);
-
     @Override
     public char specialCharacter() {
         return '<';
     }
 
+    @Nullable
     @Override
-    protected Node parse() {
-        String m = match(HTML_TAG);
-        if (m != null) {
-            HtmlInline node = new HtmlInline();
-            node.setLiteral(m);
-            return node;
-        } else {
-            return null;
-        }
+    public Node parse(@NonNull MarkwonInlineParserContext context) {
+        return parseWith(new HtmlInlineParser(), context);
+    }
+
+    @NonNull
+    @Override
+    InlineContentParserFactory factory() {
+        return new HtmlInlineParser.Factory();
     }
 }

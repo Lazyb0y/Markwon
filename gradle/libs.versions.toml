@@ -11,7 +11,7 @@ core = "1.19.1"
 appcompat = "1.8.0"
 cardview = "1.0.0"
 fragment = "1.9.1"
-commonmark = "0.13.0"
+commonmark = "0.33.0"
 androidsvg = "1.4"
 androidGifDrawable = "1.2.32"
 jlatexmathAndroid = "0.2.0"
@@ -41,10 +41,10 @@ androidx-cardview = { group = "androidx.cardview", name = "cardview", version.re
 androidx-fragment = { group = "androidx.fragment", name = "fragment", version.ref = "fragment" }
 kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlin" }
 
-commonmark = { group = "com.atlassian.commonmark", name = "commonmark", version.ref = "commonmark" }
-commonmarkExtGfmStrikethrough = { group = "com.atlassian.commonmark", name = "commonmark-ext-gfm-strikethrough", version.ref = "commonmark" }
-commonmarkExtGfmTables = { group = "com.atlassian.commonmark", name = "commonmark-ext-gfm-tables", version.ref = "commonmark" }
-commonmarkTestUtil = { group = "com.atlassian.commonmark", name = "commonmark-test-util", version.ref = "commonmark" }
+commonmark = { group = "org.commonmark", name = "commonmark", version.ref = "commonmark" }
+commonmarkExtGfmStrikethrough = { group = "org.commonmark", name = "commonmark-ext-gfm-strikethrough", version.ref = "commonmark" }
+commonmarkExtGfmTables = { group = "org.commonmark", name = "commonmark-ext-gfm-tables", version.ref = "commonmark" }
+commonmarkTestUtil = { group = "org.commonmark", name = "commonmark-test-util", version.ref = "commonmark" }
 
 androidsvg = { group = "com.caverock", name = "androidsvg", version.ref = "androidsvg" }
 # markwon-image only compiles against android-gif-drawable (compileOnly): apps that show GIFs add the
