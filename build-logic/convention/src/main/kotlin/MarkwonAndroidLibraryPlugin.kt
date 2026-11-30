@@ -33,10 +33,10 @@ class MarkwonAndroidLibraryPlugin : Plugin<Project> {
                 targetSdk = version("targetSdk")
             }
 
-            // AGP 9 defaults to Java 11 bytecode; the libraries stay on Java 8
+            // Java 11 bytecode, AGP's default; apps' D8 desugars it for older Android versions
             compileOptions {
-                sourceCompatibility = JavaVersion.VERSION_1_8
-                targetCompatibility = JavaVersion.VERSION_1_8
+                sourceCompatibility = JavaVersion.VERSION_11
+                targetCompatibility = JavaVersion.VERSION_11
             }
         }
 
