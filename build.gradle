@@ -73,10 +73,8 @@ ext {
     final def daggerVersion = '2.10'
     final def coilVersion = '0.13.0'
 
-    // please note that `pl.droidsonroids.gif:android-gif-drawable:1.2.15` is used due to the minimum
-    // api level mismatch that Markwon supports (16) and later versions of AndroidGifDrawable (17).
-    // It should not be a problem as this dependency is used as `compileOnly` and users
-    // must specify version explicitly (until library's API changes...)
+    // markwon-image only compiles against android-gif-drawable (`compileOnly`): apps that show GIFs
+    // add the version they want themselves. The sample app uses the same version.
 
     deps = [
             'x-annotations'           : 'androidx.annotation:annotation:1.1.0',
@@ -89,9 +87,7 @@ ext {
             'commonmark-strikethrough': "com.atlassian.commonmark:commonmark-ext-gfm-strikethrough:$commonMarkVersion",
             'commonmark-table'        : "com.atlassian.commonmark:commonmark-ext-gfm-tables:$commonMarkVersion",
             'android-svg'             : 'com.caverock:androidsvg:1.4',
-            // we need 2 gif artifacts at long as we have a difference in version used for API compatibility
-            'android-gif'             : 'pl.droidsonroids.gif:android-gif-drawable:1.2.15',
-            'android-gif-impl'        : 'pl.droidsonroids.gif:android-gif-drawable:1.2.20',
+            'android-gif'             : 'pl.droidsonroids.gif:android-gif-drawable:1.2.20',
             'jlatexmath-android'      : 'ru.noties:jlatexmath-android:0.2.0',
             'okhttp'                  : 'com.squareup.okhttp3:okhttp:3.9.0',
             'prism4j'                 : 'io.noties:prism4j:2.0.0',
