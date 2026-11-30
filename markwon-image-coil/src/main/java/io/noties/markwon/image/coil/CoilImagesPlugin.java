@@ -1,6 +1,7 @@
 package io.noties.markwon.image.coil;
 
 import android.content.Context;
+import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
 import android.text.Spanned;
 import android.widget.TextView;
@@ -14,11 +15,12 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import coil.Coil;
-import coil.ImageLoader;
-import coil.request.ImageRequest;
-import coil.request.Disposable;
-import coil.target.Target;
+import coil3.ImageLoader;
+import coil3.Image_androidKt;
+import coil3.SingletonImageLoader;
+import coil3.request.Disposable;
+import coil3.request.ImageRequest;
+import coil3.target.Target;
 import io.noties.markwon.AbstractMarkwonPlugin;
 import io.noties.markwon.MarkwonConfiguration;
 import io.noties.markwon.MarkwonSpansFactory;
@@ -29,6 +31,9 @@ import io.noties.markwon.image.DrawableUtils;
 import io.noties.markwon.image.ImageSpanFactory;
 
 /**
+ * Loads images with Coil 3 (since $SNAPSHOT;). To load images over the network, Coil needs a
+ * network artifact, for example {@code io.coil-kt.coil3:coil-network-okhttp}.
+ *
  * @author Tyler Wong
  * @since 4.2.0
  */
@@ -42,22 +47,12 @@ public class CoilImagesPlugin extends AbstractMarkwonPlugin {
         void cancel(@NonNull Disposable disposable);
     }
 
+    /**
+     * Uses Coil's singleton image loader, which needs the {@code io.coil-kt.coil3:coil} artifact.
+     */
     @NonNull
     public static CoilImagesPlugin create(@NonNull final Context context) {
-        return create(new CoilStore() {
-            @NonNull
-            @Override
-            public ImageRequest load(@NonNull AsyncDrawable drawable) {
-                return new ImageRequest.Builder(context)
-                        .data(drawable.getDestination())
-                        .build();
-            }
-
-            @Override
-            public void cancel(@NonNull Disposable disposable) {
-                disposable.dispose();
-            }
-        }, Coil.imageLoader(context));
+        return create(context, SingletonImageLoader.get(context));
     }
 
     @NonNull
@@ -126,8 +121,12 @@ public class CoilImagesPlugin extends AbstractMarkwonPlugin {
         @Override
         public void load(@NonNull AsyncDrawable drawable) {
             final AtomicBoolean loaded = new AtomicBoolean(false);
-            final Target target = new AsyncDrawableTarget(drawable, loaded);
-            final ImageRequest request = coilStore.load(drawable).newBuilder()
+            final ImageRequest storeRequest = coilStore.load(drawable);
+            final Target target = new AsyncDrawableTarget(
+                    drawable,
+                    loaded,
+                    storeRequest.getContext().getResources());
+            final ImageRequest request = storeRequest.newBuilder()
                     .target(target)
                     .build();
             // @since 4.5.1 execute can return result _before_ disposable is created,
@@ -160,20 +159,26 @@ public class CoilImagesPlugin extends AbstractMarkwonPlugin {
 
             private final AsyncDrawable drawable;
             private final AtomicBoolean loaded;
+            private final Resources resources;
 
-            private AsyncDrawableTarget(@NonNull AsyncDrawable drawable, @NonNull AtomicBoolean loaded) {
+            private AsyncDrawableTarget(
+                    @NonNull AsyncDrawable drawable,
+                    @NonNull AtomicBoolean loaded,
+                    @NonNull Resources resources) {
                 this.drawable = drawable;
                 this.loaded = loaded;
+                this.resources = resources;
             }
 
             @Override
-            public void onSuccess(@NonNull Drawable loadedDrawable) {
+            public void onSuccess(@NonNull coil3.Image result) {
                 // @since 4.5.1 check finished flag (result can be delivered _before_ disposable is created)
                 if (cache.remove(drawable) != null
                         || !loaded.get()) {
                     // mark
                     loaded.set(true);
                     if (drawable.isAttached()) {
+                        final Drawable loadedDrawable = Image_androidKt.asDrawable(result, resources);
                         DrawableUtils.applyIntrinsicBoundsIfEmpty(loadedDrawable);
                         drawable.setResult(loadedDrawable);
                     }
@@ -181,17 +186,19 @@ public class CoilImagesPlugin extends AbstractMarkwonPlugin {
             }
 
             @Override
-            public void onStart(@Nullable Drawable placeholder) {
+            public void onStart(@Nullable coil3.Image placeholder) {
                 if (placeholder != null && drawable.isAttached()) {
-                    DrawableUtils.applyIntrinsicBoundsIfEmpty(placeholder);
-                    drawable.setResult(placeholder);
+                    final Drawable placeholderDrawable = Image_androidKt.asDrawable(placeholder, resources);
+                    DrawableUtils.applyIntrinsicBoundsIfEmpty(placeholderDrawable);
+                    drawable.setResult(placeholderDrawable);
                 }
             }
 
             @Override
-            public void onError(@Nullable Drawable errorDrawable) {
+            public void onError(@Nullable coil3.Image error) {
                 if (cache.remove(drawable) != null) {
-                    if (errorDrawable != null && drawable.isAttached()) {
+                    if (error != null && drawable.isAttached()) {
+                        final Drawable errorDrawable = Image_androidKt.asDrawable(error, resources);
                         DrawableUtils.applyIntrinsicBoundsIfEmpty(errorDrawable);
                         drawable.setResult(errorDrawable);
                     }

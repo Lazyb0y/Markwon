@@ -9,8 +9,8 @@ android {
 dependencies {
     api(project(":markwon-core"))
 
-    // @since 4.5.1 declare `coil-base` as api dependency (would require users
-    //  to have explicit coil dependency)
-    api(libs.coilBase)
+    // coil-core is the api dependency; the coil artifact with the singleton image loader is
+    //  needed only for CoilImagesPlugin.create(Context)
+    api(libs.coilCore)
     compileOnly(libs.coil)
 }
