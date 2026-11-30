@@ -64,7 +64,7 @@ ext {
 
     config = [
             'compile-sdk'    : 36,
-            'target-sdk'     : 29,
+            'target-sdk'     : 36,
             'min-sdk'        : 24,
             'push-aar-gradle': 'https://raw.githubusercontent.com/noties/gradle-mvn-push/master/gradle-mvn-push-aar.gradle'
     ]
