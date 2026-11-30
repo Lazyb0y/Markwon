@@ -337,6 +337,8 @@ public class AsyncDrawable extends Drawable {
 
     }
 
+    // Drawable.getOpacity() is deprecated since API 29, but it's still abstract, so drawables implement it
+    @SuppressWarnings("deprecation")
     @Override
     public int getOpacity() {
         final int opacity;
