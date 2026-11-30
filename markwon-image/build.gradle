@@ -22,5 +22,3 @@ dependencies {
     testImplementation libs.robolectric
     testImplementation libs.mockito.core
 }
-
-registerArtifact(this)
