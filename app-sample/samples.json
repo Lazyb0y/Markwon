@@ -1,5 +1,17 @@
 [
   {
+    "javaClassName": "io.noties.markwon.app.samples.table.TableHorizontalLinesSample",
+    "id": "20261130180000",
+    "title": "Table with horizontal lines",
+    "description": "A wider line under the header, and no lines between columns",
+    "artifacts": [
+      "EXT_TABLES"
+    ],
+    "tags": [
+      "theme"
+    ]
+  },
+  {
     "javaClassName": "io.noties.markwon.app.samples.table.TableRtlSample",
     "id": "20261130170000",
     "title": "Right-to-left table",

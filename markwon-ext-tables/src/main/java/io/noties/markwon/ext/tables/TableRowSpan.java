@@ -248,6 +248,13 @@ public class TableRowSpan extends ReplacementSpan {
         final int borderWidth = theme.tableBorderWidth(paint);
         final boolean drawBorder = borderWidth > 0;
 
+        // @since $SNAPSHOT; the line under the header can be wider than the other borders, or the
+        // only line; vertical borders can be off
+        final int bottomBorderWidth = header
+                ? theme.tableHeaderBorderWidth(paint)
+                : borderWidth;
+        final boolean drawVerticalBorders = drawBorder && theme.tableVerticalBorders();
+
         // required for borderTop calculation
         final boolean isFirstTableRow;
 
@@ -268,20 +275,22 @@ public class TableRowSpan extends ReplacementSpan {
                 }
             }
 
-            // draw the line at the bottom
-            rect.set((int) x, bottom - borderWidth, width, bottom);
-            canvas.drawRect(rect, paint);
-
             isFirstTableRow = first;
         } else {
             isFirstTableRow = false;
+        }
+
+        // draw the line at the bottom
+        if (bottomBorderWidth > 0) {
+            rect.set((int) x, bottom - bottomBorderWidth, width, bottom);
+            canvas.drawRect(rect, paint);
         }
 
         final int borderWidthHalf = borderWidth / 2;
 
         // to NOT overlap borders inset top and bottom
         final int borderTop = isFirstTableRow ? borderWidth : 0;
-        final int borderBottom = bottom - top - borderWidth;
+        final int borderBottom = bottom - top - Math.max(0, bottomBorderWidth);
 
         Layout layout;
         for (int i = 0; i < size; i++) {
@@ -292,7 +301,7 @@ public class TableRowSpan extends ReplacementSpan {
                 canvas.translate(x + cellX(i), top);
 
                 // @since $SNAPSHOT; the same borders, mirrored: the first column is on the right
-                if (drawBorder && rtl) {
+                if (drawVerticalBorders && rtl) {
                     final int cellWidth = cellWidths[i];
                     if (i == 0) {
                         rect.set(cellWidth - borderWidth, borderTop, cellWidth, borderBottom);
@@ -305,7 +314,7 @@ public class TableRowSpan extends ReplacementSpan {
                         rect.set(0, borderTop, borderWidth, borderBottom);
                         canvas.drawRect(rect, paint);
                     }
-                } else if (drawBorder) {
+                } else if (drawVerticalBorders) {
                     // first vertical border will have full width (it cannot exceed canvas)
                     if (i == 0) {
                         rect.set(0, borderTop, borderWidth, borderBottom);
