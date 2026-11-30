@@ -1,7 +1,11 @@
 package io.noties.markwon.app.sample
 
+import android.os.Build
 import android.os.Bundle
 import android.view.Window
+import android.window.OnBackInvokedCallback
+import android.window.OnBackInvokedDispatcher
+import androidx.annotation.RequiresApi
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import io.noties.debug.Debug
@@ -14,6 +18,10 @@ class MainActivity : FragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            initBackCallback()
+        }
 
         if (supportFragmentManager.findFragmentById(Window.ID_ANDROID_CONTENT) == null) {
 
@@ -39,6 +47,27 @@ class MainActivity : FragmentActivity() {
                         .commit()
             }
         }
+    }
+
+    // With predictive back (the default from targetSdk 36) the system doesn't call onBackPressed(),
+    // so this callback goes back from a sample to the list. It's registered only while there's a
+    // screen to go back to, so on the list the system can animate back to the home screen.
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    private fun initBackCallback() {
+        val fragmentManager = supportFragmentManager
+        val callback = OnBackInvokedCallback { fragmentManager.popBackStack() }
+        val update = {
+            if (fragmentManager.backStackEntryCount > 0) {
+                onBackInvokedDispatcher.registerOnBackInvokedCallback(
+                        OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                        callback
+                )
+            } else {
+                onBackInvokedDispatcher.unregisterOnBackInvokedCallback(callback)
+            }
+        }
+        fragmentManager.addOnBackStackChangedListener { update() }
+        update()
     }
 
     override fun onRequestPermissionsResult(
