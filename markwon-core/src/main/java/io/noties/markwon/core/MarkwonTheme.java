@@ -181,6 +181,10 @@ public class MarkwonTheme {
     // @since 1.1.0
     protected final float[] headingTextSizeMultipliers;
 
+    // height of the blank line after a heading, by default (-1) a line of text
+    // @since $SNAPSHOT;
+    protected final int headingBlankLineHeight;
+
     // by default textColor with `THEMATIC_BREAK_DEF_ALPHA` applied alpha
     protected final int thematicBreakColor;
 
@@ -209,6 +213,7 @@ public class MarkwonTheme {
         this.headingBreakColor = builder.headingBreakColor;
         this.headingTypeface = builder.headingTypeface;
         this.headingTextSizeMultipliers = builder.headingTextSizeMultipliers;
+        this.headingBlankLineHeight = builder.headingBlankLineHeight;
         this.thematicBreakColor = builder.thematicBreakColor;
         this.thematicBreakHeight = builder.thematicBreakHeight;
     }
@@ -442,6 +447,15 @@ public class MarkwonTheme {
         }
     }
 
+    /**
+     * @return height of the blank line after a heading, or -1 when it is a line of text
+     * @see Builder#headingBlankLineHeight(int)
+     * @since $SNAPSHOT;
+     */
+    public int getHeadingBlankLineHeight() {
+        return headingBlankLineHeight;
+    }
+
     public void applyThematicBreakStyle(@NonNull Paint paint) {
         final int color;
         if (thematicBreakColor != 0) {
@@ -482,6 +496,7 @@ public class MarkwonTheme {
         private int headingBreakColor;
         private Typeface headingTypeface;
         private float[] headingTextSizeMultipliers;
+        private int headingBlankLineHeight = -1; // @since $SNAPSHOT;
         private int thematicBreakColor;
         private int thematicBreakHeight = -1;
 
@@ -508,6 +523,7 @@ public class MarkwonTheme {
             this.headingBreakColor = theme.headingBreakColor;
             this.headingTypeface = theme.headingTypeface;
             this.headingTextSizeMultipliers = theme.headingTextSizeMultipliers;
+            this.headingBlankLineHeight = theme.headingBlankLineHeight;
             this.thematicBreakColor = theme.thematicBreakColor;
             this.thematicBreakHeight = theme.thematicBreakHeight;
         }
@@ -661,6 +677,24 @@ public class MarkwonTheme {
         @NonNull
         public Builder headingTextSizeMultipliers(@Size(6) @NonNull float[] headingTextSizeMultipliers) {
             this.headingTextSizeMultipliers = headingTextSizeMultipliers;
+            return this;
+        }
+
+        /**
+         * A heading is separated from the next block by a blank line, as tall as a line of text.
+         * This sets the height of that blank line instead; 0 leaves no space. The line spacing
+         * of the TextView is still added. Pass -1 to go back to a line of text.
+         * <p>
+         * Applied by {@link io.noties.markwon.BlockHandlerDef}, so a custom
+         * {@link io.noties.markwon.MarkwonVisitor.BlockHandler} controls this space itself.
+         *
+         * @param headingBlankLineHeight height in pixels, or -1
+         * @return self
+         * @since $SNAPSHOT;
+         */
+        @NonNull
+        public Builder headingBlankLineHeight(@Px int headingBlankLineHeight) {
+            this.headingBlankLineHeight = headingBlankLineHeight;
             return this;
         }
 

@@ -1,5 +1,19 @@
 [
   {
+    "javaClassName": "io.noties.markwon.app.samples.HeadingBlankLineSample",
+    "id": "20261130190000",
+    "title": "Heading blank line height",
+    "description": "A smaller space between a heading and the text under it",
+    "artifacts": [
+      "CORE"
+    ],
+    "tags": [
+      "heading",
+      "spacing",
+      "theme"
+    ]
+  },
+  {
     "javaClassName": "io.noties.markwon.app.samples.table.TableHorizontalLinesSample",
     "id": "20261130180000",
     "title": "Table with horizontal lines",
