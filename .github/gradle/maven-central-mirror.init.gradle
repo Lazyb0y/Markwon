@@ -3,7 +3,7 @@
 // it first; the repositories the build declares still follow, for everything the mirror doesn't have.
 def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
 
-// Gradle plugins, before settings.gradle adds its own repositories
+// Gradle plugins, before settings.gradle.kts adds its own repositories
 beforeSettings { settings ->
     settings.pluginManagement.repositories {
         maven {

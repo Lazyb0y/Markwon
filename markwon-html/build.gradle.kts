@@ -1,24 +1,22 @@
 plugins {
-    id 'markwon.android.library'
+    id("markwon.android.library")
 }
 
 android {
-    namespace = 'io.noties.markwon.html'
+    namespace = "io.noties.markwon.html"
 }
 
 dependencies {
-
-    api project(':markwon-core')
+    api(project(":markwon-core"))
 
     // add a compileOnly dependency, so if this artifact is present
     // we will try to obtain a SpanFactory for a Strikethrough node and use
     // it to be consistent with markdown (please note that we do not use markwon plugin
     // for that in case if different implementation is used)
-    compileOnly libs.commonmarkExtGfmStrikethrough
+    compileOnly(libs.commonmarkExtGfmStrikethrough)
 
-    testImplementation libs.ixjava
+    testImplementation(libs.ixjava)
 
-    testImplementation libs.junit
-    testImplementation libs.robolectric
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
 }
-

@@ -1,8 +1,9 @@
 version: 2
 updates:
-  # The Gradle plugins, the Gradle wrapper and the dependencies in build.gradle. AndroidX and Kotlin
-  # updates come grouped, so each group arrives as one pull request. An update to a dependency the
-  # libraries expose changes what apps using Markwon resolve, so review those like an API change.
+  # The Gradle plugins, the Gradle wrapper and the dependencies in gradle/libs.versions.toml.
+  # AndroidX and Kotlin updates come grouped, so each group arrives as one pull request. An update
+  # to a dependency the libraries expose changes what apps using Markwon resolve, so review those
+  # like an API change.
   - package-ecosystem: gradle
     directory: /
     schedule:
