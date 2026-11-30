@@ -42,6 +42,9 @@ public class BlockQuoteSpan implements LeadingMarginSpan {
 
         final int width = theme.getBlockQuoteWidth();
 
+        // @since $SNAPSHOT; by default the stripe width
+        final int offset = theme.getBlockQuoteStripeOffset();
+
         paint.set(p);
 
         theme.applyBlockQuoteStyle(paint);
@@ -49,7 +52,7 @@ public class BlockQuoteSpan implements LeadingMarginSpan {
         final int left;
         final int right;
         {
-            final int l = x + (dir * width);
+            final int l = x + (dir * offset);
             final int r = l + (dir * width);
             left = Math.min(l, r);
             right = Math.max(l, r);
