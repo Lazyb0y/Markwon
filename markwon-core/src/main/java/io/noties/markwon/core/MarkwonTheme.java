@@ -166,6 +166,10 @@ public class MarkwonTheme {
 
     protected final int codeBlockTextSize;
 
+    // space on each side of inline code, by default (-1) a space of the code font
+    // @since $SNAPSHOT;
+    protected final int codeHorizontalPadding;
+
     // by default paint.getStrokeWidth
     protected final int headingBreakHeight;
 
@@ -209,6 +213,7 @@ public class MarkwonTheme {
         this.codeBlockTypeface = builder.codeBlockTypeface;
         this.codeTextSize = builder.codeTextSize;
         this.codeBlockTextSize = builder.codeBlockTextSize;
+        this.codeHorizontalPadding = builder.codeHorizontalPadding;
         this.headingBreakHeight = builder.headingBreakHeight;
         this.headingBreakColor = builder.headingBreakColor;
         this.headingTypeface = builder.headingTypeface;
@@ -386,6 +391,15 @@ public class MarkwonTheme {
     }
 
     /**
+     * @return space on each side of inline code, or -1 for a space of the code font
+     * @see Builder#codeHorizontalPadding(int)
+     * @since $SNAPSHOT;
+     */
+    public int getCodeHorizontalPadding() {
+        return codeHorizontalPadding;
+    }
+
+    /**
      * @since 3.0.0
      */
     public int getCodeBackgroundColor(@NonNull Paint paint) {
@@ -492,6 +506,7 @@ public class MarkwonTheme {
         private Typeface codeBlockTypeface; // @since 3.0.0
         private int codeTextSize;
         private int codeBlockTextSize; // @since 3.0.0
+        private int codeHorizontalPadding = -1; // @since $SNAPSHOT;
         private int headingBreakHeight = -1;
         private int headingBreakColor;
         private Typeface headingTypeface;
@@ -519,6 +534,7 @@ public class MarkwonTheme {
             this.codeBlockMargin = theme.codeBlockMargin;
             this.codeTypeface = theme.codeTypeface;
             this.codeTextSize = theme.codeTextSize;
+            this.codeHorizontalPadding = theme.codeHorizontalPadding;
             this.headingBreakHeight = theme.headingBreakHeight;
             this.headingBreakColor = theme.headingBreakColor;
             this.headingTypeface = theme.headingTypeface;
@@ -641,6 +657,21 @@ public class MarkwonTheme {
         @NonNull
         public Builder codeBlockTextSize(@Px int codeTextSize) {
             this.codeBlockTextSize = codeTextSize;
+            return this;
+        }
+
+        /**
+         * Inline code is padded on each side, inside its background, by a non-breaking space of
+         * the code font. This sets the width of that space instead; 0 leaves no padding and adds
+         * no spaces to the text. Pass -1 to go back to a space of the code font.
+         *
+         * @param codeHorizontalPadding width in pixels, or -1
+         * @return self
+         * @since $SNAPSHOT;
+         */
+        @NonNull
+        public Builder codeHorizontalPadding(@Px int codeHorizontalPadding) {
+            this.codeHorizontalPadding = codeHorizontalPadding;
             return this;
         }
 

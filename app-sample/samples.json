@@ -1,5 +1,18 @@
 [
   {
+    "javaClassName": "io.noties.markwon.app.samples.CodePaddingSample",
+    "id": "20261130200000",
+    "title": "Inline code padding",
+    "description": "Wider padding on each side of inline code",
+    "artifacts": [
+      "CORE"
+    ],
+    "tags": [
+      "padding",
+      "theme"
+    ]
+  },
+  {
     "javaClassName": "io.noties.markwon.app.samples.HeadingBlankLineSample",
     "id": "20261130190000",
     "title": "Heading blank line height",
