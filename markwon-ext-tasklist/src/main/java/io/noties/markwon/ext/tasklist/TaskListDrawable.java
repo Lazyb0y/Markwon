@@ -120,6 +120,8 @@ public class TaskListDrawable extends Drawable {
         paint.setColorFilter(colorFilter);
     }
 
+    // Drawable.getOpacity() is deprecated since API 29, but it's still abstract, so drawables implement it
+    @SuppressWarnings("deprecation")
     @Override
     public int getOpacity() {
         return PixelFormat.OPAQUE;
