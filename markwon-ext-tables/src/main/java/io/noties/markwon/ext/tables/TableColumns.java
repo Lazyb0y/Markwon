@@ -1,6 +1,7 @@
 package io.noties.markwon.ext.tables;
 
 import android.text.Layout;
+import android.text.TextDirectionHeuristic;
 import android.text.TextPaint;
 
 import androidx.annotation.NonNull;
@@ -11,10 +12,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Column widths shared by the rows of one table, when columns are sized to their content
- * ({@link TableTheme#tableColumnsSizedToContent()}). As in the automatic table layout of HTML, a
- * column needs at least the width of its longest word, and would like its whole text on one line;
- * the table's width is split between the columns from these two measurements.
+ * What the rows of one table share: the table's direction, and its column widths when columns are
+ * sized to their content ({@link TableTheme#tableColumnsSizedToContent()}). As in the automatic
+ * table layout of HTML, a column needs at least the width of its longest word, and would like its
+ * whole text on one line; the table's width is split between the columns from these two
+ * measurements.
  */
 final class TableColumns {
 
@@ -26,6 +28,10 @@ final class TableColumns {
     private int cachedTableWidth = -1;
     private int[] cachedWidths;
     private int version;
+
+    // the direction for rtlHeuristic
+    private TextDirectionHeuristic rtlHeuristic;
+    private boolean rtl;
 
     void addRow(@NonNull List<TableRowSpan.Cell> cells, boolean header) {
         rows.add(cells);
@@ -44,6 +50,24 @@ final class TableColumns {
 
     int version() {
         return version;
+    }
+
+    /**
+     * Whether the table reads right to left: the direction {@code heuristic} gives the text of all
+     * its cells, as a TextView would for a paragraph.
+     */
+    boolean isRtl(@NonNull TextDirectionHeuristic heuristic) {
+        if (heuristic != rtlHeuristic) {
+            final StringBuilder text = new StringBuilder();
+            for (List<TableRowSpan.Cell> cells : rows) {
+                for (TableRowSpan.Cell cell : cells) {
+                    text.append(cell.text()).append('\n');
+                }
+            }
+            rtl = heuristic.isRtl(text, 0, text.length());
+            rtlHeuristic = heuristic;
+        }
+        return rtl;
     }
 
     /**

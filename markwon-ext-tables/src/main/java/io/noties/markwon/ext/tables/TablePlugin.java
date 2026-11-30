@@ -104,7 +104,7 @@ public class TablePlugin extends AbstractMarkwonPlugin {
         private boolean tableRowIsHeader;
         private int tableRows;
 
-        // @since $SNAPSHOT; the columns of the table being visited, when sized to their content
+        // @since $SNAPSHOT; shared by the rows of the table being visited
         private TableColumns tableColumns;
 
         TableVisitor(@NonNull TableTheme tableTheme) {
@@ -129,9 +129,7 @@ public class TablePlugin extends AbstractMarkwonPlugin {
 
                             final int length = visitor.length();
 
-                            tableColumns = tableTheme.tableColumnsSizedToContent()
-                                    ? new TableColumns()
-                                    : null;
+                            tableColumns = new TableColumns();
 
                             visitor.visitChildren(tableBlock);
 
