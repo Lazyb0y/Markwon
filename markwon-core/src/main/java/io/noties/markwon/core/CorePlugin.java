@@ -53,6 +53,7 @@ import io.noties.markwon.core.factory.LinkSpanFactory;
 import io.noties.markwon.core.factory.ListItemSpanFactory;
 import io.noties.markwon.core.factory.StrongEmphasisSpanFactory;
 import io.noties.markwon.core.factory.ThematicBreakSpanFactory;
+import io.noties.markwon.core.spans.CodePaddingSpan;
 import io.noties.markwon.core.spans.OrderedListItemSpan;
 import io.noties.markwon.core.spans.TextViewSpan;
 import io.noties.markwon.image.ImageProps;
@@ -274,6 +275,15 @@ public class CorePlugin extends AbstractMarkwonPlugin {
 
                 final int length = visitor.length();
 
+                // @since $SNAPSHOT; the padding can be set, -1 for a space of the code font
+                final int padding = visitor.configuration().theme().getCodeHorizontalPadding();
+
+                if (padding == 0) {
+                    visitor.builder().append(code.getLiteral());
+                    visitor.setSpansForNodeOptional(code, length);
+                    return;
+                }
+
                 // NB, in order to provide a _padding_ feeling code is wrapped inside two unbreakable spaces
                 // unfortunately we cannot use this for multiline code as we cannot control where a new line break will be inserted
                 visitor.builder()
@@ -282,6 +292,13 @@ public class CorePlugin extends AbstractMarkwonPlugin {
                         .append('\u00a0');
 
                 visitor.setSpansForNodeOptional(code, length);
+
+                if (padding > 0) {
+                    final SpannableBuilder builder = visitor.builder();
+                    final int end = builder.length();
+                    builder.setSpan(new CodePaddingSpan(padding), length, length + 1);
+                    builder.setSpan(new CodePaddingSpan(padding), end - 1, end);
+                }
             }
         });
     }
