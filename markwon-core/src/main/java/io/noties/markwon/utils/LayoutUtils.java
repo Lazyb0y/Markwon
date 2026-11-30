@@ -1,6 +1,5 @@
 package io.noties.markwon.utils;
 
-import android.os.Build;
 import android.text.Layout;
 
 import androidx.annotation.NonNull;
@@ -19,7 +18,6 @@ public abstract class LayoutUtils {
     ) {
 
         final int bottom = layout.getLineBottom(line);
-        final boolean lastLineSpacingNotAdded = Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT;
         final boolean isSpanLastLine = line == (layout.getLineCount() - 1);
 
         final int lineBottom;
@@ -30,8 +28,9 @@ public abstract class LayoutUtils {
         final boolean hasLineSpacing = lineSpacingExtra != DEFAULT_EXTRA
                 || lineSpacingMultiplier != DEFAULT_MULTIPLIER;
 
+        // line spacing isn't added after the last line
         if (!hasLineSpacing
-                || (isSpanLastLine && lastLineSpacingNotAdded)) {
+                || isSpanLastLine) {
             lineBottom = bottom;
         } else {
             final float extra;

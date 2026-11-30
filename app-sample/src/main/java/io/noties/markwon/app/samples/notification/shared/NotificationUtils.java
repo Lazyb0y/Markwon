@@ -47,15 +47,9 @@ public abstract class NotificationUtils {
 
     final Notification.Builder builder = new Notification.Builder(context)
       .setSmallIcon(R.drawable.ic_stat_name)
-      .setContentTitle(context.getString(R.string.app_name));
-
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-      builder
-        .setCustomContentView(remoteViews)
-        .setCustomBigContentView(remoteViews);
-    } else {
-      builder.setContent(remoteViews);
-    }
+      .setContentTitle(context.getString(R.string.app_name))
+      .setCustomContentView(remoteViews)
+      .setCustomBigContentView(remoteViews);
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
       builder.setChannelId(CHANNEL_ID);
