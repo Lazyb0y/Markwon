@@ -28,8 +28,8 @@ jobs:
           distribution: temurin
           java-version: 25
 
-      # The same init script and -PCI as the Build workflow: Google's mirror of Maven Central, and no
-      # signing config for the sample app.
+      # The same init script as the Build workflow, to resolve Maven Central artifacts from Google's
+      # mirror.
       - uses: gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
-          additional-arguments: --init-script .github/gradle/maven-central-mirror.init.gradle -PCI
+          additional-arguments: --init-script .github/gradle/maven-central-mirror.init.gradle
