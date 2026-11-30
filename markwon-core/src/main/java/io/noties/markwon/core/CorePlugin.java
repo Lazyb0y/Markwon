@@ -401,14 +401,15 @@ public class CorePlugin extends AbstractMarkwonPlugin {
                 final Node parent = listItem.getParent();
                 if (parent instanceof OrderedList) {
 
-                    final int start = ((OrderedList) parent).getStartNumber();
+                    final OrderedList orderedList = (OrderedList) parent;
+                    final Integer markerStart = orderedList.getMarkerStartNumber();
+                    final int start = markerStart != null ? markerStart : 0;
 
                     CoreProps.LIST_ITEM_TYPE.set(visitor.renderProps(), CoreProps.ListItemType.ORDERED);
                     CoreProps.ORDERED_LIST_ITEM_NUMBER.set(visitor.renderProps(), start);
 
                     // after we have visited the children increment start number
-                    final OrderedList orderedList = (OrderedList) parent;
-                    orderedList.setStartNumber(orderedList.getStartNumber() + 1);
+                    orderedList.setMarkerStartNumber(start + 1);
 
                 } else {
                     CoreProps.LIST_ITEM_TYPE.set(visitor.renderProps(), CoreProps.ListItemType.BULLET);
