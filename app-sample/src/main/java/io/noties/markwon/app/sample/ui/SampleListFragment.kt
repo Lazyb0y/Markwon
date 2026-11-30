@@ -53,7 +53,7 @@ class SampleListFragment : Fragment() {
     private lateinit var markwon: Markwon
 
     private val type: Type by lazy(LazyThreadSafetyMode.NONE) {
-        parseType(arguments!!)
+        parseType(requireArguments())
     }
 
     private var search: String? = null
@@ -176,7 +176,7 @@ class SampleListFragment : Fragment() {
         val appBarTitle: TextView = appBar.findViewById(R.id.app_bar_title)
         val appBarIconReadme: ImageView = appBar.findViewById(R.id.app_bar_icon_readme)
 
-        val isInitialScreen = fragmentManager?.backStackEntryCount == 0
+        val isInitialScreen = parentFragmentManager.backStackEntryCount == 0
 
         appBarIcon.hidden = isInitialScreen
         appBarIconReadme.hidden = !isInitialScreen
@@ -205,7 +205,7 @@ class SampleListFragment : Fragment() {
         } else {
             appBarIcon.setImageResource(R.drawable.ic_arrow_back_white_24dp)
             appBarIcon.setOnClickListener {
-                requireActivity().onBackPressed()
+                requireActivity().onBackPressedDispatcher.onBackPressed()
             }
         }
     }
@@ -337,7 +337,7 @@ ${result.throwable.stackTraceString()}
     }
 
     private fun openFragment(fragment: Fragment) {
-        fragmentManager!!.beginTransaction()
+        parentFragmentManager.beginTransaction()
                 .setCustomAnimations(R.anim.screen_in, R.anim.screen_out, R.anim.screen_in_pop, R.anim.screen_out_pop)
                 .replace(Window.ID_ANDROID_CONTENT, fragment)
                 .addToBackStack(null)

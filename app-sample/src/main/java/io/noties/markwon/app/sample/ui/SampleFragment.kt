@@ -43,7 +43,7 @@ class SampleFragment : Fragment() {
         val title: TextView = appBar.findViewById(R.id.app_bar_title)
 
         icon.setOnClickListener {
-            activity?.onBackPressed()
+            requireActivity().onBackPressedDispatcher.onBackPressed()
         }
 
         title.text = sample.title
@@ -120,7 +120,7 @@ class SampleFragment : Fragment() {
     }
 
     private val sample: Sample by lazy(LazyThreadSafetyMode.NONE) {
-        val temp: Sample = (arguments!!.getParcelable(ARG_SAMPLE))!!
+        val temp: Sample = (requireArguments().getParcelable(ARG_SAMPLE))!!
         temp
     }
 

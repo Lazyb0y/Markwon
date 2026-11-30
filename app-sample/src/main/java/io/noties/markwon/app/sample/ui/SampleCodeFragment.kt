@@ -57,7 +57,7 @@ class SampleCodeFragment : Fragment() {
     }
 
     private val sample: Sample by lazy(LazyThreadSafetyMode.NONE) {
-        val temp: Sample = (arguments!!.getParcelable(ARG_SAMPLE))!!
+        val temp: Sample = (requireArguments().getParcelable(ARG_SAMPLE))!!
         temp
     }
 
