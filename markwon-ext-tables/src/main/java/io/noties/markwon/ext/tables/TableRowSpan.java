@@ -1,6 +1,5 @@
 package io.noties.markwon.ext.tables;
 
-import android.annotation.SuppressLint;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
@@ -9,9 +8,14 @@ import android.text.Layout;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.Spanned;
+import android.os.Build;
 import android.text.StaticLayout;
+import android.text.TextDirectionHeuristic;
+import android.text.TextDirectionHeuristics;
 import android.text.TextPaint;
 import android.text.style.ReplacementSpan;
+import android.view.View;
+import android.widget.TextView;
 
 import androidx.annotation.IntDef;
 import androidx.annotation.IntRange;
@@ -26,6 +30,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import io.noties.markwon.core.spans.TextLayoutSpan;
+import io.noties.markwon.core.spans.TextViewSpan;
 import io.noties.markwon.image.AsyncDrawable;
 import io.noties.markwon.image.AsyncDrawableSpan;
 import io.noties.markwon.utils.LeadingMarginUtils;
@@ -85,9 +90,11 @@ public class TableRowSpan extends ReplacementSpan {
     private final Rect rect = new Rect();
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
-    // @since $SNAPSHOT; shared by the rows of one table when columns are sized to their content
-    @Nullable
+    // @since $SNAPSHOT; shared by the rows of one table: its direction, and its column widths
+    // when they're sized to their content
+    @NonNull
     private final TableColumns columns;
+    private final boolean sizedToContent;
 
     private int width;
     private int height;
@@ -97,6 +104,9 @@ public class TableRowSpan extends ReplacementSpan {
     // shared column widths they were made with
     private int[] cellWidths = new int[0];
     private int columnsVersion;
+
+    // @since $SNAPSHOT; whether the current layouts are for a right-to-left table
+    private boolean rtl;
 
     public TableRowSpan(
             @NonNull TableTheme theme,
@@ -119,10 +129,10 @@ public class TableRowSpan extends ReplacementSpan {
         this.textPaint = new TextPaint();
         this.header = header;
         this.odd = odd;
-        this.columns = columns;
-        if (columns != null) {
-            columns.addRow(cells, header);
-        }
+        // a row made on its own takes its direction from its own cells, and keeps equal widths
+        this.columns = columns != null ? columns : new TableColumns();
+        this.sizedToContent = columns != null && theme.tableColumnsSizedToContent();
+        this.columns.addRow(cells, header);
     }
 
     @Override
@@ -179,8 +189,10 @@ public class TableRowSpan extends ReplacementSpan {
 
         // a TextView narrower than its horizontal padding leaves a negative width
         final int spanWidth = Math.max(0, SpanUtils.width(canvas, text));
-        if (recreateLayouts(spanWidth)) {
+        final boolean spanRtl = columns.isRtl(textDirection(TextViewSpan.textViewOf(text)));
+        if (recreateLayouts(spanWidth, spanRtl)) {
             width = spanWidth;
+            rtl = spanRtl;
             // @since 4.3.1 it's important to cast to TextPaint in order to display links, etc
             if (p instanceof TextPaint) {
                 // there must be a reason why this method receives Paint instead of TextPaint...
@@ -280,10 +292,23 @@ public class TableRowSpan extends ReplacementSpan {
             final int save = canvas.save();
             try {
 
-                canvas.translate(x + cellLeft(i), top);
+                canvas.translate(x + cellX(i), top);
 
-                // @since 4.3.1
-                if (drawBorder) {
+                // @since $SNAPSHOT; the same borders, mirrored: the first column is on the right
+                if (drawBorder && rtl) {
+                    final int cellWidth = cellWidths[i];
+                    if (i == 0) {
+                        rect.set(cellWidth - borderWidth, borderTop, cellWidth, borderBottom);
+                    } else {
+                        rect.set(cellWidth - borderWidthHalf, borderTop, cellWidth + borderWidthHalf, borderBottom);
+                    }
+                    canvas.drawRect(rect, paint);
+
+                    if (i == (size - 1)) {
+                        rect.set(0, borderTop, borderWidth, borderBottom);
+                        canvas.drawRect(rect, paint);
+                    }
+                } else if (drawBorder) {
                     // first vertical border will have full width (it cannot exceed canvas)
                     if (i == 0) {
                         rect.set(0, borderTop, borderWidth, borderBottom);
@@ -296,7 +321,7 @@ public class TableRowSpan extends ReplacementSpan {
                     if (i == (size - 1)) {
                         // @since 4.6.0 subtract rounding offset for the last vertical divider
                         // @since $SNAPSHOT; columns sized to their content add up to the row's width
-                        final int right = columns != null
+                        final int right = sizedToContent
                                 ? cellWidths[i]
                                 : w - roundingDiff;
                         rect.set(
@@ -328,11 +353,45 @@ public class TableRowSpan extends ReplacementSpan {
         }
     }
 
-    private boolean recreateLayouts(int newWidth) {
+    private boolean recreateLayouts(int newWidth, boolean newRtl) {
         // width starts at 0, so a first draw at width 0 must still create the layouts
         return width != newWidth
+                || rtl != newRtl
                 || layouts.isEmpty()
-                || (columns != null && columnsVersion != columns.version());
+                || (sizedToContent && columnsVersion != columns.version());
+    }
+
+    /**
+     * The direction a TextView gives a paragraph of the table's text, from its textDirection.
+     * Without a TextView, the first strong character decides, and left to right is the default.
+     */
+    @NonNull
+    private static TextDirectionHeuristic textDirection(@Nullable TextView textView) {
+        if (textView == null) {
+            return TextDirectionHeuristics.FIRSTSTRONG_LTR;
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            return textView.getTextDirectionHeuristic();
+        }
+        // what TextView#getTextDirectionHeuristic does, which is public only from API 29
+        switch (textView.getTextDirection()) {
+            case View.TEXT_DIRECTION_ANY_RTL:
+                return TextDirectionHeuristics.ANYRTL_LTR;
+            case View.TEXT_DIRECTION_LTR:
+                return TextDirectionHeuristics.LTR;
+            case View.TEXT_DIRECTION_RTL:
+                return TextDirectionHeuristics.RTL;
+            case View.TEXT_DIRECTION_LOCALE:
+                return TextDirectionHeuristics.LOCALE;
+            case View.TEXT_DIRECTION_FIRST_STRONG_LTR:
+                return TextDirectionHeuristics.FIRSTSTRONG_LTR;
+            case View.TEXT_DIRECTION_FIRST_STRONG_RTL:
+                return TextDirectionHeuristics.FIRSTSTRONG_RTL;
+            default:
+                return textView.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
+                        ? TextDirectionHeuristics.FIRSTSTRONG_RTL
+                        : TextDirectionHeuristics.FIRSTSTRONG_LTR;
+        }
     }
 
     private void makeNewLayouts() {
@@ -343,7 +402,7 @@ public class TableRowSpan extends ReplacementSpan {
         final int padding = theme.tableCellPadding() * 2;
 
         cellWidths = new int[size];
-        if (columns != null) {
+        if (sizedToContent) {
             final int[] widths = columns.widths(width, textPaint, theme.tableCellPadding());
             System.arraycopy(widths, 0, cellWidths, 0, Math.min(size, widths.length));
             columnsVersion = columns.version();
@@ -366,7 +425,7 @@ public class TableRowSpan extends ReplacementSpan {
             public void run() {
                 final Invalidator invalidator = TableRowSpan.this.invalidator;
                 if (invalidator != null) {
-                    if (columns != null) {
+                    if (sizedToContent) {
                         // the content changed, so the columns of the whole table may need new widths
                         columns.invalidate();
                     }
@@ -387,7 +446,8 @@ public class TableRowSpan extends ReplacementSpan {
 
         // the same settings as the deprecated StaticLayout constructor this replaces
         final Layout layout = StaticLayout.Builder.obtain(spannable, 0, spannable.length(), textPaint, width)
-                .setAlignment(alignment(cell.alignment))
+                .setAlignment(alignment(cell))
+                .setTextDirection(cellDirection())
                 .setLineSpacing(0.0F, 1.0F)
                 .setIncludePad(false)
                 .build();
@@ -445,7 +505,7 @@ public class TableRowSpan extends ReplacementSpan {
      */
     int cellLocalX(int x) {
         final int i = cellIndex(x);
-        return i < 0 ? x : x - cellLeft(i);
+        return i < 0 ? x : x - cellX(i);
     }
 
     // @since $SNAPSHOT;
@@ -457,15 +517,22 @@ public class TableRowSpan extends ReplacementSpan {
     // @since $SNAPSHOT; the cell at the horizontal offset x, or -1
     private int cellIndex(int x) {
         final int size = Math.min(layouts.size(), cellWidths.length);
-        int left = 0;
         for (int i = 0; i < size; i++) {
-            final int right = left + cellWidths[i];
-            if (x >= left && x < right) {
+            final int left = cellX(i);
+            if (x >= left && x < left + cellWidths[i]) {
                 return i;
             }
-            left = right;
         }
         return -1;
+    }
+
+    // @since $SNAPSHOT; where a cell starts on the row: in a right-to-left table the first column is
+    // on the right
+    private int cellX(int index) {
+        final int left = cellLeft(index);
+        return rtl
+                ? cellLeft(cellWidths.length) - left - cellWidths[index]
+                : left;
     }
 
     // @since $SNAPSHOT;
@@ -492,21 +559,27 @@ public class TableRowSpan extends ReplacementSpan {
         return (int) (1F * width / size + 0.5F);
     }
 
-    @SuppressLint("SwitchIntDef")
-    private static Layout.Alignment alignment(@Alignment int alignment) {
-        final Layout.Alignment out;
-        switch (alignment) {
-            case ALIGN_CENTER:
-                out = Layout.Alignment.ALIGN_CENTER;
-                break;
-            case ALIGN_RIGHT:
-                out = Layout.Alignment.ALIGN_OPPOSITE;
-                break;
-            default:
-                out = Layout.Alignment.ALIGN_NORMAL;
-                break;
+    // @since $SNAPSHOT; cells without a strong direction of their own (numbers) take the table's
+    @NonNull
+    private TextDirectionHeuristic cellDirection() {
+        return rtl
+                ? TextDirectionHeuristics.FIRSTSTRONG_RTL
+                : TextDirectionHeuristics.FIRSTSTRONG_LTR;
+    }
+
+    // Left and right alignments are relative to the table: left is its start. A layout aligns
+    // relative to its own paragraph direction, so for a cell whose text reads the other way than
+    // the table (a number or a word in another script) the alignment is flipped.
+    @NonNull
+    private Layout.Alignment alignment(@NonNull Cell cell) {
+        if (cell.alignment == ALIGN_CENTER) {
+            return Layout.Alignment.ALIGN_CENTER;
         }
-        return out;
+        final boolean cellRtl = cellDirection().isRtl(cell.text, 0, cell.text.length());
+        final boolean start = cell.alignment != ALIGN_RIGHT;
+        return start == (cellRtl == rtl)
+                ? Layout.Alignment.ALIGN_NORMAL
+                : Layout.Alignment.ALIGN_OPPOSITE;
     }
 
     public void invalidator(@Nullable Invalidator invalidator) {

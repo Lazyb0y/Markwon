@@ -1,5 +1,17 @@
 [
   {
+    "javaClassName": "io.noties.markwon.app.samples.table.TableRtlSample",
+    "id": "20261130170000",
+    "title": "Right-to-left table",
+    "description": "A table in a right-to-left language starts on the right",
+    "artifacts": [
+      "EXT_TABLES"
+    ],
+    "tags": [
+      "rendering"
+    ]
+  },
+  {
     "javaClassName": "io.noties.markwon.app.samples.table.TableColumnsSizedToContentSample",
     "id": "20261130160000",
     "title": "Table columns sized to content",
