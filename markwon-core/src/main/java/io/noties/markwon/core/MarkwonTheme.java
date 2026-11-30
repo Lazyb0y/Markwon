@@ -130,6 +130,10 @@ public class MarkwonTheme {
     // by default it's text color with `BLOCK_QUOTE_DEF_COLOR_ALPHA` applied alpha
     protected final int blockQuoteColor;
 
+    // distance from the start of a block quote to its stripe, by default (-1) the stripe width
+    // @since $SNAPSHOT;
+    protected final int blockQuoteStripeOffset;
+
     // by default uses text color (applied for un-ordered lists & ordered (bullets & numbers)
     protected final int listItemColor;
 
@@ -201,6 +205,7 @@ public class MarkwonTheme {
         this.blockMargin = builder.blockMargin;
         this.blockQuoteWidth = builder.blockQuoteWidth;
         this.blockQuoteColor = builder.blockQuoteColor;
+        this.blockQuoteStripeOffset = builder.blockQuoteStripeOffset;
         this.listItemColor = builder.listItemColor;
         this.bulletListItemStrokeWidth = builder.bulletListItemStrokeWidth;
         this.bulletWidth = builder.bulletWidth;
@@ -273,6 +278,17 @@ public class MarkwonTheme {
             out = blockQuoteWidth;
         }
         return out;
+    }
+
+    /**
+     * @return distance from the start of a block quote to its stripe, by default the stripe width
+     * @see Builder#blockQuoteStripeOffset(int)
+     * @since $SNAPSHOT;
+     */
+    public int getBlockQuoteStripeOffset() {
+        return blockQuoteStripeOffset >= 0
+                ? blockQuoteStripeOffset
+                : getBlockQuoteWidth();
     }
 
     public void applyListItemStyle(@NonNull Paint paint) {
@@ -494,6 +510,7 @@ public class MarkwonTheme {
         private int blockMargin;
         private int blockQuoteWidth;
         private int blockQuoteColor;
+        private int blockQuoteStripeOffset = -1; // @since $SNAPSHOT;
         private int listItemColor;
         private int bulletListItemStrokeWidth;
         private int bulletWidth;
@@ -524,6 +541,7 @@ public class MarkwonTheme {
             this.blockMargin = theme.blockMargin;
             this.blockQuoteWidth = theme.blockQuoteWidth;
             this.blockQuoteColor = theme.blockQuoteColor;
+            this.blockQuoteStripeOffset = theme.blockQuoteStripeOffset;
             this.listItemColor = theme.listItemColor;
             this.bulletListItemStrokeWidth = theme.bulletListItemStrokeWidth;
             this.bulletWidth = theme.bulletWidth;
@@ -572,6 +590,22 @@ public class MarkwonTheme {
         @NonNull
         public Builder blockQuoteColor(@ColorInt int blockQuoteColor) {
             this.blockQuoteColor = blockQuoteColor;
+            return this;
+        }
+
+        /**
+         * Distance from the start of a block quote to its stripe. By default the stripe is drawn
+         * one stripe width from the start, so a wider stripe also moves away from it; this sets
+         * the distance on its own. 0 draws the stripe at the start. Pass -1 to go back to the
+         * stripe width.
+         *
+         * @param blockQuoteStripeOffset distance in pixels, or -1
+         * @return self
+         * @since $SNAPSHOT;
+         */
+        @NonNull
+        public Builder blockQuoteStripeOffset(@Px int blockQuoteStripeOffset) {
+            this.blockQuoteStripeOffset = blockQuoteStripeOffset;
             return this;
         }
 

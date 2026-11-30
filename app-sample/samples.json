@@ -1,5 +1,17 @@
 [
   {
+    "javaClassName": "io.noties.markwon.app.samples.BlockQuoteStripeSample",
+    "id": "20261130210000",
+    "title": "Block quote stripe",
+    "description": "A wider block quote stripe at the start of the quote",
+    "artifacts": [
+      "CORE"
+    ],
+    "tags": [
+      "theme"
+    ]
+  },
+  {
     "javaClassName": "io.noties.markwon.app.samples.CodePaddingSample",
     "id": "20261130200000",
     "title": "Inline code padding",
