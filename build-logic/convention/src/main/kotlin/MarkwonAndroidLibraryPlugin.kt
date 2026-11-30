@@ -28,6 +28,11 @@ class MarkwonAndroidLibraryPlugin : Plugin<Project> {
                 minSdk = version("minSdk")
             }
 
+            // libraries have no targetSdk of their own, so lint checks them against the sample's
+            lint {
+                targetSdk = version("targetSdk")
+            }
+
             // AGP 9 defaults to Java 11 bytecode; the libraries stay on Java 8
             compileOptions {
                 sourceCompatibility = JavaVersion.VERSION_1_8
