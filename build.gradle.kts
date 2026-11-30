@@ -13,24 +13,24 @@ allprojects {
         google()
         mavenCentral()
     }
-    version = VERSION_NAME
-    group = GROUP
+    version = property("VERSION_NAME")!!
+    group = property("GROUP")!!
 
     // do we actually need javadoc any more?
-    tasks.withType(Javadoc) {
+    tasks.withType<Javadoc>().configureEach {
         enabled = false
     }
 }
 
-task clean(type: Delete) {
-    delete rootProject.layout.buildDirectory
+tasks.register<Delete>("clean") {
+    delete(rootProject.layout.buildDirectory)
 }
 
-wrapper {
-    gradleVersion = '9.9.3'
+tasks.wrapper {
+    gradleVersion = "9.9.3"
     distributionType = Wrapper.DistributionType.ALL
 }
 
-task checkUpdates {
-    dependsOn 'dependencyUpdates'
+tasks.register("checkUpdates") {
+    dependsOn("dependencyUpdates")
 }
