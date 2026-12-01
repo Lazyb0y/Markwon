@@ -1,5 +1,18 @@
 [
   {
+    "javaClassName": "io.noties.markwon.app.samples.OrderedListLargeNumbersSample",
+    "id": "20261130220000",
+    "title": "Ordered list large numbers",
+    "description": "Numbers wider than the margin, with the text set directly on the TextView",
+    "artifacts": [
+      "CORE"
+    ],
+    "tags": [
+      "lists",
+      "rendering"
+    ]
+  },
+  {
     "javaClassName": "io.noties.markwon.app.samples.BlockQuoteStripeSample",
     "id": "20261130210000",
     "title": "Block quote stripe",
