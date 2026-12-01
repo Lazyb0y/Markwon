@@ -13,11 +13,11 @@ import io.noties.markwon.AbstractMarkwonPlugin;
 import io.noties.markwon.Markwon;
 import io.noties.markwon.SoftBreakAddsNewLinePlugin;
 import io.noties.markwon.app.samples.editor.shared.BlockQuoteEditHandler;
-import io.noties.markwon.app.samples.editor.shared.CodeEditHandler;
 import io.noties.markwon.app.samples.editor.shared.LinkEditHandler;
 import io.noties.markwon.app.samples.editor.shared.MarkwonEditTextSample;
 import io.noties.markwon.editor.MarkwonEditor;
 import io.noties.markwon.editor.MarkwonEditorTextWatcher;
+import io.noties.markwon.editor.handler.CodeEditHandler;
 import io.noties.markwon.editor.handler.EmphasisEditHandler;
 import io.noties.markwon.editor.handler.StrikethroughEditHandler;
 import io.noties.markwon.editor.handler.StrongEmphasisEditHandler;
@@ -76,7 +76,7 @@ public class EditorMultipleEditSpansSample extends MarkwonEditTextSample {
       .useEditHandler(new EmphasisEditHandler())
       .useEditHandler(new StrongEmphasisEditHandler())
       .useEditHandler(StrikethroughEditHandler.create())
-      .useEditHandler(new CodeEditHandler())
+      .useEditHandler(CodeEditHandler.create())
       .useEditHandler(new BlockQuoteEditHandler())
       .useEditHandler(new LinkEditHandler(onClick))
       .build();
