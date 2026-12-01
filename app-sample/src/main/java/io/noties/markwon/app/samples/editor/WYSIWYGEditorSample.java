@@ -12,12 +12,12 @@ import androidx.annotation.Nullable;
 import io.noties.debug.Debug;
 import io.noties.markwon.Markwon;
 import io.noties.markwon.SoftBreakAddsNewLinePlugin;
-import io.noties.markwon.app.samples.editor.shared.BlockQuoteEditHandler;
 import io.noties.markwon.app.samples.editor.shared.LinkEditHandler;
 import io.noties.markwon.app.samples.editor.shared.MarkwonEditTextSample;
 import io.noties.markwon.editor.MarkwonEditor;
 import io.noties.markwon.editor.MarkwonEditorTextWatcher;
 import io.noties.markwon.editor.PersistedSpans;
+import io.noties.markwon.editor.handler.BlockQuoteEditHandler;
 import io.noties.markwon.editor.handler.CodeBlockEditHandler;
 import io.noties.markwon.editor.handler.CodeEditHandler;
 import io.noties.markwon.editor.handler.EmphasisEditHandler;
@@ -60,7 +60,7 @@ public class WYSIWYGEditorSample extends MarkwonEditTextSample {
       .useEditHandler(StrikethroughEditHandler.create())
       .useEditHandler(CodeEditHandler.create())
       .useEditHandler(CodeBlockEditHandler.create())
-      .useEditHandler(new BlockQuoteEditHandler())
+      .useEditHandler(BlockQuoteEditHandler.create())
       .useEditHandler(new LinkEditHandler(new LinkEditHandler.OnClick() {
         @Override
         public void onClick(@NonNull View widget, @NonNull String link) {
