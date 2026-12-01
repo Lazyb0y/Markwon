@@ -42,14 +42,14 @@ public class StrikethroughEditHandler extends AbstractEditHandler<StrikethroughS
             int spanStart,
             int spanTextLength) {
         // the opening delimiter can follow other punctuation, for example `**~~text~~**`
-        final int start = input.indexOf('~', spanStart);
+        final int start = Runs.findOnLine(input, Runs.skipLineBreaks(input, spanStart), '~');
         if (start < 0) {
             return;
         }
         // commonmark-java takes one or two tildes, closed by a run of the same length
-        final int length = runLength(input, start);
-        final int close = findRun(input, start + length, length);
-        if (close > start + length) {
+        final int length = Runs.length(input, start, '~');
+        final int close = Runs.find(input, start + length, '~', length);
+        if (close > 0) {
             editable.setSpan(
                     persistedSpans.get(StrikethroughSpan.class),
                     start,
@@ -63,26 +63,5 @@ public class StrikethroughEditHandler extends AbstractEditHandler<StrikethroughS
     @Override
     public Class<StrikethroughSpan> markdownSpanType() {
         return StrikethroughSpan.class;
-    }
-
-    private static int runLength(@NonNull String input, int start) {
-        int end = start;
-        while (end < input.length() && input.charAt(end) == '~') {
-            end += 1;
-        }
-        return end - start;
-    }
-
-    // start of the next run of exactly `length` tildes, or -1
-    private static int findRun(@NonNull String input, int from, int length) {
-        int i = input.indexOf('~', from);
-        while (i >= 0) {
-            final int run = runLength(input, i);
-            if (run == length) {
-                return i;
-            }
-            i = input.indexOf('~', i + run);
-        }
-        return -1;
     }
 }
