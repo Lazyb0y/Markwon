@@ -20,7 +20,9 @@ public class OrderedListItemSpan implements LeadingMarginSpan {
      * in order for them to measure number.
      * <p>
      * NB, this method must be called <em>before</em> setting text to a TextView (`TextView#setText`
-     * internally can trigger new Layout creation which will ask for leading margins right away)
+     * internally can trigger new Layout creation which will ask for leading margins right away).
+     * {@code Markwon#setMarkdown} and {@code Markwon#setParsedMarkdown} call it. Without it a
+     * number wider than the block margin is drawn smaller, to fit the margin.
      *
      * @param textView to which markdown will be applied
      * @param text     parsed markdown to process
@@ -82,20 +84,16 @@ public class OrderedListItemSpan implements LeadingMarginSpan {
 
         theme.applyListItemStyle(paint);
 
-        // if we could force usage of #measure method then we might want skip this measuring here
-        // but this won't hold against new values that a TextView can receive (new text size for
-        // example...)
-        final int numberWidth = (int) (paint.measureText(number) + .5F);
+        // @since $SNAPSHOT; the margin is never changed while drawing: the text of the item
+        // was laid out with it already, and would be pushed past the end of the line. A number
+        // that doesn't fit, because #measure wasn't called or the text size changed after it,
+        // is drawn smaller instead
+        final int width = getLeadingMargin(true);
 
-        // @since 1.0.3
-        int width = theme.getBlockMargin();
+        int numberWidth = (int) (paint.measureText(number) + .5F);
         if (numberWidth > width) {
-            // let's keep this logic here in case a user decided not to call #measure and is fine
-            // with current implementation
-            width = numberWidth;
-            margin = numberWidth;
-        } else {
-            margin = 0;
+            paint.setTextSize(paint.getTextSize() * width / numberWidth);
+            numberWidth = Math.min(width, (int) (paint.measureText(number) + .5F));
         }
 
         final int left;
