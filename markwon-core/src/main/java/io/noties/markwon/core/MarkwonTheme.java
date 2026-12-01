@@ -140,7 +140,7 @@ public class MarkwonTheme {
     // by default the stroke color of a paint object
     protected final int bulletListItemStrokeWidth;
 
-    // width of bullet, by default min(blockMargin, height) / 2
+    // width of bullet, by default min(blockMargin / 2, height / 3)
     protected final int bulletWidth;
 
     // by default - main text color
@@ -306,13 +306,21 @@ public class MarkwonTheme {
         }
     }
 
+    /**
+     * @param height height of a line of the list item's text
+     * @return the bullet width: by default a third of the line height, and never more than
+     * half the line height or half the block margin
+     * @see Builder#bulletWidth(int)
+     */
     public int getBulletWidth(int height) {
 
         final int min = Math.min(blockMargin, height) / 2;
 
         final int width;
-        if (bulletWidth == 0
-                || bulletWidth > min) {
+        if (bulletWidth == 0) {
+            // @since $SNAPSHOT; a third of the line height, as browsers draw them (was a half)
+            width = Math.min(blockMargin / 2, height / 3);
+        } else if (bulletWidth > min) {
             width = min;
         } else {
             width = bulletWidth;
@@ -621,6 +629,13 @@ public class MarkwonTheme {
             return this;
         }
 
+        /**
+         * Width of a bullet. By default a third of the height of a line of text; at most half
+         * the line height or half the block margin.
+         *
+         * @param bulletWidth width in pixels, or 0 for the default
+         * @return self
+         */
         @NonNull
         public Builder bulletWidth(@Px int bulletWidth) {
             this.bulletWidth = bulletWidth;
