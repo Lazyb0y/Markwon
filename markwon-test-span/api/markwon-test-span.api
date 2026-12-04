@@ -1,0 +1,46 @@
+public abstract class io/noties/markwon/test/TestSpan {
+	public static fun args ([Ljava/lang/Object;)Ljava/util/Map;
+	public abstract fun children ()Ljava/util/List;
+	public static fun children ([Lio/noties/markwon/test/TestSpan;)Ljava/util/List;
+	public static fun document ([Lio/noties/markwon/test/TestSpan;)Lio/noties/markwon/test/TestSpan$Document;
+	public abstract fun equals (Ljava/lang/Object;)Z
+	public abstract fun hashCode ()I
+	public static fun span (Ljava/lang/String;Ljava/util/Map;[Lio/noties/markwon/test/TestSpan;)Lio/noties/markwon/test/TestSpan$Span;
+	public static fun span (Ljava/lang/String;[Lio/noties/markwon/test/TestSpan;)Lio/noties/markwon/test/TestSpan$Span;
+	public static fun text (Ljava/lang/String;)Lio/noties/markwon/test/TestSpan$Text;
+}
+
+public abstract class io/noties/markwon/test/TestSpan$Document : io/noties/markwon/test/TestSpan {
+	public fun <init> ()V
+	public abstract fun wholeText ()Ljava/lang/String;
+}
+
+public abstract class io/noties/markwon/test/TestSpan$Span : io/noties/markwon/test/TestSpan {
+	public fun <init> ()V
+	public abstract fun arguments ()Ljava/util/Map;
+	public abstract fun children ()Ljava/util/List;
+	public abstract fun name ()Ljava/lang/String;
+}
+
+public abstract class io/noties/markwon/test/TestSpan$Text : io/noties/markwon/test/TestSpan {
+	public fun <init> ()V
+	public abstract fun length ()I
+	public abstract fun literal ()Ljava/lang/String;
+}
+
+public class io/noties/markwon/test/TestSpanEnumerator {
+	public fun <init> ()V
+	public fun enumerate (Lio/noties/markwon/test/TestSpan$Document;Lio/noties/markwon/test/TestSpanEnumerator$Listener;)V
+}
+
+public abstract interface class io/noties/markwon/test/TestSpanEnumerator$Listener {
+	public abstract fun onNext (IILio/noties/markwon/test/TestSpan;)V
+}
+
+public abstract class io/noties/markwon/test/TestSpanMatcher {
+	public static fun documentMatches (Landroid/text/Spanned;Lio/noties/markwon/test/TestSpan$Document;)V
+	public static fun matches (Landroid/text/Spanned;Lio/noties/markwon/test/TestSpan$Document;)V
+	public static fun spanMatches (Landroid/text/Spanned;IILio/noties/markwon/test/TestSpan$Span;)V
+	public static fun textMatches (Landroid/text/Spanned;IILio/noties/markwon/test/TestSpan$Text;)V
+}
+

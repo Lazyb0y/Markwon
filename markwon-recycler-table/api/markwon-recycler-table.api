@@ -1,0 +1,48 @@
+public class io/noties/markwon/recycler/table/TableEntry : io/noties/markwon/recycler/MarkwonAdapter$Entry {
+	public synthetic fun bindHolder (Lio/noties/markwon/Markwon;Lio/noties/markwon/recycler/MarkwonAdapter$Holder;Lorg/commonmark/node/Node;)V
+	public fun bindHolder (Lio/noties/markwon/Markwon;Lio/noties/markwon/recycler/table/TableEntry$Holder;Lorg/commonmark/ext/gfm/tables/TableBlock;)V
+	public static fun builder ()Lio/noties/markwon/recycler/table/TableEntry$Builder;
+	public fun clear ()V
+	public static fun create (Lio/noties/markwon/recycler/table/TableEntry$BuilderConfigure;)Lio/noties/markwon/recycler/table/TableEntry;
+	public synthetic fun createHolder (Landroid/view/LayoutInflater;Landroid/view/ViewGroup;)Lio/noties/markwon/recycler/MarkwonAdapter$Holder;
+	public fun createHolder (Landroid/view/LayoutInflater;Landroid/view/ViewGroup;)Lio/noties/markwon/recycler/table/TableEntry$Holder;
+}
+
+public abstract interface class io/noties/markwon/recycler/table/TableEntry$Builder {
+	public abstract fun build ()Lio/noties/markwon/recycler/table/TableEntry;
+	public abstract fun cellTextCenterVertical (Z)Lio/noties/markwon/recycler/table/TableEntry$Builder;
+	public abstract fun isRecyclable (Z)Lio/noties/markwon/recycler/table/TableEntry$Builder;
+	public abstract fun tableLayout (II)Lio/noties/markwon/recycler/table/TableEntry$Builder;
+	public abstract fun tableLayoutIsRoot (I)Lio/noties/markwon/recycler/table/TableEntry$Builder;
+	public abstract fun textLayout (II)Lio/noties/markwon/recycler/table/TableEntry$Builder;
+	public abstract fun textLayoutIsRoot (I)Lio/noties/markwon/recycler/table/TableEntry$Builder;
+}
+
+public abstract interface class io/noties/markwon/recycler/table/TableEntry$BuilderConfigure {
+	public abstract fun configure (Lio/noties/markwon/recycler/table/TableEntry$Builder;)V
+}
+
+public class io/noties/markwon/recycler/table/TableEntry$Holder : io/noties/markwon/recycler/MarkwonAdapter$Holder {
+	public fun <init> (ZILandroid/view/View;)V
+}
+
+public class io/noties/markwon/recycler/table/TableEntryPlugin : io/noties/markwon/AbstractMarkwonPlugin {
+	public fun configureParser (Lorg/commonmark/parser/Parser$Builder;)V
+	public static fun create (Landroid/content/Context;)Lio/noties/markwon/recycler/table/TableEntryPlugin;
+	public static fun create (Lio/noties/markwon/ext/tables/TablePlugin$ThemeConfigure;)Lio/noties/markwon/recycler/table/TableEntryPlugin;
+	public static fun create (Lio/noties/markwon/ext/tables/TablePlugin;)Lio/noties/markwon/recycler/table/TableEntryPlugin;
+	public static fun create (Lio/noties/markwon/ext/tables/TableTheme;)Lio/noties/markwon/recycler/table/TableEntryPlugin;
+	public fun theme ()Lio/noties/markwon/recycler/table/TableEntryTheme;
+}
+
+public class io/noties/markwon/recycler/table/TableEntryTheme : io/noties/markwon/ext/tables/TableTheme {
+	protected fun <init> (Lio/noties/markwon/ext/tables/TableTheme$Builder;)V
+	public static fun create (Lio/noties/markwon/ext/tables/TableTheme;)Lio/noties/markwon/recycler/table/TableEntryTheme;
+	public fun tableBorderColor (Landroid/graphics/Paint;)I
+	public fun tableBorderWidth (Landroid/graphics/Paint;)I
+	public fun tableCellPadding ()I
+	public fun tableEvenRowBackgroundColor ()I
+	public fun tableHeaderRowBackgroundColor ()I
+	public fun tableOddRowBackgroundColor (Landroid/graphics/Paint;)I
+}
+

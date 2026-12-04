@@ -32,6 +32,9 @@ mockito = "5.25.0"
 [libraries]
 # for build-logic
 android-gradleApi = { group = "com.android.tools.build", name = "gradle-api", version.ref = "agp" }
+# the public API dumps (apiDump, apiCheck): the API of abi-tools to compile against, abi-tools to run
+kotlin-abiToolsApi = { group = "org.jetbrains.kotlin", name = "abi-tools-api", version.ref = "kotlin" }
+kotlin-abiTools = { group = "org.jetbrains.kotlin", name = "abi-tools", version.ref = "kotlin" }
 
 androidx-annotation = { group = "androidx.annotation", name = "annotation", version.ref = "annotation" }
 androidx-recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }

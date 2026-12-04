@@ -1,0 +1,170 @@
+public class io/noties/markwon/image/DefaultDownScalingMediaDecoder : io/noties/markwon/image/MediaDecoder {
+	public static fun create (II)Lio/noties/markwon/image/DefaultDownScalingMediaDecoder;
+	public static fun create (Landroid/content/res/Resources;II)Lio/noties/markwon/image/DefaultDownScalingMediaDecoder;
+	public fun decode (Ljava/lang/String;Ljava/io/InputStream;)Landroid/graphics/drawable/Drawable;
+	public fun supportedTypes ()Ljava/util/Collection;
+}
+
+public class io/noties/markwon/image/DefaultMediaDecoder : io/noties/markwon/image/MediaDecoder {
+	public static fun create ()Lio/noties/markwon/image/DefaultMediaDecoder;
+	public static fun create (Landroid/content/res/Resources;)Lio/noties/markwon/image/DefaultMediaDecoder;
+	public fun decode (Ljava/lang/String;Ljava/io/InputStream;)Landroid/graphics/drawable/Drawable;
+	public fun supportedTypes ()Ljava/util/Collection;
+}
+
+public abstract class io/noties/markwon/image/ImageItem {
+	public abstract fun getAsWithDecodingNeeded ()Lio/noties/markwon/image/ImageItem$WithDecodingNeeded;
+	public abstract fun getAsWithResult ()Lio/noties/markwon/image/ImageItem$WithResult;
+	public abstract fun hasDecodingNeeded ()Z
+	public abstract fun hasResult ()Z
+	public static fun withDecodingNeeded (Ljava/lang/String;Ljava/io/InputStream;)Lio/noties/markwon/image/ImageItem;
+	public static fun withResult (Landroid/graphics/drawable/Drawable;)Lio/noties/markwon/image/ImageItem;
+}
+
+public class io/noties/markwon/image/ImageItem$WithDecodingNeeded : io/noties/markwon/image/ImageItem {
+	public fun contentType ()Ljava/lang/String;
+	public fun getAsWithDecodingNeeded ()Lio/noties/markwon/image/ImageItem$WithDecodingNeeded;
+	public fun getAsWithResult ()Lio/noties/markwon/image/ImageItem$WithResult;
+	public fun hasDecodingNeeded ()Z
+	public fun hasResult ()Z
+	public fun inputStream ()Ljava/io/InputStream;
+}
+
+public class io/noties/markwon/image/ImageItem$WithResult : io/noties/markwon/image/ImageItem {
+	public fun getAsWithDecodingNeeded ()Lio/noties/markwon/image/ImageItem$WithDecodingNeeded;
+	public fun getAsWithResult ()Lio/noties/markwon/image/ImageItem$WithResult;
+	public fun hasDecodingNeeded ()Z
+	public fun hasResult ()Z
+	public fun result ()Landroid/graphics/drawable/Drawable;
+}
+
+public class io/noties/markwon/image/ImagesPlugin : io/noties/markwon/AbstractMarkwonPlugin {
+	public fun addMediaDecoder (Lio/noties/markwon/image/MediaDecoder;)Lio/noties/markwon/image/ImagesPlugin;
+	public fun addSchemeHandler (Lio/noties/markwon/image/SchemeHandler;)Lio/noties/markwon/image/ImagesPlugin;
+	public fun afterSetText (Landroid/widget/TextView;)V
+	public fun beforeSetText (Landroid/widget/TextView;Landroid/text/Spanned;)V
+	public fun configureConfiguration (Lio/noties/markwon/MarkwonConfiguration$Builder;)V
+	public fun configureSpansFactory (Lio/noties/markwon/MarkwonSpansFactory$Builder;)V
+	public static fun create ()Lio/noties/markwon/image/ImagesPlugin;
+	public static fun create (Lio/noties/markwon/image/ImagesPlugin$ImagesConfigure;)Lio/noties/markwon/image/ImagesPlugin;
+	public fun defaultMediaDecoder (Lio/noties/markwon/image/MediaDecoder;)Lio/noties/markwon/image/ImagesPlugin;
+	public fun errorHandler (Lio/noties/markwon/image/ImagesPlugin$ErrorHandler;)Lio/noties/markwon/image/ImagesPlugin;
+	public fun executorService (Ljava/util/concurrent/ExecutorService;)Lio/noties/markwon/image/ImagesPlugin;
+	public fun placeholderProvider (Lio/noties/markwon/image/ImagesPlugin$PlaceholderProvider;)Lio/noties/markwon/image/ImagesPlugin;
+	public fun removeMediaDecoder (Ljava/lang/String;)Lio/noties/markwon/image/ImagesPlugin;
+	public fun removeSchemeHandler (Ljava/lang/String;)Lio/noties/markwon/image/ImagesPlugin;
+}
+
+public abstract interface class io/noties/markwon/image/ImagesPlugin$ErrorHandler {
+	public abstract fun handleError (Ljava/lang/String;Ljava/lang/Throwable;)Landroid/graphics/drawable/Drawable;
+}
+
+public abstract interface class io/noties/markwon/image/ImagesPlugin$ImagesConfigure {
+	public abstract fun configureImages (Lio/noties/markwon/image/ImagesPlugin;)V
+}
+
+public abstract interface class io/noties/markwon/image/ImagesPlugin$PlaceholderProvider {
+	public abstract fun providePlaceholder (Lio/noties/markwon/image/AsyncDrawable;)Landroid/graphics/drawable/Drawable;
+}
+
+public abstract class io/noties/markwon/image/MediaDecoder {
+	public fun <init> ()V
+	public abstract fun decode (Ljava/lang/String;Ljava/io/InputStream;)Landroid/graphics/drawable/Drawable;
+	public abstract fun supportedTypes ()Ljava/util/Collection;
+}
+
+public abstract class io/noties/markwon/image/SchemeHandler {
+	public fun <init> ()V
+	public abstract fun handle (Ljava/lang/String;Landroid/net/Uri;)Lio/noties/markwon/image/ImageItem;
+	public abstract fun supportedSchemes ()Ljava/util/Collection;
+}
+
+public class io/noties/markwon/image/data/DataUri {
+	public fun <init> (Ljava/lang/String;ZLjava/lang/String;)V
+	public fun base64 ()Z
+	public fun contentType ()Ljava/lang/String;
+	public fun data ()Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class io/noties/markwon/image/data/DataUriDecoder {
+	public fun <init> ()V
+	public static fun create ()Lio/noties/markwon/image/data/DataUriDecoder;
+	public abstract fun decode (Lio/noties/markwon/image/data/DataUri;)[B
+}
+
+public abstract class io/noties/markwon/image/data/DataUriParser {
+	public fun <init> ()V
+	public static fun create ()Lio/noties/markwon/image/data/DataUriParser;
+	public abstract fun parse (Ljava/lang/String;)Lio/noties/markwon/image/data/DataUri;
+}
+
+public class io/noties/markwon/image/data/DataUriSchemeHandler : io/noties/markwon/image/SchemeHandler {
+	public static final field SCHEME Ljava/lang/String;
+	public static fun create ()Lio/noties/markwon/image/data/DataUriSchemeHandler;
+	public fun handle (Ljava/lang/String;Landroid/net/Uri;)Lio/noties/markwon/image/ImageItem;
+	public fun supportedSchemes ()Ljava/util/Collection;
+}
+
+public class io/noties/markwon/image/file/FileSchemeHandler : io/noties/markwon/image/SchemeHandler {
+	public static final field SCHEME Ljava/lang/String;
+	public static fun create ()Lio/noties/markwon/image/file/FileSchemeHandler;
+	public static fun createWithAssets (Landroid/content/Context;)Lio/noties/markwon/image/file/FileSchemeHandler;
+	public static fun createWithAssets (Landroid/content/res/AssetManager;)Lio/noties/markwon/image/file/FileSchemeHandler;
+	public fun handle (Ljava/lang/String;Landroid/net/Uri;)Lio/noties/markwon/image/ImageItem;
+	public fun supportedSchemes ()Ljava/util/Collection;
+}
+
+public class io/noties/markwon/image/gif/GifMediaDecoder : io/noties/markwon/image/MediaDecoder {
+	public static final field CONTENT_TYPE Ljava/lang/String;
+	protected fun <init> (Z)V
+	public static fun create ()Lio/noties/markwon/image/gif/GifMediaDecoder;
+	public static fun create (Z)Lio/noties/markwon/image/gif/GifMediaDecoder;
+	public fun decode (Ljava/lang/String;Ljava/io/InputStream;)Landroid/graphics/drawable/Drawable;
+	protected fun newGifDrawable ([B)Lpl/droidsonroids/gif/GifDrawable;
+	protected static fun readBytes (Ljava/io/InputStream;)[B
+	public fun supportedTypes ()Ljava/util/Collection;
+}
+
+public abstract class io/noties/markwon/image/gif/GifSupport {
+	public static fun hasGifSupport ()Z
+}
+
+public class io/noties/markwon/image/network/NetworkSchemeHandler : io/noties/markwon/image/SchemeHandler {
+	public static final field SCHEME_HTTP Ljava/lang/String;
+	public static final field SCHEME_HTTPS Ljava/lang/String;
+	public static fun create ()Lio/noties/markwon/image/network/NetworkSchemeHandler;
+	public fun handle (Ljava/lang/String;Landroid/net/Uri;)Lio/noties/markwon/image/ImageItem;
+	public fun supportedSchemes ()Ljava/util/Collection;
+}
+
+public class io/noties/markwon/image/network/OkHttpNetworkSchemeHandler : io/noties/markwon/image/SchemeHandler {
+	public static fun create ()Lio/noties/markwon/image/network/OkHttpNetworkSchemeHandler;
+	public static fun create (Lokhttp3/Call$Factory;)Lio/noties/markwon/image/network/OkHttpNetworkSchemeHandler;
+	public static fun create (Lokhttp3/OkHttpClient;)Lio/noties/markwon/image/network/OkHttpNetworkSchemeHandler;
+	public fun handle (Ljava/lang/String;Landroid/net/Uri;)Lio/noties/markwon/image/ImageItem;
+	public fun supportedSchemes ()Ljava/util/Collection;
+}
+
+public class io/noties/markwon/image/svg/SvgMediaDecoder : io/noties/markwon/image/MediaDecoder {
+	public static final field CONTENT_TYPE Ljava/lang/String;
+	public static fun create ()Lio/noties/markwon/image/svg/SvgMediaDecoder;
+	public static fun create (Landroid/content/res/Resources;)Lio/noties/markwon/image/svg/SvgMediaDecoder;
+	public fun decode (Ljava/lang/String;Ljava/io/InputStream;)Landroid/graphics/drawable/Drawable;
+	public fun supportedTypes ()Ljava/util/Collection;
+}
+
+public class io/noties/markwon/image/svg/SvgPictureMediaDecoder : io/noties/markwon/image/MediaDecoder {
+	public static final field CONTENT_TYPE Ljava/lang/String;
+	public fun <init> ()V
+	public static fun create ()Lio/noties/markwon/image/svg/SvgPictureMediaDecoder;
+	public fun decode (Ljava/lang/String;Ljava/io/InputStream;)Landroid/graphics/drawable/Drawable;
+	public fun supportedTypes ()Ljava/util/Collection;
+}
+
+public abstract class io/noties/markwon/image/svg/SvgSupport {
+	public static fun hasSvgSupport ()Z
+}
+

@@ -40,6 +40,9 @@ class MarkwonAndroidLibraryPlugin : Plugin<Project> {
             }
         }
 
+        // the public API in api/<module>.api, checked by apiCheck
+        configureApiCheck(libs.findLibrary("kotlin-abiTools").get())
+
         // every test's result in the build output, for CI logs
         tasks.withType<Test>().configureEach {
             testLogging {

@@ -1,0 +1,134 @@
+public class io/noties/markwon/ext/tables/Table {
+	public fun <init> (Ljava/util/List;)V
+	public static fun parse (Lio/noties/markwon/Markwon;Lorg/commonmark/ext/gfm/tables/TableBlock;)Lio/noties/markwon/ext/tables/Table;
+	public fun rows ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/noties/markwon/ext/tables/Table$Alignment : java/lang/Enum {
+	public static final field CENTER Lio/noties/markwon/ext/tables/Table$Alignment;
+	public static final field LEFT Lio/noties/markwon/ext/tables/Table$Alignment;
+	public static final field RIGHT Lio/noties/markwon/ext/tables/Table$Alignment;
+	public static fun valueOf (Ljava/lang/String;)Lio/noties/markwon/ext/tables/Table$Alignment;
+	public static fun values ()[Lio/noties/markwon/ext/tables/Table$Alignment;
+}
+
+public class io/noties/markwon/ext/tables/Table$Column {
+	public fun <init> (Lio/noties/markwon/ext/tables/Table$Alignment;Landroid/text/Spanned;)V
+	public fun alignment ()Lio/noties/markwon/ext/tables/Table$Alignment;
+	public fun content ()Landroid/text/Spanned;
+	public fun toString ()Ljava/lang/String;
+}
+
+public class io/noties/markwon/ext/tables/Table$Row {
+	public fun <init> (ZLjava/util/List;)V
+	public fun columns ()Ljava/util/List;
+	public fun header ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public class io/noties/markwon/ext/tables/TableAwareMovementMethod : android/text/method/MovementMethod {
+	public fun <init> (Landroid/text/method/MovementMethod;)V
+	public fun canSelectArbitrarily ()Z
+	public static fun create ()Lio/noties/markwon/ext/tables/TableAwareMovementMethod;
+	public static fun handleTableRowTouchEvent (Landroid/widget/TextView;Landroid/text/Spannable;Landroid/view/MotionEvent;)Z
+	public fun initialize (Landroid/widget/TextView;Landroid/text/Spannable;)V
+	public fun onGenericMotionEvent (Landroid/widget/TextView;Landroid/text/Spannable;Landroid/view/MotionEvent;)Z
+	public fun onKeyDown (Landroid/widget/TextView;Landroid/text/Spannable;ILandroid/view/KeyEvent;)Z
+	public fun onKeyOther (Landroid/widget/TextView;Landroid/text/Spannable;Landroid/view/KeyEvent;)Z
+	public fun onKeyUp (Landroid/widget/TextView;Landroid/text/Spannable;ILandroid/view/KeyEvent;)Z
+	public fun onTakeFocus (Landroid/widget/TextView;Landroid/text/Spannable;I)V
+	public fun onTouchEvent (Landroid/widget/TextView;Landroid/text/Spannable;Landroid/view/MotionEvent;)Z
+	public fun onTrackballEvent (Landroid/widget/TextView;Landroid/text/Spannable;Landroid/view/MotionEvent;)Z
+	public static fun wrap (Landroid/text/method/MovementMethod;)Lio/noties/markwon/ext/tables/TableAwareMovementMethod;
+}
+
+public class io/noties/markwon/ext/tables/TablePlugin : io/noties/markwon/AbstractMarkwonPlugin {
+	public fun afterSetText (Landroid/widget/TextView;)V
+	public fun beforeRender (Lorg/commonmark/node/Node;)V
+	public fun beforeSetText (Landroid/widget/TextView;Landroid/text/Spanned;)V
+	public fun configureParser (Lorg/commonmark/parser/Parser$Builder;)V
+	public fun configureVisitor (Lio/noties/markwon/MarkwonVisitor$Builder;)V
+	public static fun create (Landroid/content/Context;)Lio/noties/markwon/ext/tables/TablePlugin;
+	public static fun create (Lio/noties/markwon/ext/tables/TablePlugin$ThemeConfigure;)Lio/noties/markwon/ext/tables/TablePlugin;
+	public static fun create (Lio/noties/markwon/ext/tables/TableTheme;)Lio/noties/markwon/ext/tables/TablePlugin;
+	public fun theme ()Lio/noties/markwon/ext/tables/TableTheme;
+}
+
+public abstract interface class io/noties/markwon/ext/tables/TablePlugin$ThemeConfigure {
+	public abstract fun configureTheme (Lio/noties/markwon/ext/tables/TableTheme$Builder;)V
+}
+
+public class io/noties/markwon/ext/tables/TableRowSpan : android/text/style/ReplacementSpan {
+	public static final field ALIGN_CENTER I
+	public static final field ALIGN_LEFT I
+	public static final field ALIGN_RIGHT I
+	public fun <init> (Lio/noties/markwon/ext/tables/TableTheme;Ljava/util/List;ZZ)V
+	public fun cellWidth ()I
+	protected fun cellWidth (I)I
+	public fun draw (Landroid/graphics/Canvas;Ljava/lang/CharSequence;IIFIIILandroid/graphics/Paint;)V
+	public fun findLayoutForHorizontalOffset (I)Landroid/text/Layout;
+	public fun getSize (Landroid/graphics/Paint;Ljava/lang/CharSequence;IILandroid/graphics/Paint$FontMetricsInt;)I
+	public fun invalidator (Lio/noties/markwon/ext/tables/TableRowSpan$Invalidator;)V
+}
+
+public abstract interface annotation class io/noties/markwon/ext/tables/TableRowSpan$Alignment : java/lang/annotation/Annotation {
+}
+
+public class io/noties/markwon/ext/tables/TableRowSpan$Cell {
+	public fun <init> (ILjava/lang/CharSequence;)V
+	public fun alignment ()I
+	public fun text ()Ljava/lang/CharSequence;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/noties/markwon/ext/tables/TableRowSpan$Invalidator {
+	public abstract fun invalidate ()V
+}
+
+public class io/noties/markwon/ext/tables/TableSpan {
+	public fun <init> ()V
+}
+
+public class io/noties/markwon/ext/tables/TableTheme {
+	protected static final field TABLE_BORDER_DEF_ALPHA I
+	protected static final field TABLE_ODD_ROW_DEF_ALPHA I
+	protected final field tableBorderColor I
+	protected final field tableBorderWidth I
+	protected final field tableCellPadding I
+	protected final field tableColumnsSizedToContent Z
+	protected final field tableEvenRowBackgroundColor I
+	protected final field tableHeaderBorderWidth I
+	protected final field tableHeaderRowBackgroundColor I
+	protected final field tableOddRowBackgroundColor I
+	protected final field tableVerticalBorders Z
+	protected fun <init> (Lio/noties/markwon/ext/tables/TableTheme$Builder;)V
+	public fun applyTableBorderStyle (Landroid/graphics/Paint;)V
+	public fun applyTableEvenRowStyle (Landroid/graphics/Paint;)V
+	public fun applyTableHeaderRowStyle (Landroid/graphics/Paint;)V
+	public fun applyTableOddRowStyle (Landroid/graphics/Paint;)V
+	public fun asBuilder ()Lio/noties/markwon/ext/tables/TableTheme$Builder;
+	public static fun buildWithDefaults (Landroid/content/Context;)Lio/noties/markwon/ext/tables/TableTheme$Builder;
+	public static fun create (Landroid/content/Context;)Lio/noties/markwon/ext/tables/TableTheme;
+	public static fun emptyBuilder ()Lio/noties/markwon/ext/tables/TableTheme$Builder;
+	public fun tableBorderWidth (Landroid/graphics/Paint;)I
+	public fun tableCellPadding ()I
+	public fun tableColumnsSizedToContent ()Z
+	public fun tableHeaderBorderWidth (Landroid/graphics/Paint;)I
+	public fun tableVerticalBorders ()Z
+}
+
+public class io/noties/markwon/ext/tables/TableTheme$Builder {
+	public fun <init> ()V
+	public fun build ()Lio/noties/markwon/ext/tables/TableTheme;
+	public fun tableBorderColor (I)Lio/noties/markwon/ext/tables/TableTheme$Builder;
+	public fun tableBorderWidth (I)Lio/noties/markwon/ext/tables/TableTheme$Builder;
+	public fun tableCellPadding (I)Lio/noties/markwon/ext/tables/TableTheme$Builder;
+	public fun tableColumnsSizedToContent (Z)Lio/noties/markwon/ext/tables/TableTheme$Builder;
+	public fun tableEvenRowBackgroundColor (I)Lio/noties/markwon/ext/tables/TableTheme$Builder;
+	public fun tableHeaderBorderWidth (I)Lio/noties/markwon/ext/tables/TableTheme$Builder;
+	public fun tableHeaderRowBackgroundColor (I)Lio/noties/markwon/ext/tables/TableTheme$Builder;
+	public fun tableOddRowBackgroundColor (I)Lio/noties/markwon/ext/tables/TableTheme$Builder;
+	public fun tableVerticalBorders (Z)Lio/noties/markwon/ext/tables/TableTheme$Builder;
+}
+

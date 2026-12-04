@@ -1,0 +1,43 @@
+public class io/noties/markwon/ext/tasklist/TaskListDrawable : android/graphics/drawable/Drawable {
+	public fun <init> (III)V
+	public fun draw (Landroid/graphics/Canvas;)V
+	public fun getOpacity ()I
+	public fun isStateful ()Z
+	protected fun onBoundsChange (Landroid/graphics/Rect;)V
+	protected fun onStateChange ([I)Z
+	public fun setAlpha (I)V
+	public fun setColorFilter (Landroid/graphics/ColorFilter;)V
+}
+
+public class io/noties/markwon/ext/tasklist/TaskListItem : org/commonmark/node/CustomBlock {
+	public fun <init> (Z)V
+	public fun isDone ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public class io/noties/markwon/ext/tasklist/TaskListPlugin : io/noties/markwon/AbstractMarkwonPlugin {
+	public fun configureParser (Lorg/commonmark/parser/Parser$Builder;)V
+	public fun configureSpansFactory (Lio/noties/markwon/MarkwonSpansFactory$Builder;)V
+	public fun configureVisitor (Lio/noties/markwon/MarkwonVisitor$Builder;)V
+	public static fun create (III)Lio/noties/markwon/ext/tasklist/TaskListPlugin;
+	public static fun create (Landroid/content/Context;)Lio/noties/markwon/ext/tasklist/TaskListPlugin;
+	public static fun create (Landroid/graphics/drawable/Drawable;)Lio/noties/markwon/ext/tasklist/TaskListPlugin;
+}
+
+public abstract class io/noties/markwon/ext/tasklist/TaskListProps {
+	public static final field DONE Lio/noties/markwon/Prop;
+}
+
+public class io/noties/markwon/ext/tasklist/TaskListSpan : android/text/style/LeadingMarginSpan {
+	public fun <init> (Lio/noties/markwon/core/MarkwonTheme;Landroid/graphics/drawable/Drawable;Z)V
+	public fun drawLeadingMargin (Landroid/graphics/Canvas;Landroid/graphics/Paint;IIIIILjava/lang/CharSequence;IIZLandroid/text/Layout;)V
+	public fun getLeadingMargin (Z)I
+	public fun isDone ()Z
+	public fun setDone (Z)V
+}
+
+public class io/noties/markwon/ext/tasklist/TaskListSpanFactory : io/noties/markwon/SpanFactory {
+	public fun <init> (Landroid/graphics/drawable/Drawable;)V
+	public fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;)Ljava/lang/Object;
+}
+

@@ -11,6 +11,8 @@ repositories {
 dependencies {
     // only the API: the project's build adds the Android Gradle plugin itself
     compileOnly(libs.android.gradleApi)
+    // the public API dumps run abi-tools in a worker, with its own classpath
+    compileOnly(libs.kotlin.abiToolsApi)
 }
 
 gradlePlugin {

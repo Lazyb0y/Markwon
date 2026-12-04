@@ -1,0 +1,15 @@
+public class io/noties/markwon/image/picasso/PicassoImagesPlugin : io/noties/markwon/AbstractMarkwonPlugin {
+	public fun afterSetText (Landroid/widget/TextView;)V
+	public fun beforeSetText (Landroid/widget/TextView;Landroid/text/Spanned;)V
+	public fun configureConfiguration (Lio/noties/markwon/MarkwonConfiguration$Builder;)V
+	public fun configureSpansFactory (Lio/noties/markwon/MarkwonSpansFactory$Builder;)V
+	public static fun create (Landroid/content/Context;)Lio/noties/markwon/image/picasso/PicassoImagesPlugin;
+	public static fun create (Lcom/squareup/picasso/Picasso;)Lio/noties/markwon/image/picasso/PicassoImagesPlugin;
+	public static fun create (Lio/noties/markwon/image/picasso/PicassoImagesPlugin$PicassoStore;)Lio/noties/markwon/image/picasso/PicassoImagesPlugin;
+}
+
+public abstract interface class io/noties/markwon/image/picasso/PicassoImagesPlugin$PicassoStore {
+	public abstract fun cancel (Lio/noties/markwon/image/AsyncDrawable;)V
+	public abstract fun load (Lio/noties/markwon/image/AsyncDrawable;)Lcom/squareup/picasso/RequestCreator;
+}
+

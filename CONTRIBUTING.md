@@ -13,10 +13,10 @@ Markwon is open source under the [Apache License 2.0](LICENSE), and contribution
 You need JDK 17 or newer and the Android SDK with platform 36. Run what CI runs before you open a pull request:
 
 ```
-./gradlew assembleDebug testDebugUnitTest lintDebug -PCI
+./gradlew assembleDebug testDebugUnitTest lintDebug apiCheck
 ```
 
-`-PCI` skips the sample app's signing config, which needs keystore passwords that aren't in the repository.
+`apiCheck` compares each library's public API with its `api/<module>.api` file.
 
 ## Making a change
 
@@ -27,6 +27,7 @@ You need JDK 17 or newer and the Android SDK with platform 36. Run what CI runs 
 5. For public API:
    - keep existing API working, and deprecate it before removing it;
    - mark new API with `@since $SNAPSHOT;` in its documentation comment;
+   - run `./gradlew apiDump` and commit the changed `api/<module>.api` files, so reviewers see the API change;
    - add an entry to `CHANGELOG.md` under Added, Changed, Fixed, Deprecated or Removed.
 6. Open the pull request into `main` with the template. The Build check must pass, and the branch must be up to date with `main`.
 
