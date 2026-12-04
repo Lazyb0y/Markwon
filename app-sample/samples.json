@@ -1514,32 +1514,6 @@
     ]
   },
   {
-    "javaClassName": "io.noties.markwon.app.samples.ToastDynamicContentSample",
-    "id": "20200627074017",
-    "title": "Markdown in Toast (with dynamic content)",
-    "description": "Display markdown in a `android.widget.Toast` with dynamic content (image)",
-    "artifacts": [
-      "CORE",
-      "IMAGE"
-    ],
-    "tags": [
-      "toast",
-      "hack"
-    ]
-  },
-  {
-    "javaClassName": "io.noties.markwon.app.samples.ToastSample",
-    "id": "20200627072642",
-    "title": "Markdown in Toast",
-    "description": "Display _static_ markdown content in a `android.widget.Toast`",
-    "artifacts": [
-      "CORE"
-    ],
-    "tags": [
-      "toast"
-    ]
-  },
-  {
     "javaClassName": "io.noties.markwon.app.samples.basics.SimpleWalkthrough",
     "id": "20200626153426",
     "title": "Simple with walk-through",

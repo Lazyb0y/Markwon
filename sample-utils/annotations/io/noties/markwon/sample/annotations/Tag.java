@@ -2,7 +2,6 @@ package io.noties.markwon.sample.annotations;
 
 public enum Tag {
     basics,
-    toast,
     hack,
     parsing,
     block,
