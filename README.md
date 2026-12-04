@@ -2,7 +2,7 @@
 
 # Markwon
 
-[![Build](https://github.com/noties/Markwon/workflows/Build/badge.svg)](https://github.com/noties/Markwon/actions)
+[![Build](https://github.com/noties/Markwon/actions/workflows/build.yml/badge.svg)](https://github.com/noties/Markwon/actions/workflows/build.yml)
 
 **Markwon** is a markdown library for Android. It parses markdown
 following [commonmark-spec] with the help of amazing [commonmark-java]
@@ -11,7 +11,7 @@ is involved as an intermediate step. <u>**No WebView** is required</u>.
 It's extremely fast, feature-rich and extensible.
 
 It gives ability to display markdown in all TextView widgets
-(**TextView**, **Button**, **Switch**, **CheckBox**, etc), **Toasts**
+(**TextView**, **Button**, **Switch**, **CheckBox**, etc)
 and all other places that accept **Spanned content**. Library provides
 reasonable defaults to display style of a markdown content but also 
 gives all the means to tweak the appearance if desired. All markdown
@@ -26,17 +26,18 @@ each code sample.
 Since version **4.2.0** **Markwon** comes with an [editor](./markwon-editor/) to _highlight_ markdown input
 as user types (for example in **EditText**).
 
-[commonmark-spec]: https://spec.commonmark.org/0.28/
-[commonmark-java]: https://github.com/atlassian/commonmark-java/blob/master/README.md
+[commonmark-spec]: https://spec.commonmark.org/0.31.2/
+[commonmark-java]: https://github.com/commonmark/commonmark-java
 
 ## Installation
 
 ![stable](https://img.shields.io/maven-central/v/io.noties.markwon/core.svg?label=stable)
-![snapshot](https://img.shields.io/nexus/s/https/oss.sonatype.org/io.noties.markwon/core.svg?label=snapshot)
 
 ```kotlin
-implementation "io.noties.markwon:core:${markwonVersion}"
+implementation("io.noties.markwon:core:$markwonVersion")
 ```
+
+Since version **5.0.0** Markwon needs Android 7.0 (API 24) or later, and uses commonmark-java 0.33.
 
 Full list of available artifacts is present in the [install section](https://noties.github.io/Markwon/docs/v4/install.html)
 of the [documentation] web-site.
@@ -51,7 +52,7 @@ and [3.x.x](https://github.com/noties/Markwon/tree/3.x.x) branches
 ## Supported markdown features:
 * Emphasis (`*`, `_`)
 * Strong emphasis (`**`, `__`)
-* Strike-through (`~~`)
+* Strike-through (`~~`, `~`)
 * Headers (`#{1,6}`)
 * Links (`[]()` && `[][]`)
 * Images
