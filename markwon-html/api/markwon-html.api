@@ -1,0 +1,367 @@
+public abstract class io/noties/markwon/html/CssInlineStyleParser {
+	public fun <init> ()V
+	public static fun create ()Lio/noties/markwon/html/CssInlineStyleParser;
+	public abstract fun parse (Ljava/lang/String;)Ljava/lang/Iterable;
+}
+
+public class io/noties/markwon/html/CssProperty {
+	public fun key ()Ljava/lang/String;
+	public fun mutate ()Lio/noties/markwon/html/CssProperty;
+	public fun toString ()Ljava/lang/String;
+	public fun value ()Ljava/lang/String;
+}
+
+public class io/noties/markwon/html/HtmlEmptyTagReplacement {
+	public fun <init> ()V
+	public static fun create ()Lio/noties/markwon/html/HtmlEmptyTagReplacement;
+	public fun replace (Lio/noties/markwon/html/HtmlTag;)Ljava/lang/String;
+}
+
+public class io/noties/markwon/html/HtmlPlugin : io/noties/markwon/AbstractMarkwonPlugin {
+	public static final field SCRIPT_DEF_TEXT_SIZE_RATIO F
+	public fun addHandler (Lio/noties/markwon/html/TagHandler;)Lio/noties/markwon/html/HtmlPlugin;
+	public fun afterRender (Lorg/commonmark/node/Node;Lio/noties/markwon/MarkwonVisitor;)V
+	public fun allowNonClosedTags (Z)Lio/noties/markwon/html/HtmlPlugin;
+	public fun configureConfiguration (Lio/noties/markwon/MarkwonConfiguration$Builder;)V
+	public fun configureVisitor (Lio/noties/markwon/MarkwonVisitor$Builder;)V
+	public static fun create ()Lio/noties/markwon/html/HtmlPlugin;
+	public static fun create (Lio/noties/markwon/html/HtmlPlugin$HtmlConfigure;)Lio/noties/markwon/html/HtmlPlugin;
+	public fun emptyTagReplacement (Lio/noties/markwon/html/HtmlEmptyTagReplacement;)Lio/noties/markwon/html/HtmlPlugin;
+	public fun excludeDefaults (Z)Lio/noties/markwon/html/HtmlPlugin;
+	public fun getHandler (Ljava/lang/String;)Lio/noties/markwon/html/TagHandler;
+}
+
+public abstract interface class io/noties/markwon/html/HtmlPlugin$HtmlConfigure {
+	public abstract fun configureHtml (Lio/noties/markwon/html/HtmlPlugin;)V
+}
+
+public abstract interface class io/noties/markwon/html/HtmlTag {
+	public static final field NO_END I
+	public abstract fun attributes ()Ljava/util/Map;
+	public abstract fun end ()I
+	public abstract fun getAsBlock ()Lio/noties/markwon/html/HtmlTag$Block;
+	public abstract fun getAsInline ()Lio/noties/markwon/html/HtmlTag$Inline;
+	public abstract fun isBlock ()Z
+	public abstract fun isClosed ()Z
+	public abstract fun isEmpty ()Z
+	public abstract fun isInline ()Z
+	public abstract fun name ()Ljava/lang/String;
+	public abstract fun start ()I
+}
+
+public abstract interface class io/noties/markwon/html/HtmlTag$Block : io/noties/markwon/html/HtmlTag {
+	public abstract fun children ()Ljava/util/List;
+	public abstract fun isRoot ()Z
+	public abstract fun parent ()Lio/noties/markwon/html/HtmlTag$Block;
+}
+
+public abstract interface class io/noties/markwon/html/HtmlTag$Inline : io/noties/markwon/html/HtmlTag {
+}
+
+public abstract class io/noties/markwon/html/MarkwonHtmlParser {
+	public fun <init> ()V
+	public abstract fun flushBlockTags (ILio/noties/markwon/html/MarkwonHtmlParser$FlushAction;)V
+	public abstract fun flushInlineTags (ILio/noties/markwon/html/MarkwonHtmlParser$FlushAction;)V
+	public abstract fun processFragment (Ljava/lang/Appendable;Ljava/lang/String;)V
+	public abstract fun reset ()V
+}
+
+public abstract interface class io/noties/markwon/html/MarkwonHtmlParser$FlushAction {
+	public abstract fun apply (Ljava/util/List;)V
+}
+
+public class io/noties/markwon/html/MarkwonHtmlParserImpl : io/noties/markwon/html/MarkwonHtmlParser {
+	protected fun appendBlockChild (Lio/noties/markwon/html/HtmlTagImpl$BlockImpl;Lio/noties/markwon/html/HtmlTagImpl$BlockImpl;)V
+	protected fun appendEmptyTagReplacement (Ljava/lang/Appendable;Lio/noties/markwon/html/HtmlTagImpl;)V
+	public static fun create ()Lio/noties/markwon/html/MarkwonHtmlParserImpl;
+	public static fun create (Lio/noties/markwon/html/HtmlEmptyTagReplacement;)Lio/noties/markwon/html/MarkwonHtmlParserImpl;
+	protected static fun ensureNewLine (Ljava/lang/Appendable;)V
+	protected fun ensureNewLineIfPreviousWasBlock (Ljava/lang/Appendable;)V
+	protected static fun extractAttributes (Lio/noties/markwon/html/jsoup/parser/Token$StartTag;)Ljava/util/Map;
+	protected fun findOpenBlockTag (Ljava/lang/String;)Lio/noties/markwon/html/HtmlTagImpl$BlockImpl;
+	protected fun findOpenInlineTag (Ljava/lang/String;)Lio/noties/markwon/html/HtmlTagImpl$InlineImpl;
+	public fun flushBlockTags (ILio/noties/markwon/html/MarkwonHtmlParser$FlushAction;)V
+	public fun flushInlineTags (ILio/noties/markwon/html/MarkwonHtmlParser$FlushAction;)V
+	protected static fun isBlockTag (Ljava/lang/String;)Z
+	protected static fun isEmpty (Ljava/lang/Appendable;Lio/noties/markwon/html/HtmlTagImpl;)Z
+	protected static fun isInlineTag (Ljava/lang/String;)Z
+	protected static fun isVoidTag (Ljava/lang/String;)Z
+	protected fun processBlockTagEnd (Ljava/lang/Appendable;Lio/noties/markwon/html/jsoup/parser/Token$EndTag;)V
+	protected fun processBlockTagStart (Ljava/lang/Appendable;Lio/noties/markwon/html/jsoup/parser/Token$StartTag;)V
+	protected fun processCharacter (Ljava/lang/Appendable;Lio/noties/markwon/html/jsoup/parser/Token$Character;)V
+	public fun processFragment (Ljava/lang/Appendable;Ljava/lang/String;)V
+	protected fun processInlineTagEnd (Ljava/lang/Appendable;Lio/noties/markwon/html/jsoup/parser/Token$EndTag;)V
+	protected fun processInlineTagStart (Ljava/lang/Appendable;Lio/noties/markwon/html/jsoup/parser/Token$StartTag;)V
+	public fun reset ()V
+}
+
+public abstract class io/noties/markwon/html/MarkwonHtmlRenderer {
+	public fun <init> ()V
+	public abstract fun render (Lio/noties/markwon/MarkwonVisitor;Lio/noties/markwon/html/MarkwonHtmlParser;)V
+	public abstract fun tagHandler (Ljava/lang/String;)Lio/noties/markwon/html/TagHandler;
+}
+
+public abstract class io/noties/markwon/html/TagHandler {
+	public fun <init> ()V
+	public abstract fun handle (Lio/noties/markwon/MarkwonVisitor;Lio/noties/markwon/html/MarkwonHtmlRenderer;Lio/noties/markwon/html/HtmlTag;)V
+	public abstract fun supportedTags ()Ljava/util/Collection;
+	protected static fun visitChildren (Lio/noties/markwon/MarkwonVisitor;Lio/noties/markwon/html/MarkwonHtmlRenderer;Lio/noties/markwon/html/HtmlTag$Block;)V
+}
+
+public class io/noties/markwon/html/TagHandlerNoOp : io/noties/markwon/html/TagHandler {
+	public static fun create (Ljava/lang/String;)Lio/noties/markwon/html/TagHandlerNoOp;
+	public static fun create ([Ljava/lang/String;)Lio/noties/markwon/html/TagHandlerNoOp;
+	public fun handle (Lio/noties/markwon/MarkwonVisitor;Lio/noties/markwon/html/MarkwonHtmlRenderer;Lio/noties/markwon/html/HtmlTag;)V
+	public fun supportedTags ()Ljava/util/Collection;
+}
+
+public class io/noties/markwon/html/jsoup/UncheckedIOException : java/lang/RuntimeException {
+	public fun <init> (Ljava/io/IOException;)V
+	public fun ioException ()Ljava/io/IOException;
+}
+
+public final class io/noties/markwon/html/jsoup/helper/Normalizer {
+	public fun <init> ()V
+	public static fun lowerCase (Ljava/lang/String;)Ljava/lang/String;
+	public static fun normalize (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class io/noties/markwon/html/jsoup/helper/Validate {
+	public static fun fail (Ljava/lang/String;)V
+	public static fun isFalse (Z)V
+	public static fun isFalse (ZLjava/lang/String;)V
+	public static fun isTrue (Z)V
+	public static fun isTrue (ZLjava/lang/String;)V
+	public static fun noNullElements ([Ljava/lang/Object;)V
+	public static fun noNullElements ([Ljava/lang/Object;Ljava/lang/String;)V
+	public static fun notEmpty (Ljava/lang/String;)V
+	public static fun notEmpty (Ljava/lang/String;Ljava/lang/String;)V
+	public static fun notNull (Ljava/lang/Object;)V
+	public static fun notNull (Ljava/lang/Object;Ljava/lang/String;)V
+}
+
+public class io/noties/markwon/html/jsoup/nodes/Attribute : java/lang/Cloneable, java/util/Map$Entry {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lio/noties/markwon/html/jsoup/nodes/Attributes;)V
+	public fun clone ()Lio/noties/markwon/html/jsoup/nodes/Attribute;
+	public synthetic fun clone ()Ljava/lang/Object;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getKey ()Ljava/lang/Object;
+	public fun getKey ()Ljava/lang/String;
+	public synthetic fun getValue ()Ljava/lang/Object;
+	public fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun setKey (Ljava/lang/String;)V
+	public synthetic fun setValue (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun setValue (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public class io/noties/markwon/html/jsoup/nodes/Attributes : java/lang/Cloneable, java/lang/Iterable {
+	public fun <init> ()V
+	public fun addAll (Lio/noties/markwon/html/jsoup/nodes/Attributes;)V
+	public fun clone ()Lio/noties/markwon/html/jsoup/nodes/Attributes;
+	public synthetic fun clone ()Ljava/lang/Object;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun get (Ljava/lang/String;)Ljava/lang/String;
+	public fun getIgnoreCase (Ljava/lang/String;)Ljava/lang/String;
+	public fun hasKey (Ljava/lang/String;)Z
+	public fun hasKeyIgnoreCase (Ljava/lang/String;)Z
+	public fun hashCode ()I
+	public fun iterator ()Ljava/util/Iterator;
+	public fun normalize ()V
+	public fun put (Lio/noties/markwon/html/jsoup/nodes/Attribute;)Lio/noties/markwon/html/jsoup/nodes/Attributes;
+	public fun put (Ljava/lang/String;Ljava/lang/String;)Lio/noties/markwon/html/jsoup/nodes/Attributes;
+	public fun put (Ljava/lang/String;Z)Lio/noties/markwon/html/jsoup/nodes/Attributes;
+	public fun remove (Ljava/lang/String;)V
+	public fun removeIgnoreCase (Ljava/lang/String;)V
+	public fun size ()I
+}
+
+public abstract class io/noties/markwon/html/jsoup/nodes/CommonMarkEntities {
+	public static fun codepointsForName (Ljava/lang/String;[I)I
+	public static fun isNamedEntity (Ljava/lang/String;)Z
+}
+
+public class io/noties/markwon/html/jsoup/nodes/DocumentType {
+	public static final field PUBLIC_KEY Ljava/lang/String;
+	public static final field SYSTEM_KEY Ljava/lang/String;
+	public fun <init> ()V
+}
+
+public final class io/noties/markwon/html/jsoup/parser/CharacterReader {
+	public fun <init> (Ljava/io/Reader;)V
+	public fun <init> (Ljava/io/Reader;I)V
+	public fun <init> (Ljava/lang/String;)V
+	public fun advance ()V
+	public fun consumeTo (C)Ljava/lang/String;
+	public fun consumeToAny ([C)Ljava/lang/String;
+	public fun current ()C
+	public fun isEmpty ()Z
+	public fun pos ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public class io/noties/markwon/html/jsoup/parser/ParseError {
+	public fun getErrorMessage ()Ljava/lang/String;
+	public fun getPosition ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public class io/noties/markwon/html/jsoup/parser/ParseErrorList : java/util/ArrayList {
+	public static fun noTracking ()Lio/noties/markwon/html/jsoup/parser/ParseErrorList;
+	public static fun tracking (I)Lio/noties/markwon/html/jsoup/parser/ParseErrorList;
+}
+
+public abstract class io/noties/markwon/html/jsoup/parser/Token {
+	public final field type Lio/noties/markwon/html/jsoup/parser/Token$TokenType;
+	protected fun <init> (Lio/noties/markwon/html/jsoup/parser/Token$TokenType;)V
+	public abstract fun reset ()Lio/noties/markwon/html/jsoup/parser/Token;
+}
+
+public final class io/noties/markwon/html/jsoup/parser/Token$CData : io/noties/markwon/html/jsoup/parser/Token$Character {
+	public fun toString ()Ljava/lang/String;
+}
+
+public class io/noties/markwon/html/jsoup/parser/Token$Character : io/noties/markwon/html/jsoup/parser/Token {
+	public fun getData ()Ljava/lang/String;
+	public fun reset ()Lio/noties/markwon/html/jsoup/parser/Token;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/noties/markwon/html/jsoup/parser/Token$Comment : io/noties/markwon/html/jsoup/parser/Token {
+	public fun reset ()Lio/noties/markwon/html/jsoup/parser/Token;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/noties/markwon/html/jsoup/parser/Token$Doctype : io/noties/markwon/html/jsoup/parser/Token {
+	public fun getSystemIdentifier ()Ljava/lang/String;
+	public fun isForceQuirks ()Z
+	public fun reset ()Lio/noties/markwon/html/jsoup/parser/Token;
+}
+
+public final class io/noties/markwon/html/jsoup/parser/Token$EOF : io/noties/markwon/html/jsoup/parser/Token {
+	public fun reset ()Lio/noties/markwon/html/jsoup/parser/Token;
+}
+
+public final class io/noties/markwon/html/jsoup/parser/Token$EndTag : io/noties/markwon/html/jsoup/parser/Token$Tag {
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/noties/markwon/html/jsoup/parser/Token$StartTag : io/noties/markwon/html/jsoup/parser/Token$Tag {
+	public fun <init> ()V
+	public fun reset ()Lio/noties/markwon/html/jsoup/parser/Token$Tag;
+	public synthetic fun reset ()Lio/noties/markwon/html/jsoup/parser/Token;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class io/noties/markwon/html/jsoup/parser/Token$Tag : io/noties/markwon/html/jsoup/parser/Token {
+	public field attributes Lio/noties/markwon/html/jsoup/nodes/Attributes;
+	public field normalName Ljava/lang/String;
+	public field selfClosing Z
+	public field tagName Ljava/lang/String;
+	protected fun <init> (Lio/noties/markwon/html/jsoup/parser/Token$TokenType;)V
+	public fun reset ()Lio/noties/markwon/html/jsoup/parser/Token$Tag;
+	public synthetic fun reset ()Lio/noties/markwon/html/jsoup/parser/Token;
+}
+
+public final class io/noties/markwon/html/jsoup/parser/Token$TokenType : java/lang/Enum {
+	public static final field Character Lio/noties/markwon/html/jsoup/parser/Token$TokenType;
+	public static final field Comment Lio/noties/markwon/html/jsoup/parser/Token$TokenType;
+	public static final field Doctype Lio/noties/markwon/html/jsoup/parser/Token$TokenType;
+	public static final field EOF Lio/noties/markwon/html/jsoup/parser/Token$TokenType;
+	public static final field EndTag Lio/noties/markwon/html/jsoup/parser/Token$TokenType;
+	public static final field StartTag Lio/noties/markwon/html/jsoup/parser/Token$TokenType;
+	public static fun valueOf (Ljava/lang/String;)Lio/noties/markwon/html/jsoup/parser/Token$TokenType;
+	public static fun values ()[Lio/noties/markwon/html/jsoup/parser/Token$TokenType;
+}
+
+public final class io/noties/markwon/html/jsoup/parser/Tokeniser {
+	public fun <init> (Lio/noties/markwon/html/jsoup/parser/CharacterReader;Lio/noties/markwon/html/jsoup/parser/ParseErrorList;)V
+	public fun read ()Lio/noties/markwon/html/jsoup/parser/Token;
+}
+
+public class io/noties/markwon/html/span/SubScriptSpan : android/text/style/MetricAffectingSpan {
+	public fun <init> ()V
+	public fun updateDrawState (Landroid/text/TextPaint;)V
+	public fun updateMeasureState (Landroid/text/TextPaint;)V
+}
+
+public class io/noties/markwon/html/span/SuperScriptSpan : android/text/style/MetricAffectingSpan {
+	public fun <init> ()V
+	public fun updateDrawState (Landroid/text/TextPaint;)V
+	public fun updateMeasureState (Landroid/text/TextPaint;)V
+}
+
+public class io/noties/markwon/html/tag/BlockquoteHandler : io/noties/markwon/html/TagHandler {
+	public fun <init> ()V
+	public fun handle (Lio/noties/markwon/MarkwonVisitor;Lio/noties/markwon/html/MarkwonHtmlRenderer;Lio/noties/markwon/html/HtmlTag;)V
+	public fun supportedTags ()Ljava/util/Collection;
+}
+
+public class io/noties/markwon/html/tag/EmphasisHandler : io/noties/markwon/html/tag/SimpleTagHandler {
+	public fun <init> ()V
+	public fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;Lio/noties/markwon/html/HtmlTag;)Ljava/lang/Object;
+	public fun supportedTags ()Ljava/util/Collection;
+}
+
+public class io/noties/markwon/html/tag/HeadingHandler : io/noties/markwon/html/tag/SimpleTagHandler {
+	public fun <init> ()V
+	public fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;Lio/noties/markwon/html/HtmlTag;)Ljava/lang/Object;
+	public fun supportedTags ()Ljava/util/Collection;
+}
+
+public class io/noties/markwon/html/tag/ImageHandler : io/noties/markwon/html/tag/SimpleTagHandler {
+	public static fun create ()Lio/noties/markwon/html/tag/ImageHandler;
+	public fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;Lio/noties/markwon/html/HtmlTag;)Ljava/lang/Object;
+	public fun supportedTags ()Ljava/util/Collection;
+}
+
+public class io/noties/markwon/html/tag/LinkHandler : io/noties/markwon/html/tag/SimpleTagHandler {
+	public fun <init> ()V
+	public fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;Lio/noties/markwon/html/HtmlTag;)Ljava/lang/Object;
+	public fun supportedTags ()Ljava/util/Collection;
+}
+
+public class io/noties/markwon/html/tag/ListHandler : io/noties/markwon/html/TagHandler {
+	public fun <init> ()V
+	public fun handle (Lio/noties/markwon/MarkwonVisitor;Lio/noties/markwon/html/MarkwonHtmlRenderer;Lio/noties/markwon/html/HtmlTag;)V
+	public fun supportedTags ()Ljava/util/Collection;
+}
+
+public abstract class io/noties/markwon/html/tag/SimpleTagHandler : io/noties/markwon/html/TagHandler {
+	public fun <init> ()V
+	public abstract fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;Lio/noties/markwon/html/HtmlTag;)Ljava/lang/Object;
+	public fun handle (Lio/noties/markwon/MarkwonVisitor;Lio/noties/markwon/html/MarkwonHtmlRenderer;Lio/noties/markwon/html/HtmlTag;)V
+	public abstract fun supportedTags ()Ljava/util/Collection;
+}
+
+public class io/noties/markwon/html/tag/StrikeHandler : io/noties/markwon/html/TagHandler {
+	public fun <init> ()V
+	public fun handle (Lio/noties/markwon/MarkwonVisitor;Lio/noties/markwon/html/MarkwonHtmlRenderer;Lio/noties/markwon/html/HtmlTag;)V
+	public fun supportedTags ()Ljava/util/Collection;
+}
+
+public class io/noties/markwon/html/tag/StrongEmphasisHandler : io/noties/markwon/html/tag/SimpleTagHandler {
+	public fun <init> ()V
+	public fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;Lio/noties/markwon/html/HtmlTag;)Ljava/lang/Object;
+	public fun supportedTags ()Ljava/util/Collection;
+}
+
+public class io/noties/markwon/html/tag/SubScriptHandler : io/noties/markwon/html/tag/SimpleTagHandler {
+	public fun <init> ()V
+	public fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;Lio/noties/markwon/html/HtmlTag;)Ljava/lang/Object;
+	public fun supportedTags ()Ljava/util/Collection;
+}
+
+public class io/noties/markwon/html/tag/SuperScriptHandler : io/noties/markwon/html/tag/SimpleTagHandler {
+	public fun <init> ()V
+	public fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;Lio/noties/markwon/html/HtmlTag;)Ljava/lang/Object;
+	public fun supportedTags ()Ljava/util/Collection;
+}
+
+public class io/noties/markwon/html/tag/UnderlineHandler : io/noties/markwon/html/TagHandler {
+	public fun <init> ()V
+	public fun handle (Lio/noties/markwon/MarkwonVisitor;Lio/noties/markwon/html/MarkwonHtmlRenderer;Lio/noties/markwon/html/HtmlTag;)V
+	public fun supportedTags ()Ljava/util/Collection;
+}
+

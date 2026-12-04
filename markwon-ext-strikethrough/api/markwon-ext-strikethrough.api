@@ -1,0 +1,8 @@
+public class io/noties/markwon/ext/strikethrough/StrikethroughPlugin : io/noties/markwon/AbstractMarkwonPlugin {
+	public fun <init> ()V
+	public fun configureParser (Lorg/commonmark/parser/Parser$Builder;)V
+	public fun configureSpansFactory (Lio/noties/markwon/MarkwonSpansFactory$Builder;)V
+	public fun configureVisitor (Lio/noties/markwon/MarkwonVisitor$Builder;)V
+	public static fun create ()Lio/noties/markwon/ext/strikethrough/StrikethroughPlugin;
+}
+

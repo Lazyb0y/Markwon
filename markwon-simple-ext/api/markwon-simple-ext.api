@@ -1,0 +1,13 @@
+public class io/noties/markwon/simple/ext/SimpleExtPlugin : io/noties/markwon/AbstractMarkwonPlugin {
+	public fun addExtension (ICCLio/noties/markwon/SpanFactory;)Lio/noties/markwon/simple/ext/SimpleExtPlugin;
+	public fun addExtension (ICLio/noties/markwon/SpanFactory;)Lio/noties/markwon/simple/ext/SimpleExtPlugin;
+	public fun configureParser (Lorg/commonmark/parser/Parser$Builder;)V
+	public fun configureVisitor (Lio/noties/markwon/MarkwonVisitor$Builder;)V
+	public static fun create ()Lio/noties/markwon/simple/ext/SimpleExtPlugin;
+	public static fun create (Lio/noties/markwon/simple/ext/SimpleExtPlugin$SimpleExtConfigure;)Lio/noties/markwon/simple/ext/SimpleExtPlugin;
+}
+
+public abstract interface class io/noties/markwon/simple/ext/SimpleExtPlugin$SimpleExtConfigure {
+	public abstract fun configure (Lio/noties/markwon/simple/ext/SimpleExtPlugin;)V
+}
+

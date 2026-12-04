@@ -35,8 +35,9 @@ jobs:
 
       # The init script resolves Maven Central artifacts from Google's mirror, because Maven Central
       # rate-limits GitHub's runners.
+      # apiCheck compares each library's public API with its api/<module>.api file.
       - name: Build, test and lint
-        run: ./gradlew --init-script .github/gradle/maven-central-mirror.init.gradle assembleDebug testDebugUnitTest lintDebug
+        run: ./gradlew --init-script .github/gradle/maven-central-mirror.init.gradle assembleDebug testDebugUnitTest lintDebug apiCheck
 
       # When the build fails, keeps every module's unit test and lint reports for two weeks. Each attempt
       # gets its own name, because a re-run is the same run.

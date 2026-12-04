@@ -1,0 +1,15 @@
+public class io/noties/markwon/image/glide/GlideImagesPlugin : io/noties/markwon/AbstractMarkwonPlugin {
+	public fun afterSetText (Landroid/widget/TextView;)V
+	public fun beforeSetText (Landroid/widget/TextView;Landroid/text/Spanned;)V
+	public fun configureConfiguration (Lio/noties/markwon/MarkwonConfiguration$Builder;)V
+	public fun configureSpansFactory (Lio/noties/markwon/MarkwonSpansFactory$Builder;)V
+	public static fun create (Landroid/content/Context;)Lio/noties/markwon/image/glide/GlideImagesPlugin;
+	public static fun create (Lcom/bumptech/glide/RequestManager;)Lio/noties/markwon/image/glide/GlideImagesPlugin;
+	public static fun create (Lio/noties/markwon/image/glide/GlideImagesPlugin$GlideStore;)Lio/noties/markwon/image/glide/GlideImagesPlugin;
+}
+
+public abstract interface class io/noties/markwon/image/glide/GlideImagesPlugin$GlideStore {
+	public abstract fun cancel (Lcom/bumptech/glide/request/target/Target;)V
+	public abstract fun load (Lio/noties/markwon/image/AsyncDrawable;)Lcom/bumptech/glide/RequestBuilder;
+}
+

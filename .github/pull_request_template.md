@@ -13,6 +13,6 @@ Closes #
 - [ ] Each commit is one logical change, and the project builds.
 - [ ] Tests added or updated where relevant.
 - [ ] Rendering for existing users is unchanged, or the change is described above.
-- [ ] Public API changes are described above, and new API is marked `@since $SNAPSHOT;`.
+- [ ] Public API changes are described above, new API is marked `@since $SNAPSHOT;`, and the `api/<module>.api` files are updated with `./gradlew apiDump`.
 - [ ] `CHANGELOG.md` and the documentation updated where relevant.
 - [ ] No signing keys, passwords or other secrets.

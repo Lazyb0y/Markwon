@@ -1,0 +1,8 @@
+public class io/noties/markwon/linkify/LinkifyPlugin : io/noties/markwon/AbstractMarkwonPlugin {
+	public fun configure (Lio/noties/markwon/MarkwonPlugin$Registry;)V
+	public static fun create ()Lio/noties/markwon/linkify/LinkifyPlugin;
+	public static fun create (I)Lio/noties/markwon/linkify/LinkifyPlugin;
+	public static fun create (IZ)Lio/noties/markwon/linkify/LinkifyPlugin;
+	public static fun create (Z)Lio/noties/markwon/linkify/LinkifyPlugin;
+}
+

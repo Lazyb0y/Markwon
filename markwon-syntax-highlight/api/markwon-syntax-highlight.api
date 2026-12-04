@@ -1,0 +1,72 @@
+public class io/noties/markwon/syntax/Prism4jSyntaxHighlight : io/noties/markwon/syntax/SyntaxHighlight {
+	protected fun <init> (Lio/noties/prism4j/Prism4j;Lio/noties/markwon/syntax/Prism4jTheme;Ljava/lang/String;)V
+	public static fun create (Lio/noties/prism4j/Prism4j;Lio/noties/markwon/syntax/Prism4jTheme;)Lio/noties/markwon/syntax/Prism4jSyntaxHighlight;
+	public static fun create (Lio/noties/prism4j/Prism4j;Lio/noties/markwon/syntax/Prism4jTheme;Ljava/lang/String;)Lio/noties/markwon/syntax/Prism4jSyntaxHighlight;
+	protected fun fallback ()Ljava/lang/String;
+	protected fun highlight (Ljava/lang/String;Lio/noties/prism4j/Prism4j$Grammar;Ljava/lang/String;)Ljava/lang/CharSequence;
+	public fun highlight (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/CharSequence;
+	protected fun highlightNoLanguageInfo (Ljava/lang/String;)Ljava/lang/CharSequence;
+	protected fun highlightWithLanguageInfo (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/CharSequence;
+	protected fun prism4j ()Lio/noties/prism4j/Prism4j;
+	protected fun theme ()Lio/noties/markwon/syntax/Prism4jTheme;
+}
+
+public abstract interface class io/noties/markwon/syntax/Prism4jTheme {
+	public abstract fun apply (Ljava/lang/String;Lio/noties/prism4j/Prism4j$Syntax;Landroid/text/SpannableStringBuilder;II)V
+	public abstract fun background ()I
+	public abstract fun textColor ()I
+}
+
+public abstract class io/noties/markwon/syntax/Prism4jThemeBase : io/noties/markwon/syntax/Prism4jTheme {
+	protected fun <init> ()V
+	public fun apply (Ljava/lang/String;Lio/noties/prism4j/Prism4j$Syntax;Landroid/text/SpannableStringBuilder;II)V
+	protected static fun applyAlpha (FI)I
+	protected static fun applyAlpha (II)I
+	protected fun applyColor (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILandroid/text/SpannableStringBuilder;II)V
+	protected fun color (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+	protected abstract fun init ()Lio/noties/markwon/syntax/Prism4jThemeBase$ColorHashMap;
+	protected static fun isOfType (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+}
+
+protected class io/noties/markwon/syntax/Prism4jThemeBase$Color {
+	protected final field color I
+	protected fun <init> (I)V
+	public static fun of (I)Lio/noties/markwon/syntax/Prism4jThemeBase$Color;
+}
+
+protected class io/noties/markwon/syntax/Prism4jThemeBase$ColorHashMap : java/util/HashMap {
+	protected fun <init> ()V
+	protected fun add (ILjava/lang/String;)Lio/noties/markwon/syntax/Prism4jThemeBase$ColorHashMap;
+	protected fun add (ILjava/lang/String;Ljava/lang/String;)Lio/noties/markwon/syntax/Prism4jThemeBase$ColorHashMap;
+	protected fun add (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/noties/markwon/syntax/Prism4jThemeBase$ColorHashMap;
+	protected fun add (I[Ljava/lang/String;)Lio/noties/markwon/syntax/Prism4jThemeBase$ColorHashMap;
+}
+
+public class io/noties/markwon/syntax/Prism4jThemeDarkula : io/noties/markwon/syntax/Prism4jThemeBase {
+	public fun <init> (I)V
+	protected fun applyColor (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILandroid/text/SpannableStringBuilder;II)V
+	public fun background ()I
+	public static fun create ()Lio/noties/markwon/syntax/Prism4jThemeDarkula;
+	public static fun create (I)Lio/noties/markwon/syntax/Prism4jThemeDarkula;
+	protected fun init ()Lio/noties/markwon/syntax/Prism4jThemeBase$ColorHashMap;
+	public fun textColor ()I
+}
+
+public class io/noties/markwon/syntax/Prism4jThemeDefault : io/noties/markwon/syntax/Prism4jThemeBase {
+	public fun <init> (I)V
+	protected fun applyColor (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILandroid/text/SpannableStringBuilder;II)V
+	public fun background ()I
+	public static fun create ()Lio/noties/markwon/syntax/Prism4jThemeDefault;
+	public static fun create (I)Lio/noties/markwon/syntax/Prism4jThemeDefault;
+	protected fun init ()Lio/noties/markwon/syntax/Prism4jThemeBase$ColorHashMap;
+	public fun textColor ()I
+}
+
+public class io/noties/markwon/syntax/SyntaxHighlightPlugin : io/noties/markwon/AbstractMarkwonPlugin {
+	public fun <init> (Lio/noties/prism4j/Prism4j;Lio/noties/markwon/syntax/Prism4jTheme;Ljava/lang/String;)V
+	public fun configureConfiguration (Lio/noties/markwon/MarkwonConfiguration$Builder;)V
+	public fun configureTheme (Lio/noties/markwon/core/MarkwonTheme$Builder;)V
+	public static fun create (Lio/noties/prism4j/Prism4j;Lio/noties/markwon/syntax/Prism4jTheme;)Lio/noties/markwon/syntax/SyntaxHighlightPlugin;
+	public static fun create (Lio/noties/prism4j/Prism4j;Lio/noties/markwon/syntax/Prism4jTheme;Ljava/lang/String;)Lio/noties/markwon/syntax/SyntaxHighlightPlugin;
+}
+

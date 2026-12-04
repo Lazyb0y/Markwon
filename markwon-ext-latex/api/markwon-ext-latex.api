@@ -1,0 +1,101 @@
+public class io/noties/markwon/ext/latex/JLatexAsyncDrawableSpan : io/noties/markwon/image/AsyncDrawableSpan {
+	public fun <init> (Lio/noties/markwon/core/MarkwonTheme;Lio/noties/markwon/ext/latex/JLatextAsyncDrawable;I)V
+	public fun color ()I
+	public fun draw (Landroid/graphics/Canvas;Ljava/lang/CharSequence;IIFIIILandroid/graphics/Paint;)V
+	public fun drawable ()Lio/noties/markwon/ext/latex/JLatextAsyncDrawable;
+}
+
+public class io/noties/markwon/ext/latex/JLatexMathBlock : org/commonmark/node/CustomBlock {
+	public fun <init> ()V
+	public fun latex ()Ljava/lang/String;
+	public fun latex (Ljava/lang/String;)V
+}
+
+public class io/noties/markwon/ext/latex/JLatexMathNode : org/commonmark/node/CustomNode {
+	public fun <init> ()V
+	public fun latex ()Ljava/lang/String;
+	public fun latex (Ljava/lang/String;)V
+}
+
+public class io/noties/markwon/ext/latex/JLatexMathPlugin : io/noties/markwon/AbstractMarkwonPlugin {
+	public fun afterSetText (Landroid/widget/TextView;)V
+	public fun beforeSetText (Landroid/widget/TextView;Landroid/text/Spanned;)V
+	public static fun builder (F)Lio/noties/markwon/ext/latex/JLatexMathPlugin$Builder;
+	public static fun builder (FF)Lio/noties/markwon/ext/latex/JLatexMathPlugin$Builder;
+	public fun configure (Lio/noties/markwon/MarkwonPlugin$Registry;)V
+	public fun configureParser (Lorg/commonmark/parser/Parser$Builder;)V
+	public fun configureVisitor (Lio/noties/markwon/MarkwonVisitor$Builder;)V
+	public static fun create (F)Lio/noties/markwon/ext/latex/JLatexMathPlugin;
+	public static fun create (FF)Lio/noties/markwon/ext/latex/JLatexMathPlugin;
+	public static fun create (FFLio/noties/markwon/ext/latex/JLatexMathPlugin$BuilderConfigure;)Lio/noties/markwon/ext/latex/JLatexMathPlugin;
+	public static fun create (FLio/noties/markwon/ext/latex/JLatexMathPlugin$BuilderConfigure;)Lio/noties/markwon/ext/latex/JLatexMathPlugin;
+	public static fun create (Lio/noties/markwon/ext/latex/JLatexMathPlugin$Config;)Lio/noties/markwon/ext/latex/JLatexMathPlugin;
+}
+
+public class io/noties/markwon/ext/latex/JLatexMathPlugin$Builder {
+	public fun blocksEnabled (Z)Lio/noties/markwon/ext/latex/JLatexMathPlugin$Builder;
+	public fun blocksLegacy (Z)Lio/noties/markwon/ext/latex/JLatexMathPlugin$Builder;
+	public fun build ()Lio/noties/markwon/ext/latex/JLatexMathPlugin$Config;
+	public fun errorHandler (Lio/noties/markwon/ext/latex/JLatexMathPlugin$ErrorHandler;)Lio/noties/markwon/ext/latex/JLatexMathPlugin$Builder;
+	public fun executorService (Ljava/util/concurrent/ExecutorService;)Lio/noties/markwon/ext/latex/JLatexMathPlugin$Builder;
+	public fun inlinesEnabled (Z)Lio/noties/markwon/ext/latex/JLatexMathPlugin$Builder;
+	public fun theme ()Lio/noties/markwon/ext/latex/JLatexMathTheme$Builder;
+}
+
+public abstract interface class io/noties/markwon/ext/latex/JLatexMathPlugin$BuilderConfigure {
+	public abstract fun configureBuilder (Lio/noties/markwon/ext/latex/JLatexMathPlugin$Builder;)V
+}
+
+public abstract interface class io/noties/markwon/ext/latex/JLatexMathPlugin$ErrorHandler {
+	public abstract fun handleError (Ljava/lang/String;Ljava/lang/Throwable;)Landroid/graphics/drawable/Drawable;
+}
+
+public abstract class io/noties/markwon/ext/latex/JLatexMathTheme {
+	public fun <init> ()V
+	public abstract fun blockBackgroundProvider ()Lio/noties/markwon/ext/latex/JLatexMathTheme$BackgroundProvider;
+	public abstract fun blockFitCanvas ()Z
+	public abstract fun blockHorizontalAlignment ()I
+	public abstract fun blockPadding ()Lio/noties/markwon/ext/latex/JLatexMathTheme$Padding;
+	public abstract fun blockTextColor ()I
+	public abstract fun blockTextSize ()F
+	public static fun builder (F)Lio/noties/markwon/ext/latex/JLatexMathTheme$Builder;
+	public static fun builder (FF)Lio/noties/markwon/ext/latex/JLatexMathTheme$Builder;
+	public static fun create (F)Lio/noties/markwon/ext/latex/JLatexMathTheme;
+	public static fun create (FF)Lio/noties/markwon/ext/latex/JLatexMathTheme;
+	public abstract fun inlineBackgroundProvider ()Lio/noties/markwon/ext/latex/JLatexMathTheme$BackgroundProvider;
+	public abstract fun inlinePadding ()Lio/noties/markwon/ext/latex/JLatexMathTheme$Padding;
+	public abstract fun inlineTextColor ()I
+	public abstract fun inlineTextSize ()F
+}
+
+public abstract interface class io/noties/markwon/ext/latex/JLatexMathTheme$BackgroundProvider {
+	public abstract fun provide ()Landroid/graphics/drawable/Drawable;
+}
+
+public class io/noties/markwon/ext/latex/JLatexMathTheme$Builder {
+	public fun backgroundProvider (Lio/noties/markwon/ext/latex/JLatexMathTheme$BackgroundProvider;)Lio/noties/markwon/ext/latex/JLatexMathTheme$Builder;
+	public fun blockBackgroundProvider (Lio/noties/markwon/ext/latex/JLatexMathTheme$BackgroundProvider;)Lio/noties/markwon/ext/latex/JLatexMathTheme$Builder;
+	public fun blockFitCanvas (Z)Lio/noties/markwon/ext/latex/JLatexMathTheme$Builder;
+	public fun blockHorizontalAlignment (I)Lio/noties/markwon/ext/latex/JLatexMathTheme$Builder;
+	public fun blockPadding (Lio/noties/markwon/ext/latex/JLatexMathTheme$Padding;)Lio/noties/markwon/ext/latex/JLatexMathTheme$Builder;
+	public fun blockTextColor (I)Lio/noties/markwon/ext/latex/JLatexMathTheme$Builder;
+	public fun build ()Lio/noties/markwon/ext/latex/JLatexMathTheme;
+	public fun inlineBackgroundProvider (Lio/noties/markwon/ext/latex/JLatexMathTheme$BackgroundProvider;)Lio/noties/markwon/ext/latex/JLatexMathTheme$Builder;
+	public fun inlinePadding (Lio/noties/markwon/ext/latex/JLatexMathTheme$Padding;)Lio/noties/markwon/ext/latex/JLatexMathTheme$Builder;
+	public fun inlineTextColor (I)Lio/noties/markwon/ext/latex/JLatexMathTheme$Builder;
+	public fun padding (Lio/noties/markwon/ext/latex/JLatexMathTheme$Padding;)Lio/noties/markwon/ext/latex/JLatexMathTheme$Builder;
+	public fun textColor (I)Lio/noties/markwon/ext/latex/JLatexMathTheme$Builder;
+}
+
+public class io/noties/markwon/ext/latex/JLatexMathTheme$Padding {
+	public final field bottom I
+	public final field left I
+	public final field right I
+	public final field top I
+	public fun <init> (IIII)V
+	public static fun all (I)Lio/noties/markwon/ext/latex/JLatexMathTheme$Padding;
+	public static fun of (IIII)Lio/noties/markwon/ext/latex/JLatexMathTheme$Padding;
+	public static fun symmetric (II)Lio/noties/markwon/ext/latex/JLatexMathTheme$Padding;
+	public fun toString ()Ljava/lang/String;
+}
+

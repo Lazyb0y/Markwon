@@ -1,0 +1,130 @@
+public class io/noties/markwon/inlineparser/AutolinkInlineProcessor : io/noties/markwon/inlineparser/InlineProcessor {
+	public fun <init> ()V
+	public fun parse (Lio/noties/markwon/inlineparser/MarkwonInlineParserContext;)Lorg/commonmark/node/Node;
+	public fun specialCharacter ()C
+}
+
+public class io/noties/markwon/inlineparser/BackslashInlineProcessor : io/noties/markwon/inlineparser/InlineProcessor {
+	public fun <init> ()V
+	public fun parse (Lio/noties/markwon/inlineparser/MarkwonInlineParserContext;)Lorg/commonmark/node/Node;
+	public fun specialCharacter ()C
+}
+
+public class io/noties/markwon/inlineparser/BackticksInlineProcessor : io/noties/markwon/inlineparser/InlineProcessor {
+	public fun <init> ()V
+	public fun parse (Lio/noties/markwon/inlineparser/MarkwonInlineParserContext;)Lorg/commonmark/node/Node;
+	public fun specialCharacter ()C
+}
+
+public class io/noties/markwon/inlineparser/BangInlineProcessor : io/noties/markwon/inlineparser/InlineProcessor {
+	public fun <init> ()V
+	public fun specialCharacter ()C
+}
+
+public class io/noties/markwon/inlineparser/CloseBracketInlineProcessor : io/noties/markwon/inlineparser/InlineProcessor {
+	public fun <init> ()V
+	public fun specialCharacter ()C
+}
+
+public class io/noties/markwon/inlineparser/EntityInlineProcessor : io/noties/markwon/inlineparser/InlineProcessor {
+	public fun <init> ()V
+	public fun parse (Lio/noties/markwon/inlineparser/MarkwonInlineParserContext;)Lorg/commonmark/node/Node;
+	public fun specialCharacter ()C
+}
+
+public class io/noties/markwon/inlineparser/HtmlInlineProcessor : io/noties/markwon/inlineparser/InlineProcessor {
+	public fun <init> ()V
+	public fun parse (Lio/noties/markwon/inlineparser/MarkwonInlineParserContext;)Lorg/commonmark/node/Node;
+	public fun specialCharacter ()C
+}
+
+public abstract class io/noties/markwon/inlineparser/InlineParserUtils {
+	public static fun mergeChildTextNodes (Lorg/commonmark/node/Node;)V
+	public static fun mergeIfNeeded (Lorg/commonmark/node/Text;Lorg/commonmark/node/Text;I)V
+	public static fun mergeTextNodesBetweenExclusive (Lorg/commonmark/node/Node;Lorg/commonmark/node/Node;)V
+	public static fun mergeTextNodesInclusive (Lorg/commonmark/node/Node;Lorg/commonmark/node/Node;)V
+}
+
+public abstract class io/noties/markwon/inlineparser/InlineProcessor {
+	protected field block Lorg/commonmark/node/Node;
+	protected field context Lio/noties/markwon/inlineparser/MarkwonInlineParserContext;
+	protected field index I
+	protected field input Ljava/lang/String;
+	public fun <init> ()V
+	protected fun match (Ljava/util/regex/Pattern;)Ljava/lang/String;
+	protected fun parse ()Lorg/commonmark/node/Node;
+	public fun parse (Lio/noties/markwon/inlineparser/MarkwonInlineParserContext;)Lorg/commonmark/node/Node;
+	protected fun peek ()C
+	public abstract fun specialCharacter ()C
+	protected fun spnl ()V
+	protected fun text (Ljava/lang/String;)Lorg/commonmark/node/Text;
+	protected fun text (Ljava/lang/String;II)Lorg/commonmark/node/Text;
+}
+
+public class io/noties/markwon/inlineparser/MarkwonInlineParser : io/noties/markwon/inlineparser/MarkwonInlineParserContext, org/commonmark/parser/InlineParser {
+	public fun <init> (Lorg/commonmark/parser/InlineParserContext;ZLjava/util/List;Ljava/util/List;)V
+	public fun block ()Lorg/commonmark/node/Node;
+	public static fun factoryBuilder ()Lio/noties/markwon/inlineparser/MarkwonInlineParser$FactoryBuilder;
+	public static fun factoryBuilderNoDefaults ()Lio/noties/markwon/inlineparser/MarkwonInlineParser$FactoryBuilderNoDefaults;
+	public fun getLinkReferenceDefinition (Ljava/lang/String;)Lorg/commonmark/node/LinkReferenceDefinition;
+	public fun index ()I
+	public fun input ()Ljava/lang/String;
+	public fun match (Ljava/util/regex/Pattern;)Ljava/lang/String;
+	public fun parse (Lorg/commonmark/parser/SourceLines;Lorg/commonmark/node/Node;)V
+	public fun peek ()C
+	public fun scanner ()Lorg/commonmark/parser/beta/Scanner;
+	public fun setIndex (I)V
+	public fun spnl ()V
+	public fun text (Ljava/lang/String;)Lorg/commonmark/node/Text;
+	public fun text (Ljava/lang/String;II)Lorg/commonmark/node/Text;
+}
+
+public abstract interface class io/noties/markwon/inlineparser/MarkwonInlineParser$FactoryBuilder {
+	public abstract fun addDelimiterProcessor (Lorg/commonmark/parser/delimiter/DelimiterProcessor;)Lio/noties/markwon/inlineparser/MarkwonInlineParser$FactoryBuilder;
+	public abstract fun addInlineProcessor (Lio/noties/markwon/inlineparser/InlineProcessor;)Lio/noties/markwon/inlineparser/MarkwonInlineParser$FactoryBuilder;
+	public abstract fun build ()Lorg/commonmark/parser/InlineParserFactory;
+	public abstract fun excludeDelimiterProcessor (Ljava/lang/Class;)Lio/noties/markwon/inlineparser/MarkwonInlineParser$FactoryBuilder;
+	public abstract fun excludeInlineProcessor (Ljava/lang/Class;)Lio/noties/markwon/inlineparser/MarkwonInlineParser$FactoryBuilder;
+	public abstract fun referencesEnabled (Z)Lio/noties/markwon/inlineparser/MarkwonInlineParser$FactoryBuilder;
+}
+
+public abstract interface class io/noties/markwon/inlineparser/MarkwonInlineParser$FactoryBuilderNoDefaults : io/noties/markwon/inlineparser/MarkwonInlineParser$FactoryBuilder {
+	public abstract fun includeDefaults ()Lio/noties/markwon/inlineparser/MarkwonInlineParser$FactoryBuilder;
+}
+
+public abstract interface class io/noties/markwon/inlineparser/MarkwonInlineParserContext : org/commonmark/parser/beta/InlineParserState {
+	public abstract fun block ()Lorg/commonmark/node/Node;
+	public abstract fun getLinkReferenceDefinition (Ljava/lang/String;)Lorg/commonmark/node/LinkReferenceDefinition;
+	public abstract fun index ()I
+	public abstract fun input ()Ljava/lang/String;
+	public abstract fun match (Ljava/util/regex/Pattern;)Ljava/lang/String;
+	public abstract fun peek ()C
+	public abstract fun setIndex (I)V
+	public abstract fun spnl ()V
+	public abstract fun text (Ljava/lang/String;)Lorg/commonmark/node/Text;
+	public abstract fun text (Ljava/lang/String;II)Lorg/commonmark/node/Text;
+}
+
+public class io/noties/markwon/inlineparser/MarkwonInlineParserPlugin : io/noties/markwon/AbstractMarkwonPlugin {
+	public fun configureParser (Lorg/commonmark/parser/Parser$Builder;)V
+	public static fun create ()Lio/noties/markwon/inlineparser/MarkwonInlineParserPlugin;
+	public static fun create (Lio/noties/markwon/inlineparser/MarkwonInlineParser$FactoryBuilder;)Lio/noties/markwon/inlineparser/MarkwonInlineParserPlugin;
+	public static fun create (Lio/noties/markwon/inlineparser/MarkwonInlineParser$FactoryBuilder;Lio/noties/markwon/inlineparser/MarkwonInlineParserPlugin$BuilderConfigure;)Lio/noties/markwon/inlineparser/MarkwonInlineParserPlugin;
+	public static fun create (Lio/noties/markwon/inlineparser/MarkwonInlineParserPlugin$BuilderConfigure;)Lio/noties/markwon/inlineparser/MarkwonInlineParserPlugin;
+	public fun factoryBuilder ()Lio/noties/markwon/inlineparser/MarkwonInlineParser$FactoryBuilder;
+}
+
+public abstract interface class io/noties/markwon/inlineparser/MarkwonInlineParserPlugin$BuilderConfigure {
+	public abstract fun configureBuilder (Lio/noties/markwon/inlineparser/MarkwonInlineParser$FactoryBuilder;)V
+}
+
+public class io/noties/markwon/inlineparser/NewLineInlineProcessor : io/noties/markwon/inlineparser/InlineProcessor {
+	public fun <init> ()V
+	public fun specialCharacter ()C
+}
+
+public class io/noties/markwon/inlineparser/OpenBracketInlineProcessor : io/noties/markwon/inlineparser/InlineProcessor {
+	public fun <init> ()V
+	public fun specialCharacter ()C
+}
+

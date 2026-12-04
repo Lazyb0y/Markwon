@@ -1,0 +1,135 @@
+public abstract class io/noties/markwon/editor/AbstractEditHandler : io/noties/markwon/editor/EditHandler {
+	public fun <init> ()V
+	public fun init (Lio/noties/markwon/Markwon;)V
+}
+
+public abstract interface class io/noties/markwon/editor/EditHandler {
+	public abstract fun configurePersistedSpans (Lio/noties/markwon/editor/PersistedSpans$Builder;)V
+	public abstract fun handleMarkdownSpan (Lio/noties/markwon/editor/PersistedSpans;Landroid/text/Editable;Ljava/lang/String;Ljava/lang/Object;II)V
+	public abstract fun init (Lio/noties/markwon/Markwon;)V
+	public abstract fun markdownSpanType ()Ljava/lang/Class;
+}
+
+public abstract class io/noties/markwon/editor/MarkwonEditor {
+	public fun <init> ()V
+	public static fun builder (Lio/noties/markwon/Markwon;)Lio/noties/markwon/editor/MarkwonEditor$Builder;
+	public static fun create (Lio/noties/markwon/Markwon;)Lio/noties/markwon/editor/MarkwonEditor;
+	public abstract fun preRender (Landroid/text/Editable;Lio/noties/markwon/editor/MarkwonEditor$PreRenderResultListener;)V
+	public abstract fun process (Landroid/text/Editable;)V
+}
+
+public class io/noties/markwon/editor/MarkwonEditor$Builder {
+	public fun build ()Lio/noties/markwon/editor/MarkwonEditor;
+	public fun punctuationSpan (Ljava/lang/Class;Lio/noties/markwon/editor/PersistedSpans$SpanFactory;)Lio/noties/markwon/editor/MarkwonEditor$Builder;
+	public fun useEditHandler (Lio/noties/markwon/editor/EditHandler;)Lio/noties/markwon/editor/MarkwonEditor$Builder;
+}
+
+public abstract interface class io/noties/markwon/editor/MarkwonEditor$PreRenderResult {
+	public abstract fun dispatchTo (Landroid/text/Editable;)V
+	public abstract fun resultEditable ()Landroid/text/Editable;
+}
+
+public abstract interface class io/noties/markwon/editor/MarkwonEditor$PreRenderResultListener {
+	public abstract fun onPreRenderResult (Lio/noties/markwon/editor/MarkwonEditor$PreRenderResult;)V
+}
+
+public abstract class io/noties/markwon/editor/MarkwonEditorTextWatcher : android/text/TextWatcher {
+	public fun <init> ()V
+	public abstract fun afterTextChanged (Landroid/text/Editable;)V
+	public fun beforeTextChanged (Ljava/lang/CharSequence;III)V
+	public fun onTextChanged (Ljava/lang/CharSequence;III)V
+	public static fun withPreRender (Lio/noties/markwon/editor/MarkwonEditor;Ljava/util/concurrent/ExecutorService;Landroid/widget/EditText;)Lio/noties/markwon/editor/MarkwonEditorTextWatcher;
+	public static fun withProcess (Lio/noties/markwon/editor/MarkwonEditor;)Lio/noties/markwon/editor/MarkwonEditorTextWatcher;
+}
+
+public abstract class io/noties/markwon/editor/MarkwonEditorUtils {
+	public static fun extractSpans (Landroid/text/Spanned;Ljava/util/Collection;)Ljava/util/Map;
+	public static fun findDelimited (Ljava/lang/String;ILjava/lang/String;)Lio/noties/markwon/editor/MarkwonEditorUtils$Match;
+	public static fun findDelimited (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)Lio/noties/markwon/editor/MarkwonEditorUtils$Match;
+}
+
+public abstract interface class io/noties/markwon/editor/MarkwonEditorUtils$Match {
+	public abstract fun delimiter ()Ljava/lang/String;
+	public abstract fun end ()I
+	public abstract fun start ()I
+}
+
+public abstract class io/noties/markwon/editor/PersistedSpans {
+	public fun <init> ()V
+	public abstract fun get (Ljava/lang/Class;)Ljava/lang/Object;
+}
+
+public abstract interface class io/noties/markwon/editor/PersistedSpans$Builder {
+	public abstract fun persistSpan (Ljava/lang/Class;Lio/noties/markwon/editor/PersistedSpans$SpanFactory;)Lio/noties/markwon/editor/PersistedSpans$Builder;
+}
+
+public abstract interface class io/noties/markwon/editor/PersistedSpans$SpanFactory {
+	public abstract fun create ()Ljava/lang/Object;
+}
+
+public class io/noties/markwon/editor/handler/BlockQuoteEditHandler : io/noties/markwon/editor/EditHandler {
+	public fun <init> ()V
+	public fun configurePersistedSpans (Lio/noties/markwon/editor/PersistedSpans$Builder;)V
+	public static fun create ()Lio/noties/markwon/editor/handler/BlockQuoteEditHandler;
+	public fun handleMarkdownSpan (Lio/noties/markwon/editor/PersistedSpans;Landroid/text/Editable;Ljava/lang/String;Lio/noties/markwon/core/spans/BlockQuoteSpan;II)V
+	public synthetic fun handleMarkdownSpan (Lio/noties/markwon/editor/PersistedSpans;Landroid/text/Editable;Ljava/lang/String;Ljava/lang/Object;II)V
+	public fun init (Lio/noties/markwon/Markwon;)V
+	public fun markdownSpanType ()Ljava/lang/Class;
+}
+
+public class io/noties/markwon/editor/handler/CodeBlockEditHandler : io/noties/markwon/editor/EditHandler {
+	public fun <init> ()V
+	public fun configurePersistedSpans (Lio/noties/markwon/editor/PersistedSpans$Builder;)V
+	public static fun create ()Lio/noties/markwon/editor/handler/CodeBlockEditHandler;
+	public fun handleMarkdownSpan (Lio/noties/markwon/editor/PersistedSpans;Landroid/text/Editable;Ljava/lang/String;Lio/noties/markwon/core/spans/CodeBlockSpan;II)V
+	public synthetic fun handleMarkdownSpan (Lio/noties/markwon/editor/PersistedSpans;Landroid/text/Editable;Ljava/lang/String;Ljava/lang/Object;II)V
+	public fun init (Lio/noties/markwon/Markwon;)V
+	public fun markdownSpanType ()Ljava/lang/Class;
+}
+
+public class io/noties/markwon/editor/handler/CodeEditHandler : io/noties/markwon/editor/EditHandler {
+	public fun <init> ()V
+	public fun configurePersistedSpans (Lio/noties/markwon/editor/PersistedSpans$Builder;)V
+	public static fun create ()Lio/noties/markwon/editor/handler/CodeEditHandler;
+	public fun handleMarkdownSpan (Lio/noties/markwon/editor/PersistedSpans;Landroid/text/Editable;Ljava/lang/String;Lio/noties/markwon/core/spans/CodeSpan;II)V
+	public synthetic fun handleMarkdownSpan (Lio/noties/markwon/editor/PersistedSpans;Landroid/text/Editable;Ljava/lang/String;Ljava/lang/Object;II)V
+	public fun init (Lio/noties/markwon/Markwon;)V
+	public fun markdownSpanType ()Ljava/lang/Class;
+}
+
+public class io/noties/markwon/editor/handler/EmphasisEditHandler : io/noties/markwon/editor/AbstractEditHandler {
+	public fun <init> ()V
+	public fun configurePersistedSpans (Lio/noties/markwon/editor/PersistedSpans$Builder;)V
+	public fun handleMarkdownSpan (Lio/noties/markwon/editor/PersistedSpans;Landroid/text/Editable;Ljava/lang/String;Lio/noties/markwon/core/spans/EmphasisSpan;II)V
+	public synthetic fun handleMarkdownSpan (Lio/noties/markwon/editor/PersistedSpans;Landroid/text/Editable;Ljava/lang/String;Ljava/lang/Object;II)V
+	public fun markdownSpanType ()Ljava/lang/Class;
+}
+
+public class io/noties/markwon/editor/handler/HeadingEditHandler : io/noties/markwon/editor/EditHandler {
+	public fun <init> ()V
+	public fun configurePersistedSpans (Lio/noties/markwon/editor/PersistedSpans$Builder;)V
+	public static fun create ()Lio/noties/markwon/editor/handler/HeadingEditHandler;
+	public fun handleMarkdownSpan (Lio/noties/markwon/editor/PersistedSpans;Landroid/text/Editable;Ljava/lang/String;Lio/noties/markwon/core/spans/HeadingSpan;II)V
+	public synthetic fun handleMarkdownSpan (Lio/noties/markwon/editor/PersistedSpans;Landroid/text/Editable;Ljava/lang/String;Ljava/lang/Object;II)V
+	public fun init (Lio/noties/markwon/Markwon;)V
+	public fun markdownSpanType ()Ljava/lang/Class;
+}
+
+public class io/noties/markwon/editor/handler/StrikethroughEditHandler : io/noties/markwon/editor/AbstractEditHandler {
+	public fun <init> ()V
+	public fun configurePersistedSpans (Lio/noties/markwon/editor/PersistedSpans$Builder;)V
+	public static fun create ()Lio/noties/markwon/editor/handler/StrikethroughEditHandler;
+	public fun handleMarkdownSpan (Lio/noties/markwon/editor/PersistedSpans;Landroid/text/Editable;Ljava/lang/String;Landroid/text/style/StrikethroughSpan;II)V
+	public synthetic fun handleMarkdownSpan (Lio/noties/markwon/editor/PersistedSpans;Landroid/text/Editable;Ljava/lang/String;Ljava/lang/Object;II)V
+	public fun markdownSpanType ()Ljava/lang/Class;
+}
+
+public class io/noties/markwon/editor/handler/StrongEmphasisEditHandler : io/noties/markwon/editor/AbstractEditHandler {
+	public fun <init> ()V
+	public fun configurePersistedSpans (Lio/noties/markwon/editor/PersistedSpans$Builder;)V
+	public static fun create ()Lio/noties/markwon/editor/handler/StrongEmphasisEditHandler;
+	public fun handleMarkdownSpan (Lio/noties/markwon/editor/PersistedSpans;Landroid/text/Editable;Ljava/lang/String;Lio/noties/markwon/core/spans/StrongEmphasisSpan;II)V
+	public synthetic fun handleMarkdownSpan (Lio/noties/markwon/editor/PersistedSpans;Landroid/text/Editable;Ljava/lang/String;Ljava/lang/Object;II)V
+	public fun markdownSpanType ()Ljava/lang/Class;
+}
+

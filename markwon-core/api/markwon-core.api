@@ -1,0 +1,700 @@
+public abstract class io/noties/markwon/AbstractMarkwonPlugin : io/noties/markwon/MarkwonPlugin {
+	public fun <init> ()V
+	public fun afterRender (Lorg/commonmark/node/Node;Lio/noties/markwon/MarkwonVisitor;)V
+	public fun afterSetText (Landroid/widget/TextView;)V
+	public fun beforeRender (Lorg/commonmark/node/Node;)V
+	public fun beforeSetText (Landroid/widget/TextView;Landroid/text/Spanned;)V
+	public fun configure (Lio/noties/markwon/MarkwonPlugin$Registry;)V
+	public fun configureConfiguration (Lio/noties/markwon/MarkwonConfiguration$Builder;)V
+	public fun configureParser (Lorg/commonmark/parser/Parser$Builder;)V
+	public fun configureSpansFactory (Lio/noties/markwon/MarkwonSpansFactory$Builder;)V
+	public fun configureTheme (Lio/noties/markwon/core/MarkwonTheme$Builder;)V
+	public fun configureVisitor (Lio/noties/markwon/MarkwonVisitor$Builder;)V
+	public fun processMarkdown (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public class io/noties/markwon/BlockHandlerDef : io/noties/markwon/MarkwonVisitor$BlockHandler {
+	public fun <init> ()V
+	public fun blockEnd (Lio/noties/markwon/MarkwonVisitor;Lorg/commonmark/node/Node;)V
+	public fun blockStart (Lio/noties/markwon/MarkwonVisitor;Lorg/commonmark/node/Node;)V
+}
+
+public abstract interface class io/noties/markwon/LinkResolver {
+	public abstract fun resolve (Landroid/view/View;Ljava/lang/String;)V
+}
+
+public class io/noties/markwon/LinkResolverDef : io/noties/markwon/LinkResolver {
+	public fun <init> ()V
+	public fun resolve (Landroid/view/View;Ljava/lang/String;)V
+}
+
+public abstract class io/noties/markwon/Markwon {
+	public fun <init> ()V
+	public static fun builder (Landroid/content/Context;)Lio/noties/markwon/Markwon$Builder;
+	public static fun builderNoCore (Landroid/content/Context;)Lio/noties/markwon/Markwon$Builder;
+	public abstract fun configuration ()Lio/noties/markwon/MarkwonConfiguration;
+	public static fun create (Landroid/content/Context;)Lio/noties/markwon/Markwon;
+	public abstract fun getPlugin (Ljava/lang/Class;)Lio/noties/markwon/MarkwonPlugin;
+	public abstract fun getPlugins ()Ljava/util/List;
+	public abstract fun hasPlugin (Ljava/lang/Class;)Z
+	public abstract fun parse (Ljava/lang/String;)Lorg/commonmark/node/Node;
+	public abstract fun render (Lorg/commonmark/node/Node;)Landroid/text/Spanned;
+	public abstract fun requirePlugin (Ljava/lang/Class;)Lio/noties/markwon/MarkwonPlugin;
+	public abstract fun setMarkdown (Landroid/widget/TextView;Ljava/lang/String;)V
+	public abstract fun setParsedMarkdown (Landroid/widget/TextView;Landroid/text/Spanned;)V
+	public abstract fun toMarkdown (Ljava/lang/String;)Landroid/text/Spanned;
+}
+
+public abstract interface class io/noties/markwon/Markwon$Builder {
+	public abstract fun bufferType (Landroid/widget/TextView$BufferType;)Lio/noties/markwon/Markwon$Builder;
+	public abstract fun build ()Lio/noties/markwon/Markwon;
+	public abstract fun fallbackToRawInputWhenEmpty (Z)Lio/noties/markwon/Markwon$Builder;
+	public abstract fun textSetter (Lio/noties/markwon/Markwon$TextSetter;)Lio/noties/markwon/Markwon$Builder;
+	public abstract fun usePlugin (Lio/noties/markwon/MarkwonPlugin;)Lio/noties/markwon/Markwon$Builder;
+	public abstract fun usePlugins (Ljava/lang/Iterable;)Lio/noties/markwon/Markwon$Builder;
+}
+
+public abstract interface class io/noties/markwon/Markwon$TextSetter {
+	public abstract fun setText (Landroid/widget/TextView;Landroid/text/Spanned;Landroid/widget/TextView$BufferType;Ljava/lang/Runnable;)V
+}
+
+public class io/noties/markwon/MarkwonConfiguration {
+	public fun asyncDrawableLoader ()Lio/noties/markwon/image/AsyncDrawableLoader;
+	public static fun builder ()Lio/noties/markwon/MarkwonConfiguration$Builder;
+	public fun imageDestinationProcessor ()Lio/noties/markwon/image/destination/ImageDestinationProcessor;
+	public fun imageSizeResolver ()Lio/noties/markwon/image/ImageSizeResolver;
+	public fun linkResolver ()Lio/noties/markwon/LinkResolver;
+	public fun spansFactory ()Lio/noties/markwon/MarkwonSpansFactory;
+	public fun syntaxHighlight ()Lio/noties/markwon/syntax/SyntaxHighlight;
+	public fun theme ()Lio/noties/markwon/core/MarkwonTheme;
+}
+
+public class io/noties/markwon/MarkwonConfiguration$Builder {
+	public fun asyncDrawableLoader (Lio/noties/markwon/image/AsyncDrawableLoader;)Lio/noties/markwon/MarkwonConfiguration$Builder;
+	public fun build (Lio/noties/markwon/core/MarkwonTheme;Lio/noties/markwon/MarkwonSpansFactory;)Lio/noties/markwon/MarkwonConfiguration;
+	public fun imageDestinationProcessor (Lio/noties/markwon/image/destination/ImageDestinationProcessor;)Lio/noties/markwon/MarkwonConfiguration$Builder;
+	public fun imageSizeResolver (Lio/noties/markwon/image/ImageSizeResolver;)Lio/noties/markwon/MarkwonConfiguration$Builder;
+	public fun linkResolver (Lio/noties/markwon/LinkResolver;)Lio/noties/markwon/MarkwonConfiguration$Builder;
+	public fun syntaxHighlight (Lio/noties/markwon/syntax/SyntaxHighlight;)Lio/noties/markwon/MarkwonConfiguration$Builder;
+}
+
+public abstract interface class io/noties/markwon/MarkwonPlugin {
+	public abstract fun afterRender (Lorg/commonmark/node/Node;Lio/noties/markwon/MarkwonVisitor;)V
+	public abstract fun afterSetText (Landroid/widget/TextView;)V
+	public abstract fun beforeRender (Lorg/commonmark/node/Node;)V
+	public abstract fun beforeSetText (Landroid/widget/TextView;Landroid/text/Spanned;)V
+	public abstract fun configure (Lio/noties/markwon/MarkwonPlugin$Registry;)V
+	public abstract fun configureConfiguration (Lio/noties/markwon/MarkwonConfiguration$Builder;)V
+	public abstract fun configureParser (Lorg/commonmark/parser/Parser$Builder;)V
+	public abstract fun configureSpansFactory (Lio/noties/markwon/MarkwonSpansFactory$Builder;)V
+	public abstract fun configureTheme (Lio/noties/markwon/core/MarkwonTheme$Builder;)V
+	public abstract fun configureVisitor (Lio/noties/markwon/MarkwonVisitor$Builder;)V
+	public abstract fun processMarkdown (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract interface class io/noties/markwon/MarkwonPlugin$Action {
+	public abstract fun apply (Lio/noties/markwon/MarkwonPlugin;)V
+}
+
+public abstract interface class io/noties/markwon/MarkwonPlugin$Registry {
+	public abstract fun require (Ljava/lang/Class;)Lio/noties/markwon/MarkwonPlugin;
+	public abstract fun require (Ljava/lang/Class;Lio/noties/markwon/MarkwonPlugin$Action;)V
+}
+
+public abstract class io/noties/markwon/MarkwonReducer {
+	public fun <init> ()V
+	public static fun directChildren ()Lio/noties/markwon/MarkwonReducer;
+	public abstract fun reduce (Lorg/commonmark/node/Node;)Ljava/util/List;
+}
+
+public abstract interface class io/noties/markwon/MarkwonSpansFactory {
+	public abstract fun get (Ljava/lang/Class;)Lio/noties/markwon/SpanFactory;
+	public abstract fun require (Ljava/lang/Class;)Lio/noties/markwon/SpanFactory;
+}
+
+public abstract interface class io/noties/markwon/MarkwonSpansFactory$Builder {
+	public abstract fun addFactory (Ljava/lang/Class;Lio/noties/markwon/SpanFactory;)Lio/noties/markwon/MarkwonSpansFactory$Builder;
+	public abstract fun appendFactory (Ljava/lang/Class;Lio/noties/markwon/SpanFactory;)Lio/noties/markwon/MarkwonSpansFactory$Builder;
+	public abstract fun build ()Lio/noties/markwon/MarkwonSpansFactory;
+	public abstract fun getFactory (Ljava/lang/Class;)Lio/noties/markwon/SpanFactory;
+	public abstract fun prependFactory (Ljava/lang/Class;Lio/noties/markwon/SpanFactory;)Lio/noties/markwon/MarkwonSpansFactory$Builder;
+	public abstract fun requireFactory (Ljava/lang/Class;)Lio/noties/markwon/SpanFactory;
+	public abstract fun setFactory (Ljava/lang/Class;Lio/noties/markwon/SpanFactory;)Lio/noties/markwon/MarkwonSpansFactory$Builder;
+}
+
+public abstract interface class io/noties/markwon/MarkwonVisitor : org/commonmark/node/Visitor {
+	public abstract fun blockEnd (Lorg/commonmark/node/Node;)V
+	public abstract fun blockStart (Lorg/commonmark/node/Node;)V
+	public abstract fun builder ()Lio/noties/markwon/SpannableBuilder;
+	public abstract fun clear ()V
+	public abstract fun configuration ()Lio/noties/markwon/MarkwonConfiguration;
+	public abstract fun ensureNewLine ()V
+	public abstract fun forceNewLine ()V
+	public abstract fun hasNext (Lorg/commonmark/node/Node;)Z
+	public abstract fun length ()I
+	public abstract fun renderProps ()Lio/noties/markwon/RenderProps;
+	public abstract fun setSpans (ILjava/lang/Object;)V
+	public abstract fun setSpansForNode (Ljava/lang/Class;I)V
+	public abstract fun setSpansForNode (Lorg/commonmark/node/Node;I)V
+	public abstract fun setSpansForNodeOptional (Ljava/lang/Class;I)V
+	public abstract fun setSpansForNodeOptional (Lorg/commonmark/node/Node;I)V
+	public abstract fun visitChildren (Lorg/commonmark/node/Node;)V
+}
+
+public abstract interface class io/noties/markwon/MarkwonVisitor$BlockHandler {
+	public abstract fun blockEnd (Lio/noties/markwon/MarkwonVisitor;Lorg/commonmark/node/Node;)V
+	public abstract fun blockStart (Lio/noties/markwon/MarkwonVisitor;Lorg/commonmark/node/Node;)V
+}
+
+public abstract interface class io/noties/markwon/MarkwonVisitor$Builder {
+	public abstract fun blockHandler (Lio/noties/markwon/MarkwonVisitor$BlockHandler;)Lio/noties/markwon/MarkwonVisitor$Builder;
+	public abstract fun build (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;)Lio/noties/markwon/MarkwonVisitor;
+	public abstract fun on (Ljava/lang/Class;Lio/noties/markwon/MarkwonVisitor$NodeVisitor;)Lio/noties/markwon/MarkwonVisitor$Builder;
+}
+
+public abstract interface class io/noties/markwon/MarkwonVisitor$NodeVisitor {
+	public abstract fun visit (Lio/noties/markwon/MarkwonVisitor;Lorg/commonmark/node/Node;)V
+}
+
+public class io/noties/markwon/PrecomputedFutureTextSetterCompat : io/noties/markwon/Markwon$TextSetter {
+	public static fun create ()Lio/noties/markwon/PrecomputedFutureTextSetterCompat;
+	public static fun create (Ljava/util/concurrent/Executor;)Lio/noties/markwon/PrecomputedFutureTextSetterCompat;
+	public fun setText (Landroid/widget/TextView;Landroid/text/Spanned;Landroid/widget/TextView$BufferType;Ljava/lang/Runnable;)V
+}
+
+public class io/noties/markwon/PrecomputedTextSetterCompat : io/noties/markwon/Markwon$TextSetter {
+	public static fun create (Ljava/util/concurrent/Executor;)Lio/noties/markwon/PrecomputedTextSetterCompat;
+	public fun setText (Landroid/widget/TextView;Landroid/text/Spanned;Landroid/widget/TextView$BufferType;Ljava/lang/Runnable;)V
+}
+
+public class io/noties/markwon/Prop {
+	public fun clear (Lio/noties/markwon/RenderProps;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun get (Lio/noties/markwon/RenderProps;)Ljava/lang/Object;
+	public fun get (Lio/noties/markwon/RenderProps;Ljava/lang/Object;)Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun name ()Ljava/lang/String;
+	public static fun of (Ljava/lang/Class;Ljava/lang/String;)Lio/noties/markwon/Prop;
+	public static fun of (Ljava/lang/String;)Lio/noties/markwon/Prop;
+	public fun require (Lio/noties/markwon/RenderProps;)Ljava/lang/Object;
+	public fun set (Lio/noties/markwon/RenderProps;Ljava/lang/Object;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/noties/markwon/RenderProps {
+	public abstract fun clear (Lio/noties/markwon/Prop;)V
+	public abstract fun clearAll ()V
+	public abstract fun get (Lio/noties/markwon/Prop;)Ljava/lang/Object;
+	public abstract fun get (Lio/noties/markwon/Prop;Ljava/lang/Object;)Ljava/lang/Object;
+	public abstract fun set (Lio/noties/markwon/Prop;Ljava/lang/Object;)V
+}
+
+public class io/noties/markwon/SoftBreakAddsNewLinePlugin : io/noties/markwon/AbstractMarkwonPlugin {
+	public fun <init> ()V
+	public fun configureVisitor (Lio/noties/markwon/MarkwonVisitor$Builder;)V
+	public static fun create ()Lio/noties/markwon/SoftBreakAddsNewLinePlugin;
+}
+
+public abstract interface class io/noties/markwon/SpanFactory {
+	public abstract fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;)Ljava/lang/Object;
+}
+
+public class io/noties/markwon/SpannableBuilder : java/lang/Appendable, java/lang/CharSequence {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/CharSequence;)V
+	public fun append (C)Lio/noties/markwon/SpannableBuilder;
+	public synthetic fun append (C)Ljava/lang/Appendable;
+	public fun append (Ljava/lang/CharSequence;)Lio/noties/markwon/SpannableBuilder;
+	public synthetic fun append (Ljava/lang/CharSequence;)Ljava/lang/Appendable;
+	public fun append (Ljava/lang/CharSequence;II)Lio/noties/markwon/SpannableBuilder;
+	public synthetic fun append (Ljava/lang/CharSequence;II)Ljava/lang/Appendable;
+	public fun append (Ljava/lang/CharSequence;Ljava/lang/Object;)Lio/noties/markwon/SpannableBuilder;
+	public fun append (Ljava/lang/CharSequence;Ljava/lang/Object;I)Lio/noties/markwon/SpannableBuilder;
+	public fun append (Ljava/lang/String;)Lio/noties/markwon/SpannableBuilder;
+	public fun charAt (I)C
+	public fun clear ()V
+	public fun getSpans (II)Ljava/util/List;
+	public fun lastChar ()C
+	public fun length ()I
+	public fun removeFromEnd (I)Ljava/lang/CharSequence;
+	public fun setSpan (Ljava/lang/Object;I)Lio/noties/markwon/SpannableBuilder;
+	public fun setSpan (Ljava/lang/Object;II)Lio/noties/markwon/SpannableBuilder;
+	public fun setSpan (Ljava/lang/Object;III)Lio/noties/markwon/SpannableBuilder;
+	public static fun setSpans (Lio/noties/markwon/SpannableBuilder;Ljava/lang/Object;II)V
+	public fun spannableStringBuilder ()Landroid/text/SpannableStringBuilder;
+	public fun subSequence (II)Ljava/lang/CharSequence;
+	public fun text ()Ljava/lang/CharSequence;
+	public fun toString ()Ljava/lang/String;
+}
+
+public class io/noties/markwon/SpannableBuilder$Span {
+	public field end I
+	public final field flags I
+	public field start I
+	public final field what Ljava/lang/Object;
+}
+
+public class io/noties/markwon/core/CorePlugin : io/noties/markwon/AbstractMarkwonPlugin {
+	protected fun <init> ()V
+	public fun addOnTextAddedListener (Lio/noties/markwon/core/CorePlugin$OnTextAddedListener;)Lio/noties/markwon/core/CorePlugin;
+	public fun afterSetText (Landroid/widget/TextView;)V
+	public fun beforeSetText (Landroid/widget/TextView;Landroid/text/Spanned;)V
+	public fun configureSpansFactory (Lio/noties/markwon/MarkwonSpansFactory$Builder;)V
+	public fun configureVisitor (Lio/noties/markwon/MarkwonVisitor$Builder;)V
+	public static fun create ()Lio/noties/markwon/core/CorePlugin;
+	public static fun enabledBlockTypes ()Ljava/util/Set;
+	public fun hasExplicitMovementMethod (Z)Lio/noties/markwon/core/CorePlugin;
+}
+
+public abstract interface class io/noties/markwon/core/CorePlugin$OnTextAddedListener {
+	public abstract fun onTextAdded (Lio/noties/markwon/MarkwonVisitor;Ljava/lang/String;I)V
+}
+
+public abstract class io/noties/markwon/core/CoreProps {
+	public static final field BULLET_LIST_ITEM_LEVEL Lio/noties/markwon/Prop;
+	public static final field CODE_BLOCK_INFO Lio/noties/markwon/Prop;
+	public static final field HEADING_LEVEL Lio/noties/markwon/Prop;
+	public static final field LINK_DESTINATION Lio/noties/markwon/Prop;
+	public static final field LIST_ITEM_TYPE Lio/noties/markwon/Prop;
+	public static final field ORDERED_LIST_ITEM_NUMBER Lio/noties/markwon/Prop;
+	public static final field PARAGRAPH_IS_IN_TIGHT_LIST Lio/noties/markwon/Prop;
+}
+
+public final class io/noties/markwon/core/CoreProps$ListItemType : java/lang/Enum {
+	public static final field BULLET Lio/noties/markwon/core/CoreProps$ListItemType;
+	public static final field ORDERED Lio/noties/markwon/core/CoreProps$ListItemType;
+	public static fun valueOf (Ljava/lang/String;)Lio/noties/markwon/core/CoreProps$ListItemType;
+	public static fun values ()[Lio/noties/markwon/core/CoreProps$ListItemType;
+}
+
+public class io/noties/markwon/core/MarkwonTheme {
+	protected static final field BLOCK_QUOTE_DEF_COLOR_ALPHA I
+	protected static final field CODE_DEF_BACKGROUND_COLOR_ALPHA I
+	protected static final field CODE_DEF_TEXT_SIZE_RATIO F
+	protected static final field HEADING_DEF_BREAK_COLOR_ALPHA I
+	protected static final field THEMATIC_BREAK_DEF_ALPHA I
+	protected final field blockMargin I
+	protected final field blockQuoteColor I
+	protected final field blockQuoteStripeOffset I
+	protected final field blockQuoteWidth I
+	protected final field bulletListItemStrokeWidth I
+	protected final field bulletWidth I
+	protected final field codeBackgroundColor I
+	protected final field codeBlockBackgroundColor I
+	protected final field codeBlockMargin I
+	protected final field codeBlockTextColor I
+	protected final field codeBlockTextSize I
+	protected final field codeBlockTypeface Landroid/graphics/Typeface;
+	protected final field codeHorizontalPadding I
+	protected final field codeTextColor I
+	protected final field codeTextSize I
+	protected final field codeTypeface Landroid/graphics/Typeface;
+	protected final field headingBlankLineHeight I
+	protected final field headingBreakColor I
+	protected final field headingBreakHeight I
+	protected final field headingTextSizeMultipliers [F
+	protected final field headingTypeface Landroid/graphics/Typeface;
+	protected final field isLinkedUnderlined Z
+	protected final field linkColor I
+	protected final field listItemColor I
+	protected final field thematicBreakColor I
+	protected final field thematicBreakHeight I
+	protected fun <init> (Lio/noties/markwon/core/MarkwonTheme$Builder;)V
+	public fun applyBlockQuoteStyle (Landroid/graphics/Paint;)V
+	public fun applyCodeBlockTextStyle (Landroid/graphics/Paint;)V
+	public fun applyCodeTextStyle (Landroid/graphics/Paint;)V
+	public fun applyHeadingBreakStyle (Landroid/graphics/Paint;)V
+	public fun applyHeadingTextStyle (Landroid/graphics/Paint;I)V
+	public fun applyLinkStyle (Landroid/graphics/Paint;)V
+	public fun applyLinkStyle (Landroid/text/TextPaint;)V
+	public fun applyListItemStyle (Landroid/graphics/Paint;)V
+	public fun applyThematicBreakStyle (Landroid/graphics/Paint;)V
+	public static fun builder (Lio/noties/markwon/core/MarkwonTheme;)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public static fun builderWithDefaults (Landroid/content/Context;)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public static fun create (Landroid/content/Context;)Lio/noties/markwon/core/MarkwonTheme;
+	public static fun emptyBuilder ()Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun getBlockMargin ()I
+	public fun getBlockQuoteStripeOffset ()I
+	public fun getBlockQuoteWidth ()I
+	public fun getBulletWidth (I)I
+	public fun getCodeBackgroundColor (Landroid/graphics/Paint;)I
+	public fun getCodeBlockBackgroundColor (Landroid/graphics/Paint;)I
+	public fun getCodeBlockMargin ()I
+	public fun getCodeHorizontalPadding ()I
+	public fun getHeadingBlankLineHeight ()I
+}
+
+public class io/noties/markwon/core/MarkwonTheme$Builder {
+	public fun blockMargin (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun blockQuoteColor (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun blockQuoteStripeOffset (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun blockQuoteWidth (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun build ()Lio/noties/markwon/core/MarkwonTheme;
+	public fun bulletListItemStrokeWidth (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun bulletWidth (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun codeBackgroundColor (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun codeBlockBackgroundColor (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun codeBlockMargin (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun codeBlockTextColor (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun codeBlockTextSize (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun codeBlockTypeface (Landroid/graphics/Typeface;)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun codeHorizontalPadding (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun codeTextColor (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun codeTextSize (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun codeTypeface (Landroid/graphics/Typeface;)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun headingBlankLineHeight (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun headingBreakColor (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun headingBreakHeight (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun headingTextSizeMultipliers ([F)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun headingTypeface (Landroid/graphics/Typeface;)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun isLinkUnderlined (Z)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun linkColor (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun listItemColor (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun thematicBreakColor (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun thematicBreakHeight (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+}
+
+public class io/noties/markwon/core/SimpleBlockNodeVisitor : io/noties/markwon/MarkwonVisitor$NodeVisitor {
+	public fun <init> ()V
+	public fun visit (Lio/noties/markwon/MarkwonVisitor;Lorg/commonmark/node/Node;)V
+}
+
+public class io/noties/markwon/core/factory/BlockQuoteSpanFactory : io/noties/markwon/SpanFactory {
+	public fun <init> ()V
+	public fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;)Ljava/lang/Object;
+}
+
+public class io/noties/markwon/core/factory/CodeBlockSpanFactory : io/noties/markwon/SpanFactory {
+	public fun <init> ()V
+	public fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;)Ljava/lang/Object;
+}
+
+public class io/noties/markwon/core/factory/CodeSpanFactory : io/noties/markwon/SpanFactory {
+	public fun <init> ()V
+	public fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;)Ljava/lang/Object;
+}
+
+public class io/noties/markwon/core/factory/EmphasisSpanFactory : io/noties/markwon/SpanFactory {
+	public fun <init> ()V
+	public fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;)Ljava/lang/Object;
+}
+
+public class io/noties/markwon/core/factory/HeadingSpanFactory : io/noties/markwon/SpanFactory {
+	public fun <init> ()V
+	public fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;)Ljava/lang/Object;
+}
+
+public class io/noties/markwon/core/factory/LinkSpanFactory : io/noties/markwon/SpanFactory {
+	public fun <init> ()V
+	public fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;)Ljava/lang/Object;
+}
+
+public class io/noties/markwon/core/factory/ListItemSpanFactory : io/noties/markwon/SpanFactory {
+	public fun <init> ()V
+	public fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;)Ljava/lang/Object;
+}
+
+public class io/noties/markwon/core/factory/StrongEmphasisSpanFactory : io/noties/markwon/SpanFactory {
+	public fun <init> ()V
+	public fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;)Ljava/lang/Object;
+}
+
+public class io/noties/markwon/core/factory/ThematicBreakSpanFactory : io/noties/markwon/SpanFactory {
+	public fun <init> ()V
+	public fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;)Ljava/lang/Object;
+}
+
+public class io/noties/markwon/core/spans/BlankLineSpan : android/text/style/LineHeightSpan {
+	public fun <init> (I)V
+	public fun chooseHeight (Ljava/lang/CharSequence;IIIILandroid/graphics/Paint$FontMetricsInt;)V
+	public static fun create (I)Lio/noties/markwon/core/spans/BlankLineSpan;
+	public fun getHeight ()I
+}
+
+public class io/noties/markwon/core/spans/BlockQuoteSpan : android/text/style/LeadingMarginSpan {
+	public fun <init> (Lio/noties/markwon/core/MarkwonTheme;)V
+	public fun drawLeadingMargin (Landroid/graphics/Canvas;Landroid/graphics/Paint;IIIIILjava/lang/CharSequence;IIZLandroid/text/Layout;)V
+	public fun getLeadingMargin (Z)I
+}
+
+public class io/noties/markwon/core/spans/BulletListItemSpan : android/text/style/LeadingMarginSpan {
+	public fun <init> (Lio/noties/markwon/core/MarkwonTheme;I)V
+	public fun drawLeadingMargin (Landroid/graphics/Canvas;Landroid/graphics/Paint;IIIIILjava/lang/CharSequence;IIZLandroid/text/Layout;)V
+	public fun getLeadingMargin (Z)I
+}
+
+public class io/noties/markwon/core/spans/CodeBlockSpan : android/text/style/MetricAffectingSpan, android/text/style/LeadingMarginSpan {
+	public fun <init> (Lio/noties/markwon/core/MarkwonTheme;)V
+	public fun drawLeadingMargin (Landroid/graphics/Canvas;Landroid/graphics/Paint;IIIIILjava/lang/CharSequence;IIZLandroid/text/Layout;)V
+	public fun getLeadingMargin (Z)I
+	public fun updateDrawState (Landroid/text/TextPaint;)V
+	public fun updateMeasureState (Landroid/text/TextPaint;)V
+}
+
+public class io/noties/markwon/core/spans/CodePaddingSpan : android/text/style/ReplacementSpan {
+	public fun <init> (I)V
+	public static fun create (I)Lio/noties/markwon/core/spans/CodePaddingSpan;
+	public fun draw (Landroid/graphics/Canvas;Ljava/lang/CharSequence;IIFIIILandroid/graphics/Paint;)V
+	public fun getSize (Landroid/graphics/Paint;Ljava/lang/CharSequence;IILandroid/graphics/Paint$FontMetricsInt;)I
+	public fun getWidth ()I
+}
+
+public class io/noties/markwon/core/spans/CodeSpan : android/text/style/MetricAffectingSpan {
+	public fun <init> (Lio/noties/markwon/core/MarkwonTheme;)V
+	public fun updateDrawState (Landroid/text/TextPaint;)V
+	public fun updateMeasureState (Landroid/text/TextPaint;)V
+}
+
+public class io/noties/markwon/core/spans/CustomTypefaceSpan : android/text/style/MetricAffectingSpan {
+	public fun <init> (Landroid/graphics/Typeface;)V
+	public static fun create (Landroid/graphics/Typeface;)Lio/noties/markwon/core/spans/CustomTypefaceSpan;
+	public static fun create (Landroid/graphics/Typeface;Z)Lio/noties/markwon/core/spans/CustomTypefaceSpan;
+	public fun updateDrawState (Landroid/text/TextPaint;)V
+	public fun updateMeasureState (Landroid/text/TextPaint;)V
+}
+
+public class io/noties/markwon/core/spans/EmphasisSpan : android/text/style/MetricAffectingSpan {
+	public fun <init> ()V
+	public fun updateDrawState (Landroid/text/TextPaint;)V
+	public fun updateMeasureState (Landroid/text/TextPaint;)V
+}
+
+public class io/noties/markwon/core/spans/HeadingSpan : android/text/style/MetricAffectingSpan, android/text/style/LeadingMarginSpan {
+	public fun <init> (Lio/noties/markwon/core/MarkwonTheme;I)V
+	public fun drawLeadingMargin (Landroid/graphics/Canvas;Landroid/graphics/Paint;IIIIILjava/lang/CharSequence;IIZLandroid/text/Layout;)V
+	public fun getLeadingMargin (Z)I
+	public fun getLevel ()I
+	public fun updateDrawState (Landroid/text/TextPaint;)V
+	public fun updateMeasureState (Landroid/text/TextPaint;)V
+}
+
+public class io/noties/markwon/core/spans/LastLineSpacingSpan : android/text/style/LineHeightSpan {
+	public fun <init> (I)V
+	public fun chooseHeight (Ljava/lang/CharSequence;IIIILandroid/graphics/Paint$FontMetricsInt;)V
+	public static fun create (I)Lio/noties/markwon/core/spans/LastLineSpacingSpan;
+}
+
+public class io/noties/markwon/core/spans/LinkSpan : android/text/style/URLSpan {
+	public fun <init> (Lio/noties/markwon/core/MarkwonTheme;Ljava/lang/String;Lio/noties/markwon/LinkResolver;)V
+	public fun getLink ()Ljava/lang/String;
+	public fun onClick (Landroid/view/View;)V
+	public fun updateDrawState (Landroid/text/TextPaint;)V
+}
+
+public class io/noties/markwon/core/spans/OrderedListItemSpan : android/text/style/LeadingMarginSpan {
+	public fun <init> (Lio/noties/markwon/core/MarkwonTheme;Ljava/lang/String;)V
+	public fun drawLeadingMargin (Landroid/graphics/Canvas;Landroid/graphics/Paint;IIIIILjava/lang/CharSequence;IIZLandroid/text/Layout;)V
+	public fun getLeadingMargin (Z)I
+	public static fun measure (Landroid/widget/TextView;Ljava/lang/CharSequence;)V
+}
+
+public class io/noties/markwon/core/spans/StrongEmphasisSpan : android/text/style/MetricAffectingSpan {
+	public fun <init> ()V
+	public fun updateDrawState (Landroid/text/TextPaint;)V
+	public fun updateMeasureState (Landroid/text/TextPaint;)V
+}
+
+public class io/noties/markwon/core/spans/TextLayoutSpan {
+	public static fun applyTo (Landroid/text/Spannable;Landroid/text/Layout;)V
+	public fun layout ()Landroid/text/Layout;
+	public static fun layoutOf (Landroid/text/Spanned;)Landroid/text/Layout;
+	public static fun layoutOf (Ljava/lang/CharSequence;)Landroid/text/Layout;
+}
+
+public class io/noties/markwon/core/spans/TextViewSpan {
+	public fun <init> (Landroid/widget/TextView;)V
+	public static fun applyTo (Landroid/text/Spannable;Landroid/widget/TextView;)V
+	public fun textView ()Landroid/widget/TextView;
+	public static fun textViewOf (Landroid/text/Spanned;)Landroid/widget/TextView;
+	public static fun textViewOf (Ljava/lang/CharSequence;)Landroid/widget/TextView;
+}
+
+public class io/noties/markwon/core/spans/ThematicBreakSpan : android/text/style/LeadingMarginSpan {
+	public fun <init> (Lio/noties/markwon/core/MarkwonTheme;)V
+	public fun drawLeadingMargin (Landroid/graphics/Canvas;Landroid/graphics/Paint;IIIIILjava/lang/CharSequence;IIZLandroid/text/Layout;)V
+	public fun getLeadingMargin (Z)I
+}
+
+public class io/noties/markwon/image/AsyncDrawable : android/graphics/drawable/Drawable {
+	public fun <init> (Ljava/lang/String;Lio/noties/markwon/image/AsyncDrawableLoader;Lio/noties/markwon/image/ImageSizeResolver;Lio/noties/markwon/image/ImageSize;)V
+	public fun clearResult ()V
+	public fun draw (Landroid/graphics/Canvas;)V
+	public fun getDestination ()Ljava/lang/String;
+	public fun getImageSize ()Lio/noties/markwon/image/ImageSize;
+	public fun getImageSizeResolver ()Lio/noties/markwon/image/ImageSizeResolver;
+	public fun getIntrinsicHeight ()I
+	public fun getIntrinsicWidth ()I
+	public fun getLastKnowTextSize ()F
+	public fun getLastKnownCanvasWidth ()I
+	public fun getOpacity ()I
+	public fun getResult ()Landroid/graphics/drawable/Drawable;
+	public fun hasKnownDimensions ()Z
+	public fun hasResult ()Z
+	public fun initWithKnownDimensions (IF)V
+	public fun isAttached ()Z
+	public fun setAlpha (I)V
+	public fun setCallback2 (Landroid/graphics/drawable/Drawable$Callback;)V
+	public fun setColorFilter (Landroid/graphics/ColorFilter;)V
+	protected fun setPlaceholderResult (Landroid/graphics/drawable/Drawable;)V
+	public fun setResult (Landroid/graphics/drawable/Drawable;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class io/noties/markwon/image/AsyncDrawableLoader {
+	public fun <init> ()V
+	public abstract fun cancel (Lio/noties/markwon/image/AsyncDrawable;)V
+	public abstract fun load (Lio/noties/markwon/image/AsyncDrawable;)V
+	public static fun noOp ()Lio/noties/markwon/image/AsyncDrawableLoader;
+	public abstract fun placeholder (Lio/noties/markwon/image/AsyncDrawable;)Landroid/graphics/drawable/Drawable;
+}
+
+public abstract class io/noties/markwon/image/AsyncDrawableScheduler {
+	public static fun schedule (Landroid/widget/TextView;)V
+	public static fun unschedule (Landroid/widget/TextView;)V
+}
+
+public class io/noties/markwon/image/AsyncDrawableSpan : android/text/style/ReplacementSpan {
+	public static final field ALIGN_BASELINE I
+	public static final field ALIGN_BOTTOM I
+	public static final field ALIGN_CENTER I
+	public fun <init> (Lio/noties/markwon/core/MarkwonTheme;Lio/noties/markwon/image/AsyncDrawable;IZ)V
+	public fun draw (Landroid/graphics/Canvas;Ljava/lang/CharSequence;IIFIIILandroid/graphics/Paint;)V
+	public fun getDrawable ()Lio/noties/markwon/image/AsyncDrawable;
+	public fun getSize (Landroid/graphics/Paint;Ljava/lang/CharSequence;IILandroid/graphics/Paint$FontMetricsInt;)I
+}
+
+public abstract class io/noties/markwon/image/DrawableUtils {
+	public static fun applyIntrinsicBounds (Landroid/graphics/drawable/Drawable;)V
+	public static fun applyIntrinsicBoundsIfEmpty (Landroid/graphics/drawable/Drawable;)V
+	public static fun intrinsicBounds (Landroid/graphics/drawable/Drawable;)Landroid/graphics/Rect;
+}
+
+public abstract class io/noties/markwon/image/ImageProps {
+	public static final field DESTINATION Lio/noties/markwon/Prop;
+	public static final field IMAGE_SIZE Lio/noties/markwon/Prop;
+	public static final field REPLACEMENT_TEXT_IS_LINK Lio/noties/markwon/Prop;
+}
+
+public class io/noties/markwon/image/ImageSize {
+	public final field height Lio/noties/markwon/image/ImageSize$Dimension;
+	public final field width Lio/noties/markwon/image/ImageSize$Dimension;
+	public fun <init> (Lio/noties/markwon/image/ImageSize$Dimension;Lio/noties/markwon/image/ImageSize$Dimension;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public class io/noties/markwon/image/ImageSize$Dimension {
+	public final field unit Ljava/lang/String;
+	public final field value F
+	public fun <init> (FLjava/lang/String;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class io/noties/markwon/image/ImageSizeResolver {
+	public fun <init> ()V
+	public abstract fun resolveImageSize (Lio/noties/markwon/image/AsyncDrawable;)Landroid/graphics/Rect;
+}
+
+public class io/noties/markwon/image/ImageSizeResolverDef : io/noties/markwon/image/ImageSizeResolver {
+	protected static final field UNIT_EM Ljava/lang/String;
+	protected static final field UNIT_PERCENT Ljava/lang/String;
+	public fun <init> ()V
+	protected fun resolveAbsolute (Lio/noties/markwon/image/ImageSize$Dimension;IF)I
+	public fun resolveImageSize (Lio/noties/markwon/image/AsyncDrawable;)Landroid/graphics/Rect;
+	protected fun resolveImageSize (Lio/noties/markwon/image/ImageSize;Landroid/graphics/Rect;IF)Landroid/graphics/Rect;
+}
+
+public class io/noties/markwon/image/ImageSpanFactory : io/noties/markwon/SpanFactory {
+	public fun <init> ()V
+	public fun getSpans (Lio/noties/markwon/MarkwonConfiguration;Lio/noties/markwon/RenderProps;)Ljava/lang/Object;
+}
+
+public abstract class io/noties/markwon/image/destination/ImageDestinationProcessor {
+	public fun <init> ()V
+	public static fun noOp ()Lio/noties/markwon/image/destination/ImageDestinationProcessor;
+	public abstract fun process (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public class io/noties/markwon/image/destination/ImageDestinationProcessorAssets : io/noties/markwon/image/destination/ImageDestinationProcessor {
+	public fun <init> ()V
+	public fun <init> (Lio/noties/markwon/image/destination/ImageDestinationProcessor;)V
+	public static fun create (Lio/noties/markwon/image/destination/ImageDestinationProcessor;)Lio/noties/markwon/image/destination/ImageDestinationProcessorAssets;
+	public fun process (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public class io/noties/markwon/image/destination/ImageDestinationProcessorRelativeToAbsolute : io/noties/markwon/image/destination/ImageDestinationProcessor {
+	public fun <init> (Ljava/lang/String;)V
+	public fun <init> (Ljava/net/URL;)V
+	public static fun create (Ljava/lang/String;)Lio/noties/markwon/image/destination/ImageDestinationProcessorRelativeToAbsolute;
+	public static fun create (Ljava/net/URL;)Lio/noties/markwon/image/destination/ImageDestinationProcessorRelativeToAbsolute;
+	public fun process (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public class io/noties/markwon/movement/MovementMethodPlugin : io/noties/markwon/AbstractMarkwonPlugin {
+	public fun beforeSetText (Landroid/widget/TextView;Landroid/text/Spanned;)V
+	public fun configure (Lio/noties/markwon/MarkwonPlugin$Registry;)V
+	public static fun create ()Lio/noties/markwon/movement/MovementMethodPlugin;
+	public static fun create (Landroid/text/method/MovementMethod;)Lio/noties/markwon/movement/MovementMethodPlugin;
+	public static fun link ()Lio/noties/markwon/movement/MovementMethodPlugin;
+	public static fun none ()Lio/noties/markwon/movement/MovementMethodPlugin;
+}
+
+public abstract interface class io/noties/markwon/syntax/SyntaxHighlight {
+	public abstract fun highlight (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/CharSequence;
+}
+
+public class io/noties/markwon/syntax/SyntaxHighlightNoOp : io/noties/markwon/syntax/SyntaxHighlight {
+	public fun <init> ()V
+	public fun highlight (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/CharSequence;
+}
+
+public abstract class io/noties/markwon/utils/ColorUtils {
+	public static fun applyAlpha (II)I
+	public static fun blend (IIF)I
+}
+
+public class io/noties/markwon/utils/Dip {
+	public fun <init> (F)V
+	public static fun create (F)Lio/noties/markwon/utils/Dip;
+	public static fun create (Landroid/content/Context;)Lio/noties/markwon/utils/Dip;
+	public fun toPx (I)I
+}
+
+public abstract class io/noties/markwon/utils/DrawableUtils {
+	public static fun intrinsicBounds (Landroid/graphics/drawable/Drawable;)V
+}
+
+public abstract class io/noties/markwon/utils/DumpNodes {
+	public static fun dump (Lorg/commonmark/node/Node;)Ljava/lang/String;
+	public static fun dump (Lorg/commonmark/node/Node;Lio/noties/markwon/utils/DumpNodes$NodeProcessor;)Ljava/lang/String;
+}
+
+public abstract interface class io/noties/markwon/utils/DumpNodes$NodeProcessor {
+	public abstract fun process (Lorg/commonmark/node/Node;)Ljava/lang/String;
+}
+
+public abstract class io/noties/markwon/utils/LayoutUtils {
+	public static fun getLineBottomWithoutPaddingAndSpacing (Landroid/text/Layout;I)I
+	public static fun getLineHeight (Landroid/text/Layout;I)I
+	public static fun getLineTopWithoutPadding (Landroid/text/Layout;I)I
+}
+
+public abstract class io/noties/markwon/utils/LeadingMarginUtils {
+	public static fun selfEnd (ILjava/lang/CharSequence;Ljava/lang/Object;)Z
+	public static fun selfStart (ILjava/lang/CharSequence;Ljava/lang/Object;)Z
+}
+
+public class io/noties/markwon/utils/NoCopySpannableFactory : android/text/Spannable$Factory {
+	public fun <init> ()V
+	public static fun getInstance ()Lio/noties/markwon/utils/NoCopySpannableFactory;
+	public fun newSpannable (Ljava/lang/CharSequence;)Landroid/text/Spannable;
+}
+
+public abstract class io/noties/markwon/utils/ParserUtils {
+	public static fun moveChildren (Lorg/commonmark/node/Node;Lorg/commonmark/node/Node;)V
+}
+
+public abstract class io/noties/markwon/utils/SpanUtils {
+	public fun <init> ()V
+	public static fun width (Landroid/graphics/Canvas;Ljava/lang/CharSequence;)I
+}
+

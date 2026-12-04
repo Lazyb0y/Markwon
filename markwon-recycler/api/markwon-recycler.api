@@ -1,0 +1,50 @@
+public abstract class io/noties/markwon/recycler/MarkwonAdapter : androidx/recyclerview/widget/RecyclerView$Adapter {
+	public fun <init> ()V
+	public static fun builder (II)Lio/noties/markwon/recycler/MarkwonAdapter$Builder;
+	public static fun builder (Lio/noties/markwon/recycler/MarkwonAdapter$Entry;)Lio/noties/markwon/recycler/MarkwonAdapter$Builder;
+	public static fun builderTextViewIsRoot (I)Lio/noties/markwon/recycler/MarkwonAdapter$Builder;
+	public static fun create (II)Lio/noties/markwon/recycler/MarkwonAdapter;
+	public static fun create (Lio/noties/markwon/recycler/MarkwonAdapter$Entry;)Lio/noties/markwon/recycler/MarkwonAdapter;
+	public static fun createTextViewIsRoot (I)Lio/noties/markwon/recycler/MarkwonAdapter;
+	public abstract fun getNodeViewType (Ljava/lang/Class;)I
+	public abstract fun setMarkdown (Lio/noties/markwon/Markwon;Ljava/lang/String;)V
+	public abstract fun setParsedMarkdown (Lio/noties/markwon/Markwon;Ljava/util/List;)V
+	public abstract fun setParsedMarkdown (Lio/noties/markwon/Markwon;Lorg/commonmark/node/Node;)V
+}
+
+public abstract interface class io/noties/markwon/recycler/MarkwonAdapter$Builder {
+	public abstract fun build ()Lio/noties/markwon/recycler/MarkwonAdapter;
+	public abstract fun include (Ljava/lang/Class;Lio/noties/markwon/recycler/MarkwonAdapter$Entry;)Lio/noties/markwon/recycler/MarkwonAdapter$Builder;
+	public abstract fun reducer (Lio/noties/markwon/MarkwonReducer;)Lio/noties/markwon/recycler/MarkwonAdapter$Builder;
+}
+
+public abstract class io/noties/markwon/recycler/MarkwonAdapter$Entry {
+	public fun <init> ()V
+	public abstract fun bindHolder (Lio/noties/markwon/Markwon;Lio/noties/markwon/recycler/MarkwonAdapter$Holder;Lorg/commonmark/node/Node;)V
+	public fun clear ()V
+	public abstract fun createHolder (Landroid/view/LayoutInflater;Landroid/view/ViewGroup;)Lio/noties/markwon/recycler/MarkwonAdapter$Holder;
+	public fun id (Lorg/commonmark/node/Node;)J
+	public fun onViewRecycled (Lio/noties/markwon/recycler/MarkwonAdapter$Holder;)V
+}
+
+public class io/noties/markwon/recycler/MarkwonAdapter$Holder : androidx/recyclerview/widget/RecyclerView$ViewHolder {
+	public fun <init> (Landroid/view/View;)V
+	protected fun findView (I)Landroid/view/View;
+	protected fun requireView (I)Landroid/view/View;
+}
+
+public class io/noties/markwon/recycler/SimpleEntry : io/noties/markwon/recycler/MarkwonAdapter$Entry {
+	public fun <init> (II)V
+	public synthetic fun bindHolder (Lio/noties/markwon/Markwon;Lio/noties/markwon/recycler/MarkwonAdapter$Holder;Lorg/commonmark/node/Node;)V
+	public fun bindHolder (Lio/noties/markwon/Markwon;Lio/noties/markwon/recycler/SimpleEntry$Holder;Lorg/commonmark/node/Node;)V
+	public fun clear ()V
+	public static fun create (II)Lio/noties/markwon/recycler/SimpleEntry;
+	public synthetic fun createHolder (Landroid/view/LayoutInflater;Landroid/view/ViewGroup;)Lio/noties/markwon/recycler/MarkwonAdapter$Holder;
+	public fun createHolder (Landroid/view/LayoutInflater;Landroid/view/ViewGroup;)Lio/noties/markwon/recycler/SimpleEntry$Holder;
+	public static fun createTextViewIsRoot (I)Lio/noties/markwon/recycler/SimpleEntry;
+}
+
+public class io/noties/markwon/recycler/SimpleEntry$Holder : io/noties/markwon/recycler/MarkwonAdapter$Holder {
+	protected fun <init> (ILandroid/view/View;)V
+}
+
