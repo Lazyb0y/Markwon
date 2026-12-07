@@ -6,7 +6,7 @@ title: 'Introduction'
 
 <br><br>
 [![markwon](https://img.shields.io/maven-central/v/io.noties.markwon/core.svg?label=markwon)](http://search.maven.org/#search|ga|1|g%3A%22io.noties.markwon%22%20)
-[![Build](https://github.com/noties/Markwon/workflows/Build/badge.svg)](https://github.com/noties/Markwon/actions)
+[![Build](https://github.com/noties/Markwon/actions/workflows/build.yml/badge.svg)](https://github.com/noties/Markwon/actions/workflows/build.yml)
 
 **Markwon** is a markdown library for Android. It parses markdown following <Link name="commonmark-spec" /> with the help of amazing <Link name="commonmark-java" /> library
 and renders result as _Android-native_ Spannables. **No HTML** is involved
@@ -14,7 +14,7 @@ as an intermediate step. <u>**No WebView** is required</u>. It's extremely fast,
 feature-rich and extensible.
 
 It gives ability to display markdown in all TextView widgets (**TextView**, 
-**Button**, **Switch**, **CheckBox**, etc), **Toasts** and all other places that accept
+**Button**, **Switch**, **CheckBox**, etc) and all other places that accept
 **Spanned content**. Library provides reasonable defaults to display style of a markdown content
 but also gives all the means to tweak the appearance if desired. All markdown features 
 listed in <Link name="commonmark-spec" /> are supported (including support for **inlined/block HTML code**, 
@@ -22,6 +22,8 @@ listed in <Link name="commonmark-spec" /> are supported (including support for *
 
 Since version <Badge text="4.2.0" /> **Markwon** comes with an [editor] to _highlight_ markdown input
 as user types (for example in **EditText**).
+
+Version <Badge text="5.0.0" /> needs Android 7.0 (API 24) or later, and uses commonmark-java 0.33.
 
 [editor]: /docs/v5/editor/
 
@@ -37,7 +39,7 @@ as user types (for example in **EditText**).
 * Ordered & non-ordered lists & nested ones
 * Inline code
 * Code blocks
-* [Strike-through](/docs/v5/ext-strikethrough/) (`~~`)
+* [Strike-through](/docs/v5/ext-strikethrough/) (`~~`, `~`)
 * [Tables](/docs/v5/ext-tables/) (*with limitations*)
 * [Syntax highlight](/docs/v5/syntax-highlight/)
 * [LaTeX](/docs/v5/ext-latex/) formulas

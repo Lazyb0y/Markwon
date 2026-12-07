@@ -26,9 +26,22 @@ final Markwon markwon = Markwon.create(context);
 // parse markdown and create styled text
 final Spanned markdown = markwon.toMarkdown("**Hello there!**");
 
-// use it
-Toast.makeText(context, markdown, Toast.LENGTH_LONG).show();
+// use it, for example as the message of a dialog
+new AlertDialog.Builder(context)
+        .setMessage(markdown)
+        .show();
 ```
+
+:::warning
+Text toasts can't show markdown: for apps that target Android 11 (API 30) or later, the system
+draws them itself, without styling.
+:::
+
+:::tip
+For a `TextView`, prefer `setMarkdown` or `setParsedMarkdown` to `TextView#setText`. They also let
+plugins prepare the text for the view, for example measure ordered list numbers and start loading
+images.
+:::
 
 ## Longer one
 
@@ -46,7 +59,4 @@ final Spanned markdown = markwon.render(node);
 
 // use it on a TextView
 markwon.setParsedMarkdown(textView, markdown);
-
-// or a Toast
-Toast.makeText(context, markdown, Toast.LENGTH_LONG).show();
 ```
