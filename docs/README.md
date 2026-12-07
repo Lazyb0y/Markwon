@@ -23,7 +23,7 @@ listed in <Link name="commonmark-spec" /> are supported (including support for *
 Since version <Badge text="4.2.0" /> **Markwon** comes with an [editor] to _highlight_ markdown input
 as user types (for example in **EditText**).
 
-[editor]: /docs/v4/editor/
+[editor]: /docs/v5/editor/
 
 ## Supported markdown features
 
@@ -31,17 +31,17 @@ as user types (for example in **EditText**).
 * Strong emphasis (`**`, `__`)
 * Headers (`#{1,6}`)
 * Links (`[]()` && `[][]`)
-* [Images](/docs/v4/image/)
+* [Images](/docs/v5/image/)
 * Thematic break (`---`, `***`, `___`)
 * Quotes & nested quotes (`>{1,}`)
 * Ordered & non-ordered lists & nested ones
 * Inline code
 * Code blocks
-* [Strike-through](/docs/v4/ext-strikethrough/) (`~~`)
-* [Tables](/docs/v4/ext-tables/) (*with limitations*)
-* [Syntax highlight](/docs/v4/syntax-highlight/)
-* [LaTeX](/docs/v4/ext-latex/) formulas
-* [HTML](/docs/v4/html/)
+* [Strike-through](/docs/v5/ext-strikethrough/) (`~~`)
+* [Tables](/docs/v5/ext-tables/) (*with limitations*)
+* [Syntax highlight](/docs/v5/syntax-highlight/)
+* [LaTeX](/docs/v5/ext-latex/) formulas
+* [HTML](/docs/v5/html/)
   * Emphasis (`<i>`, `<em>`, `<cite>`, `<dfn>`)
   * Strong emphasis (`<b>`, `<strong>`)
   * SuperScript (`<sup>`)
@@ -54,8 +54,8 @@ as user types (for example in **EditText**).
   * Blockquote (`blockquote`)
   * Heading (`h1`, `h2`, `h3`, `h4`, `h5`, `h6`)
   * there is support to render any HTML/XML tag, but it will require to create a special `TagHandler`,
-    more information can be found in [HTML section](/docs/v4/html/#taghandler)
-* [Task lists](/docs/v4/ext-tasklist/):
+    more information can be found in [HTML section](/docs/v5/html/#taghandler)
+* [Task lists](/docs/v5/ext-tasklist/):
 <ul style="list-style-type: none; margin: 0; padding: 0;">
 <li><input type="checkbox" disabled>Not <i>done</i></li>
 <li><input type="checkbox" disabled checked><strong>Done</strong> with <code>X</code></li>

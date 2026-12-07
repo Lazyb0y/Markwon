@@ -1,3 +1,4 @@
+import { h } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import { withBase } from 'vitepress'
 import type { Theme } from 'vitepress'
@@ -6,6 +7,7 @@ import ArtifactPicker from './components/ArtifactPicker.vue'
 import ArtifactPicker4 from './components/ArtifactPicker4.vue'
 import AwesomeSection from './components/AwesomeSection.vue'
 import CommonmarkSandbox from './components/CommonmarkSandbox.vue'
+import DevelopmentNotice from './components/DevelopmentNotice.vue'
 import GithubIssue from './components/GithubIssue.vue'
 import LegacyWarning from './components/LegacyWarning.vue'
 import Link from './components/Link.vue'
@@ -20,6 +22,8 @@ import './custom.css'
 
 export default {
   extends: DefaultTheme,
+  // the 5.x pages say that 5.0.0 is in development
+  Layout: () => h(DefaultTheme.Layout, null, { 'doc-before': () => h(DevelopmentNotice) }),
   enhanceApp({ app }) {
     // the pages use these components without importing them, as VuePress registered them
     app.component('ArtifactPicker', ArtifactPicker)
