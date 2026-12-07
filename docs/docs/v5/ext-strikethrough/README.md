@@ -2,7 +2,9 @@
 
 <MavenBadge4 :artifact="'ext-strikethrough'" />
 
-This module adds `strikethrough` functionality to `Markwon` via `StrikethroughPlugin`:
+This module adds `strikethrough` functionality to `Markwon` via `StrikethroughPlugin`. Text
+between two tildes (`~~text~~`) is struck through; since <Badge text="5.0.0" />, with
+commonmark-java 0.33, one tilde on each side (`~text~`) works too.
 
 ```java
 final Markwon markwon = Markwon.builder(context)
