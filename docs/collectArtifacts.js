@@ -8,7 +8,8 @@ const PROP_ARTIFACT_NAME = 'POM_NAME';
 const PROP_ARTIFACT_ID = 'POM_ARTIFACT_ID';
 
 const readProperties = (file) => fs.readFileSync(file, { encoding: 'utf-8' }, 'string')
-    .split('\n')
+    // Windows checkouts may end lines with \r\n
+    .split(/\r?\n/)
     // filter-out empty lines
     .filter(s => s)
     .map(s => s.split('='))
@@ -40,7 +41,7 @@ const artifacts = listDirectories(projectDir)
         }
     });
 
-const artifactsFile = path.join(__dirname, '.vuepress', '.artifacts.js');
+const artifactsFile = path.join(__dirname, '.vitepress', 'theme', 'artifacts.js');
 const artifactsJs = `
 // this is a generated file, do not modify. To update it run 'collectArtifacts.js' script
 const artifacts = ${JSON.stringify(artifacts)};

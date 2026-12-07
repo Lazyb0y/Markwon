@@ -26,3 +26,16 @@ updates:
     commit-message:
       prefix: ci
       include: scope
+
+  # The documentation site's tools (VitePress), in one pull request a month.
+  - package-ecosystem: npm
+    directory: /docs
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: docs
+      include: scope
+    groups:
+      docs:
+        patterns:
+          - "*"

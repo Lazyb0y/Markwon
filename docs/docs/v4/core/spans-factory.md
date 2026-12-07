@@ -63,11 +63,11 @@ builder.setFactory(Link.class, new SpanFactory() {
 ---
 
 :::warning
-Deprecated in <Badge text="4.2.2" type="error" vertical="middle" />. Use `appendFactory` or `prependFactory` for
+Deprecated in <Badge text="4.2.2" type="danger" />. Use `appendFactory` or `prependFactory` for
 more explicit factories ordering. `addFactories` behaves like new `prependFactory` method.
 :::
 
-Since <Badge text="3.0.1" /><Badge text="4.2.2" type="error" /> you can _add_ multiple `SpanFactory` for a single node:
+Since <Badge text="3.0.1" /><Badge text="4.2.2" type="danger" /> you can _add_ multiple `SpanFactory` for a single node:
 
 ```java
 final Markwon markwon = Markwon.builder(context)

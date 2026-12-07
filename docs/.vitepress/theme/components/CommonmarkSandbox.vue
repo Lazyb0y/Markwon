@@ -2,7 +2,7 @@
   <div>
     <div class="container">
       <div class="container-item">
-        <textarea @input="processMarkdown">{{markdownInput}}</textarea>
+        <textarea :value="markdownInput" @input="processMarkdown"></textarea>
       </div>
       <div class="container-item display" v-html="markdownHtml"></div>
     </div>
@@ -31,10 +31,10 @@
 </template>
 
 <script>
-import commonmark from "commonmark";
+import { HtmlRenderer, Parser } from "commonmark";
 
-const parser = new commonmark.Parser();
-const writer = new commonmark.HtmlRenderer();
+const parser = new Parser();
+const writer = new HtmlRenderer();
 
 export default {
   name: "CommonmarkSandbox",
@@ -86,6 +86,9 @@ export default {
 }
 .container textarea {
   width: 100%;
+  border: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-1);
+  font-family: var(--vp-font-family-mono);
   height: 100%;
   resize: vertical;
   min-height: 20em;
@@ -94,10 +97,10 @@ export default {
 }
 .display {
   flex: 5;
-  background-color: rgba(0, 0, 0, 0.05);
+  background-color: var(--vp-c-bg-soft);
 }
 .footer {
-  color: #666;
+  color: var(--vp-c-text-2);
   font-size: 0.85em;
 }
 </style>

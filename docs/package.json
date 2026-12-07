@@ -1,9 +1,16 @@
 {
+  "//": "VitePress 1.6 depends on Vite 5, whose dev server has security advisories fixed only in Vite 6.4.4; the site builds and serves the same on Vite 6",
+  "private": true,
   "scripts": {
-    "docs:build": "node ./collectArtifacts.js && vuepress build"
+    "docs:dev": "vitepress dev",
+    "docs:build": "node ./collectArtifacts.js && vitepress build",
+    "docs:preview": "vitepress preview"
   },
-  "dependencies": {
-    "commonmark": "^0.28.1",
-    "vuepress": "^0.14.2"
+  "devDependencies": {
+    "commonmark": "^0.31.2",
+    "vitepress": "^1.6.4"
+  },
+  "overrides": {
+    "vite": "^6.4.4"
   }
 }
