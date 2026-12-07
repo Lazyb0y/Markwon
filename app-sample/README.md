@@ -11,16 +11,12 @@ Additionally can check for updates. Can be used to preview markdown documents fr
 
 ## Distribution
 
-Sample app is distributed via special parent-less branch [sample-store](https://github.com/noties/Markwon/tree/sample-store).
-Inside the app, under version badges, tap `CHECK FOR UPDATES` to check for updates. Sample app
-is not attached to main libraries versions and can be _released_ independently.
+The sample app is released on the repository's GitHub Releases page, as `markwon-sample.apk` in
+releases tagged `sample-<commit>`. Maintainers make one with the **Sample release** workflow; the
+app is released independently of the libraries' versions. Inside the app, under the version
+badges, tap `CHECK FOR UPDATE` to look for a newer one.
 
-Application is signed with `keystore.jks`, which fingerprints are:
-* __SHA1__: `BA:70:A5:D2:40:65:F1:FA:88:90:59:BA:FC:B7:31:81:E6:37:D9:41`
-* __SHA256__: `82:C9:61:C5:DF:35:B1:CB:29:D5:48:83:FB:EB:9F:3E:7D:52:67:63:4F:D2:CE:0A:2D:70:17:85:FF:48:67:51`
-
-
-[Download latest APK](https://github.com/noties/Markwon/raw/sample-store/markwon-debug.apk)
+Each release states the SHA-256 fingerprint of the certificate that signed it.
 
 
 ## Deeplink

@@ -8,6 +8,17 @@ val gitSha = providers.exec {
     commandLine("git", "rev-parse", "--short", "HEAD")
 }.standardOutput.asText.map { it.trim() }
 
+// The GitHub repository whose releases the app's update check reads, as owner/name: the one a
+// GitHub workflow runs in, else the one the checkout was cloned from.
+val releaseRepository = providers.environmentVariable("GITHUB_REPOSITORY").orElse(
+    providers.exec {
+        commandLine("git", "remote", "get-url", "origin")
+        isIgnoreExitValue = true
+    }.standardOutput.asText.map { url ->
+        Regex("""github\.com[:/]([^/]+/[^/]+?)(\.git)?/?$""").find(url.trim())?.groupValues?.get(1) ?: "noties/Markwon"
+    }
+)
+
 android {
     namespace = "io.noties.markwon.app"
     compileSdk = libs.versions.compileSdk.get().toInt()
@@ -29,6 +40,7 @@ android {
 
         buildConfigField("String", "GIT_SHA", "\"${gitSha.get()}\"")
         buildConfigField("String", "GIT_REPOSITORY", "\"https://github.com/noties/Markwon\"")
+        buildConfigField("String", "RELEASE_REPOSITORY", "\"${releaseRepository.get()}\"")
 
         val scheme = "markwon"
         buildConfigField("String", "DEEPLINK_SCHEME", "\"$scheme\"")
@@ -58,8 +70,11 @@ android {
 
     // Sign with the sample's own key only when its passwords are set. Without them, debug builds
     // use the default debug key and release builds stay unsigned, so the project still syncs and
-    // builds in an IDE and in CI.
-    val keystoreFile = file("keystore.jks")
+    // builds in an IDE and in CI. MARKWON_KEYSTORE_FILE can point at another keystore, as the
+    // Sample release workflow does with the one from the repository's secrets.
+    val keystoreFile = providers.gradleProperty("MARKWON_KEYSTORE_FILE")
+        .map { file(it) }
+        .getOrElse(file("keystore.jks"))
     val keystoreFilePassword = "MARKWON_KEYSTORE_FILE_PASSWORD"
     val keystoreAlias = "MARKWON_KEY_ALIAS"
     val keystoreAliasPassword = "MARKWON_KEY_ALIAS_PASSWORD"
