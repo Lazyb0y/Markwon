@@ -7,8 +7,7 @@ stack _on-site_. The main reason for this are _special_ definitions of HTML node
 by <Link name="commonmark-spec" />. More specifically: <Link name="commonmark-spec#inline" displayName="inline" /> 
 and <Link name="commonmark-spec#block" displayName="block" />.
 These two are _a bit_ different from _native_ HTML understanding.
-Well, they are _completely_ different and share only the same names as
-<Link name="html-inlines" displayName="HTML-inline"/> and <Link name="html-blocks" displayName="HTML-block"/>
+Well, they are _completely_ different and share only the same names as <Link name="html-inlines" displayName="HTML-inline"/> and <Link name="html-blocks" displayName="HTML-block"/>
 elements. This leads to situations when for example an `<i>` tag is considered
 a block when it's used like this:
 

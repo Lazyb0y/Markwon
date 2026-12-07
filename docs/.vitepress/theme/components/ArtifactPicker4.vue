@@ -1,24 +1,23 @@
 <template>
   <div>
     <div class="artifact-container">
-      <div v-for="artifact in artifacts" class="artifact" @click="toggleSelection(artifact)">
+      <div v-for="artifact in artifacts" :key="artifact.id" class="artifact" @click="toggleSelection(artifact)">
         <div class="artifact-header">
-          <input type="checkbox" v-model="selected" :value="artifact.id" :id="artifact.id">
-          <strong>
-            <label :for="artifact.id">{{artifact.name}}</label>
-          </strong>
+          <!-- the card and the checkbox toggle the artifact; the checkbox click stops there, so it toggles once -->
+          <input type="checkbox" :checked="selected.includes(artifact.id)" :id="artifact.id" @click.stop="toggleSelection(artifact)">
+          <strong>{{artifact.name}}</strong>
         </div>
         <div class="artifact-description" v-if="artifact.description">{{artifact.description}}</div>
       </div>
     </div>
-    <div class="extra-class language-gradle selected-artifacts" v-if="selected.length > 0">
+    <div class="selected-artifacts" v-if="selected.length > 0">
       <div class="selected-artifact-script">
         <span class="token keyword">final def</span>
         <span>&nbsp;markwon_version =&nbsp;</span>
         <span class="token string">'{{latestVersion}}'</span>
       </div>
       <br>
-      <div class="selected-artifact-script" v-for="artifact in selectedArtifacts">
+      <div class="selected-artifact-script" v-for="artifact in selectedArtifacts" :key="artifact.id">
         <span>implementation&nbsp;</span>
         <span class="token string">"{{artifact.group}}:{{artifact.id}}:</span>
         <span>$markwon_version</span>
@@ -29,7 +28,7 @@
 </template>
 
 <script>
-import { artifacts } from "../.artifacts.v3.js";
+import { artifacts } from "../artifacts.js";
 
 if (!artifacts) {
   throw "Artifacts not found. Use `collectArtifacts.js` script to obtain artifacts metadata.";
@@ -71,8 +70,8 @@ export default {
 }
 .artifact {
   flex: 1;
-  border: 1px #ccc solid;
-  background-color: #fafafa;
+  border: 1px var(--vp-c-divider) solid;
+  background-color: var(--vp-c-bg-soft);
   padding: 0.5em;
   margin: 0.2em;
   border-radius: 0.25em;
@@ -84,9 +83,10 @@ export default {
   margin-top: 0.5em;
 }
 .selected-artifacts {
-  color: white;
-  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-    monospace;
+  color: var(--vp-code-block-color);
+  background-color: var(--vp-code-block-bg);
+  border-radius: 8px;
+  font-family: var(--vp-font-family-mono);
   padding: 16px;
   text-align: left;
   word-spacing: normal;

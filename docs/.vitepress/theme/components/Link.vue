@@ -9,16 +9,16 @@
 var map = {
   "commonmark-spec": {
     displayName: "commonmark spec",
-    href: "https://spec.commonmark.org/0.28/"
+    href: "https://spec.commonmark.org/0.31.2/"
   },
   "commonmark-spec#inline": {
-    href: "https://spec.commonmark.org/0.28/#raw-html"
+    href: "https://spec.commonmark.org/0.31.2/#raw-html"
   },
   "commonmark-spec#block": {
-    href: "https://spec.commonmark.org/0.28/#html-blocks"
+    href: "https://spec.commonmark.org/0.31.2/#html-blocks"
   },
   "commonmark-spec#soft-break": {
-    href: "https://spec.commonmark.org/0.28/#soft-line-breaks"
+    href: "https://spec.commonmark.org/0.31.2/#soft-line-breaks"
   },
   "commonmark-dingus": {
     displayName: "commonmark dingus",
@@ -40,7 +40,7 @@ var map = {
       "https://github.com/noties/Markwon/tree/master/markwon-html-parser-impl/src/main/java/ru/noties/markwon/html/impl/jsoup"
   },
   "commonmark-java": {
-    href: "https://github.com/atlassian/commonmark-java/",
+    href: "https://github.com/commonmark/commonmark-java",
     displayName: "commonmark-java"
   }
 };

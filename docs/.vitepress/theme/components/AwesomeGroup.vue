@@ -1,6 +1,6 @@
 <template>
   <div class="awesome-group">
-    <div v-for="app in apps" class="awesome-app">
+    <div v-for="app in apps" :key="app.name" class="awesome-app">
       <a :href="app.link" class="awesome-app-name" target="_blank" rel="noopener noreferrer">{{app.name}}&nbsp;<OutboundLink/></a>
       <img class="awesome-app-image" :src="$withBase(app.image)">
       <span v-if="app.description" class="awesome-app-description">{{ app.description }}</span>
@@ -10,14 +10,9 @@
 
 <script>
 
-import Link from './Link.vue'
-
 export default {
   name: "AwesomeGroup",
-  props: ["apps"],
-  components: {
-      Link
-  }
+  props: ["apps"]
 };
 </script>
 
@@ -28,10 +23,10 @@ export default {
 }
 .awesome-app {
   padding: 1em;
-  background-color: #fff;
+  background-color: var(--vp-c-bg-soft);
   margin: 0.25em;
   border-radius: 0.25em;
-  box-shadow: 0 0 0.1em 0.1em #eee;
+  box-shadow: 0 0 0.1em 0.1em var(--vp-c-divider);
   max-width: 25%;
   min-width: 25%;
   display: flex;

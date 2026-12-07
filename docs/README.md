@@ -8,8 +8,7 @@ title: 'Introduction'
 [![markwon](https://img.shields.io/maven-central/v/io.noties.markwon/core.svg?label=markwon)](http://search.maven.org/#search|ga|1|g%3A%22io.noties.markwon%22%20)
 [![Build](https://github.com/noties/Markwon/workflows/Build/badge.svg)](https://github.com/noties/Markwon/actions)
 
-**Markwon** is a markdown library for Android. It parses markdown following 
-<Link name="commonmark-spec" /> with the help of amazing <Link name="commonmark-java" /> library
+**Markwon** is a markdown library for Android. It parses markdown following <Link name="commonmark-spec" /> with the help of amazing <Link name="commonmark-java" /> library
 and renders result as _Android-native_ Spannables. **No HTML** is involved
 as an intermediate step. <u>**No WebView** is required</u>. It's extremely fast, 
 feature-rich and extensible.

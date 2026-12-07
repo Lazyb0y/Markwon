@@ -9,8 +9,7 @@ title: 'Overview'
 
 <LegacyWarning />
 
-**Markwon** is a markdown library for Android. It parses markdown following 
-<Link name="commonmark-spec" /> with the help of amazing <Link name="commonmark-java" /> library
+**Markwon** is a markdown library for Android. It parses markdown following <Link name="commonmark-spec" /> with the help of amazing <Link name="commonmark-java" /> library
 and renders result as _Android-native_ Spannables. **No HTML** is involved
 as an intermediate step. <u>**No WebView** is required</u>. It's extremely fast, 
 feature-rich and extensible.
