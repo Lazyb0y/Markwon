@@ -50,7 +50,14 @@ Customizations for the `blockquote` stripe
 
 Width of a blockquote stripe
 
-<ThemeProperty name="blockQuoteWidth" type="@Px int" defaults="1/4 of the <a href='#block-margin'>block margin</a>" />
+<ThemeProperty name="blockQuoteWidth" type="@Px int" defaults="4dp; 0 for 1/4 of the <a href='#block-margin'>block margin</a>" />
+
+### Stripe offset <Badge text="5.0.0" />
+
+Distance from the start of a block quote to its stripe. By default it's the stripe's width, so a
+wider stripe also moves away from the start. `0` draws the stripe at the start of the quote.
+
+<ThemeProperty name="blockQuoteStripeOffset" type="@Px int" defaults="the <a href='#stripe-width'>stripe width</a>" />
 
 ### Stripe color
 
@@ -78,17 +85,23 @@ Border width of a bullet list item (level 2)
 * * Second
 * * * Third
 
-<ThemeProperty name="bulletListItemStrokeWidth" type="@Px int" defaults="Stroke width of TextPaint" />
+<ThemeProperty name="bulletListItemStrokeWidth" type="@Px int" defaults="1dp" />
 
 ### Bullet width
 
-The width of the bullet item
+The width of the bullet item, at most half the line height and half the
+[block margin](#block-margin)
 
 * First
   * Second
     * Third
 
-<ThemeProperty name="bulletWidth" type="@Px int" defaults="min(<a href='#block-margin'>blockMargin</a>, lineHeight) / 2" />
+<ThemeProperty name="bulletWidth" type="@Px int" defaults="a third of the line height" />
+
+:::tip
+Since <Badge text="5.0.0" /> bullets are a third of the line height by default, close to what
+browsers draw. Before, they were half of it: set `bulletWidth` for the previous size.
+:::
 
 ## Code
 
@@ -103,6 +116,14 @@ The color of the `code` content
 The color of `background` of a code content
 
 <ThemeProperty name="codeBackgroundColor" type="@ColorInt int" defaults="<a href='#inline-code-text-color'>inline code text color</a> with 25 (0-255) alpha" />
+
+### Inline code padding <Badge text="5.0.0" />
+
+Space on each side of inline code, inside its background. By default a non-breaking space of the
+code font pads each side; this sets the width of that space instead. `0` leaves no padding and
+adds no spaces to the text.
+
+<ThemeProperty name="codeHorizontalPadding" type="@Px int" defaults="a space of the code font" />
 
 ### Block code text color
 
@@ -124,7 +145,7 @@ The color of background of code block text
 
 Leading margin for the block code content
 
-<ThemeProperty name="codeMultilineMargin" type="@Px int" defaults="8dip" />
+<ThemeProperty name="codeBlockMargin" type="@Px int" defaults="8dp" />
 
 ### Code typeface
 
@@ -156,7 +177,7 @@ Text size of block code content
 
 The height of a brake under H1 &amp; H2
 
-<ThemeProperty name="headingBreakHeight" type="@Px int" defaults="Stroke width of context TextPaint" />
+<ThemeProperty name="headingBreakHeight" type="@Px int" defaults="1dp" />
 
 ### Break color
 
@@ -176,6 +197,19 @@ Array of heading text sizes _ratio_ that is applied to text size
 
 <ThemeProperty name="headingTextSizeMultipliers" type="float[]" defaults="<code>{2.F, 1.5F, 1.17F, 1.F, .83F, .67F}</code> (HTML spec)" />
 
+### Blank line height <Badge text="5.0.0" />
+
+A heading is separated from the next block by a blank line, as tall as a line of text. This sets
+the height of that blank line instead; `0` leaves no space. The `TextView`'s line spacing is still
+added.
+
+<ThemeProperty name="headingBlankLineHeight" type="@Px int" defaults="a line of text" />
+
+:::tip
+`BlockHandlerDef` applies it, so a custom [BlockHandler](/docs/v5/core/visitor.md) controls this
+space itself.
+:::
+
 ## Thematic break
 
 ### Color
@@ -188,4 +222,4 @@ Color of a thematic break
 
 Height of a thematic break
 
-<ThemeProperty name="thematicBreakHeight" type="@Px int" defaults="Stroke width of context TextPaint" />
+<ThemeProperty name="thematicBreakHeight" type="@Px int" defaults="4dp" />
