@@ -7,19 +7,35 @@
 
 # Release management
 
-Development happens in the `master` branch. Although CI (via Github workflows) is triggered
-with each push, all releases are happening in manual mode (stable and snapshot versions 
-of the library and the sample app).
+Development happens on `main`. CI builds and tests every push and pull request; releases are
+made by hand. Tests must pass before releasing (locally or in CI).
+
+## Libraries
+
+Each library is published from its release build as `GROUP:POM_ARTIFACT_ID:VERSION_NAME`, with
+its sources, javadoc and the POM details from `gradle.properties`. A `-SNAPSHOT` version publishes
+a snapshot.
 
 ```
-# Stable and snapshot library release (depending on the version specified in `gradle.properties`)
-./gradlew upA -Prelease
+# to the local Maven repository, to try a build in an app
+./gradlew publishToMavenLocal
 
-# Sample app release
+# to a Maven repository
+./gradlew publish
+```
+
+`publish` uploads to the repository at `MARKWON_MAVEN_URL`, with `MARKWON_MAVEN_USERNAME` and
+`MARKWON_MAVEN_PASSWORD`; without `MARKWON_MAVEN_URL` it publishes nowhere. With
+`MARKWON_SIGNING_KEY` (an ASCII-armored PGP private key) and `MARKWON_SIGNING_PASSWORD`, the
+publications are signed, as Maven Central requires. Set these as Gradle properties in
+`~/.gradle/gradle.properties` or as `ORG_GRADLE_PROJECT_<name>` environment variables, never in
+the repository.
+
+## Sample app
+
+```
 ./app-sample/deploy.sh
 ```
-
-Tests must be run before releasing (either locally or via CI).
 
 ## `@since` annotation
 

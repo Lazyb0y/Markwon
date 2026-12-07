@@ -43,6 +43,9 @@ class MarkwonAndroidLibraryPlugin : Plugin<Project> {
         // the public API in api/<module>.api, checked by apiCheck
         configureApiCheck(libs.findLibrary("kotlin-abiTools").get())
 
+        // maven-publish for the modules that have a POM_ARTIFACT_ID
+        configurePublishing()
+
         // every test's result in the build output, for CI logs
         tasks.withType<Test>().configureEach {
             testLogging {
