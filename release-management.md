@@ -33,9 +33,31 @@ the repository.
 
 ## Sample app
 
+The **Sample release** workflow, started by hand from the Actions tab, builds the sample app,
+signs it and attaches it as `markwon-sample.apk` to a pre-release tagged `sample-<commit>`. The
+app's update check looks for the newest such release. Running it again for the same commit
+replaces the APK.
+
+It signs with a key from four repository secrets (Settings > Secrets and variables > Actions):
+
+| Secret | Value |
+|---|---|
+| `SAMPLE_KEYSTORE_BASE64` | the keystore file, base64-encoded |
+| `SAMPLE_KEYSTORE_PASSWORD` | the keystore's password |
+| `SAMPLE_KEY_ALIAS` | the key's alias |
+| `SAMPLE_KEY_PASSWORD` | the key's password; for a PKCS12 keystore, the keystore's password |
+
+To create a key and encode it:
+
 ```
-./app-sample/deploy.sh
+keytool -genkeypair -keystore sample.jks -alias sample -keyalg RSA -keysize 4096 -validity 10000
+base64 -w0 sample.jks > sample.jks.base64
 ```
+
+Keep the keystore and its password outside the repository, and keep a backup: a release signed
+with another key can't update an installed sample. Locally, the same Gradle properties sign the
+sample, with
+`MARKWON_KEYSTORE_FILE` pointing at the keystore (`app-sample/keystore.jks` when it isn't set).
 
 ## `@since` annotation
 
@@ -62,4 +84,5 @@ Stable release must replace all `$SNAPSHOT;` occurrences with proper library ver
 
 ## Documentation
 
-If there are updates to documentation web site these should be published
+The documentation site in `docs/` is built for pull requests and published to GitHub Pages from
+`main` by the Docs workflow, once Pages uses GitHub Actions as its source.
