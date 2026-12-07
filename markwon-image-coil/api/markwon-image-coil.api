@@ -1,15 +1,22 @@
 public class io/noties/markwon/image/coil/CoilImagesPlugin : io/noties/markwon/AbstractMarkwonPlugin {
+	public static final field Companion Lio/noties/markwon/image/coil/CoilImagesPlugin$Companion;
 	public fun afterSetText (Landroid/widget/TextView;)V
 	public fun beforeSetText (Landroid/widget/TextView;Landroid/text/Spanned;)V
 	public fun configureConfiguration (Lio/noties/markwon/MarkwonConfiguration$Builder;)V
 	public fun configureSpansFactory (Lio/noties/markwon/MarkwonSpansFactory$Builder;)V
-	public static fun create (Landroid/content/Context;)Lio/noties/markwon/image/coil/CoilImagesPlugin;
-	public static fun create (Landroid/content/Context;Lcoil3/ImageLoader;)Lio/noties/markwon/image/coil/CoilImagesPlugin;
-	public static fun create (Lio/noties/markwon/image/coil/CoilImagesPlugin$CoilStore;Lcoil3/ImageLoader;)Lio/noties/markwon/image/coil/CoilImagesPlugin;
+	public static final fun create (Landroid/content/Context;)Lio/noties/markwon/image/coil/CoilImagesPlugin;
+	public static final fun create (Landroid/content/Context;Lcoil3/ImageLoader;)Lio/noties/markwon/image/coil/CoilImagesPlugin;
+	public static final fun create (Lio/noties/markwon/image/coil/CoilImagesPlugin$CoilStore;Lcoil3/ImageLoader;)Lio/noties/markwon/image/coil/CoilImagesPlugin;
 }
 
 public abstract interface class io/noties/markwon/image/coil/CoilImagesPlugin$CoilStore {
 	public abstract fun cancel (Lcoil3/request/Disposable;)V
 	public abstract fun load (Lio/noties/markwon/image/AsyncDrawable;)Lcoil3/request/ImageRequest;
+}
+
+public final class io/noties/markwon/image/coil/CoilImagesPlugin$Companion {
+	public final fun create (Landroid/content/Context;)Lio/noties/markwon/image/coil/CoilImagesPlugin;
+	public final fun create (Landroid/content/Context;Lcoil3/ImageLoader;)Lio/noties/markwon/image/coil/CoilImagesPlugin;
+	public final fun create (Lio/noties/markwon/image/coil/CoilImagesPlugin$CoilStore;Lcoil3/ImageLoader;)Lio/noties/markwon/image/coil/CoilImagesPlugin;
 }
 
