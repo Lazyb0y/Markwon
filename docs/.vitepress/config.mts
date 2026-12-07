@@ -32,6 +32,42 @@ const page = (link: string): DefaultTheme.SidebarItem => {
 
 const group = (text: string, links: string[]): DefaultTheme.SidebarItem => ({ text, items: links.map(page) })
 
+// The 4.x and 5.x pages, which have the same layout, after each version's first page
+const modulePages = (version: string): DefaultTheme.SidebarItem[] => [
+  group('Core', [
+    'getting-started.md',
+    'plugins.md',
+    'registry.md',
+    'theme.md',
+    'configuration.md',
+    'visitor.md',
+    'spans-factory.md',
+    'core-plugin.md',
+    'movement-method-plugin.md',
+    'render-props.md',
+    'text-setter.md',
+  ].map((name) => `/docs/${version}/core/${name}`)),
+  ...[
+    'editor/',
+    'ext-latex/',
+    'ext-strikethrough/',
+    'ext-tables/',
+    'ext-tasklist/',
+    'html/',
+    'image/',
+    'image-coil/',
+    'image-glide/',
+    'image-picasso/',
+    'inline-parser/',
+    'linkify/',
+    'recycler/',
+    'recycler-table/',
+    'simple-ext/',
+    'syntax-highlight/',
+    'recipes.md',
+  ].map((name) => page(`/docs/${version}/${name}`)),
+]
+
 export default defineConfig({
   base,
   title: 'Markwon',
@@ -54,11 +90,13 @@ export default defineConfig({
   },
   themeConfig: {
     nav: [
-      { text: 'Install', link: '/docs/v4/install' },
+      { text: 'Install', link: '/docs/v5/install' },
       {
         text: 'API Version',
         items: [
-          { text: 'Latest', items: [{ text: '4.x.x', link: '/' }] },
+          // once 5.0.0 is released: 5.x.x is Latest, and 4.x.x joins Legacy
+          { text: 'In development', items: [{ text: '5.x.x', link: '/' }] },
+          { text: 'Released', items: [{ text: '4.x.x', link: '/docs/v4/install' }] },
           {
             text: 'Legacy',
             items: [
@@ -115,41 +153,8 @@ export default defineConfig({
           '/docs/v3/migration-2-3.md',
         ].map(page),
       ],
-      '/': [
-        page(''),
-        group('Core', [
-          '/docs/v4/core/getting-started.md',
-          '/docs/v4/core/plugins.md',
-          '/docs/v4/core/registry.md',
-          '/docs/v4/core/theme.md',
-          '/docs/v4/core/configuration.md',
-          '/docs/v4/core/visitor.md',
-          '/docs/v4/core/spans-factory.md',
-          '/docs/v4/core/core-plugin.md',
-          '/docs/v4/core/movement-method-plugin.md',
-          '/docs/v4/core/render-props.md',
-          '/docs/v4/core/text-setter.md',
-        ]),
-        ...[
-          '/docs/v4/editor/',
-          '/docs/v4/ext-latex/',
-          '/docs/v4/ext-strikethrough/',
-          '/docs/v4/ext-tables/',
-          '/docs/v4/ext-tasklist/',
-          '/docs/v4/html/',
-          '/docs/v4/image/',
-          '/docs/v4/image-coil/',
-          '/docs/v4/image-glide/',
-          '/docs/v4/image-picasso/',
-          '/docs/v4/inline-parser/',
-          '/docs/v4/linkify/',
-          '/docs/v4/recycler/',
-          '/docs/v4/recycler-table/',
-          '/docs/v4/simple-ext/',
-          '/docs/v4/syntax-highlight/',
-          '/docs/v4/recipes.md',
-        ].map(page),
-      ],
+      '/docs/v4/': [page('/docs/v4/install.md'), ...modulePages('v4')],
+      '/': [page(''), ...modulePages('v5')],
     },
   },
 })
