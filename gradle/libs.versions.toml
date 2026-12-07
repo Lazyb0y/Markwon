@@ -4,6 +4,9 @@ targetSdk = "36"
 minSdk = "24"
 agp = "9.5.3"
 kotlin = "2.4.21"
+# libraries with Kotlin code compile for this language and API version and declare this kotlin-stdlib,
+#  so apps on an older Kotlin can use them
+kotlinLibraries = "2.0.21"
 gradleVersionsPlugin = "0.67.0"
 annotation = "1.11.0"
 recyclerview = "1.4.0"
@@ -43,6 +46,7 @@ androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version
 androidx-cardview = { group = "androidx.cardview", name = "cardview", version.ref = "cardview" }
 androidx-fragment = { group = "androidx.fragment", name = "fragment", version.ref = "fragment" }
 kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlin" }
+kotlin-stdlibForLibraries = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlinLibraries" }
 
 commonmark = { group = "org.commonmark", name = "commonmark", version.ref = "commonmark" }
 commonmarkExtGfmStrikethrough = { group = "org.commonmark", name = "commonmark-ext-gfm-strikethrough", version.ref = "commonmark" }
