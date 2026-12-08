@@ -154,7 +154,7 @@ export default defineConfig({
         ].map(page),
       ],
       '/docs/v4/': [page('/docs/v4/install.md'), ...modulePages('v4')],
-      '/': [page(''), ...modulePages('v5')],
+      '/': [page(''), page('/docs/v5/migration-4-5.md'), ...modulePages('v5')],
     },
   },
 })
