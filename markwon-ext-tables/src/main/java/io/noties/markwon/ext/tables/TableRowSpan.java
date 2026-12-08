@@ -89,6 +89,7 @@ public class TableRowSpan extends ReplacementSpan {
 
     private final Rect rect = new Rect();
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint.FontMetricsInt fontMetrics = new Paint.FontMetricsInt();
 
     // @since $SNAPSHOT; shared by the rows of one table: its direction, and its column widths
     // when they're sized to their content
@@ -165,14 +166,44 @@ public class TableRowSpan extends ReplacementSpan {
                 final int padding = theme.tableCellPadding() * 2;
 
                 fm.ascent = -(max + padding);
-                fm.descent = 0;
+
+                // @since $SNAPSHOT; the new line that ends a row adds the font's descent to its
+                // line, and the layout adds line spacing below every line but the last. A row at
+                // the end of the text has neither, so both are added here: the last row is as
+                // tall as the others
+                paint.getFontMetricsInt(fontMetrics);
+                fm.descent = fontMetrics.descent
+                        + lastLineSpacing(text, end, fm.ascent, fontMetrics.descent);
 
                 fm.top = fm.ascent;
-                fm.bottom = 0;
+                fm.bottom = fm.descent;
             }
         }
 
         return width;
+    }
+
+    /**
+     * @return the line spacing that a layout would add below this row if it weren't the last line
+     * of the text, as {@code StaticLayout} computes it, or 0
+     */
+    private static int lastLineSpacing(@Nullable CharSequence text, int end, int ascent, int descent) {
+        if (text == null || end < text.length()) {
+            return 0;
+        }
+        final TextView textView = TextViewSpan.textViewOf(text);
+        if (textView == null) {
+            return 0;
+        }
+        final float add = textView.getLineSpacingExtra();
+        final float multiplier = textView.getLineSpacingMultiplier();
+        if (add == 0F && multiplier == 1F) {
+            return 0;
+        }
+        final double extra = (descent - ascent) * (multiplier - 1) + add;
+        return extra >= 0
+                ? (int) (extra + 0.5)
+                : -(int) (-extra + 0.5);
     }
 
     @Override
