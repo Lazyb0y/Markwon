@@ -4,18 +4,24 @@
 
 Image loading based on [Coil](https://github.com/coil-kt/coil/) library.
 
+:::tip Coil 3
+Since <Badge text="5.0.0" /> this module uses Coil 3 (`io.coil-kt.coil3`). It depends on
+`coil-core`; your app adds the rest:
+- a network artifact, to load images over the network, for example
+  `io.coil-kt.coil3:coil-network-okhttp`;
+- `io.coil-kt.coil3:coil`, to use `CoilImagesPlugin.create(Context)` with Coil's singleton
+  image loader.
+
+See the artifacts in [Coil's getting started](https://coil-kt.github.io/coil/getting_started/).
+:::
+
 There are 3 factory methods to obtain `CoilImagesPlugin`:
 
 ```kotlin
+// Coil's singleton image loader, from the io.coil-kt.coil3:coil artifact
 val coilPlugin: CoilImagesPlugin
   get() = CoilImagesPlugin.create(context)
 ```
-
-:::warning
-In order to use the `CoilImagesPlugin.create(Context)` factory method your
-app must have **explicit** dependency on `coil` (`io.coil-kt:coil`) library. This artifact
-relies on `io.coil-kt:coil-base` as per [Coil documentation](https://coil-kt.github.io/coil/getting_started/#artifacts)
-:::
 
 ```kotlin
 val coilPlugin: CoilImagesPlugin
@@ -23,11 +29,8 @@ val coilPlugin: CoilImagesPlugin
 
 val imageLoader: ImageLoader
   get() = ImageLoader.Builder(context)
-    .apply {
-      availableMemoryPercentage(0.5)
-      bitmapPoolPercentage(0.5)
-      crossfade(true)
-    }
+    .memoryCache { MemoryCache.Builder().maxSizePercent(context, 0.5).build() }
+    .crossfade(true)
     .build()
 ```
 
@@ -53,15 +56,6 @@ val coilPlugin: CoilImagesPlugin
       loader
     )
   }
-
-val imageLoader: ImageLoader
-  get() = ImageLoader.Builder(context)
-    .apply {
-      availableMemoryPercentage(0.5)
-      bitmapPoolPercentage(0.5)
-      crossfade(true)
-    }
-    .build()
 ```
 
 Finally, use as a regular plugin:
@@ -70,5 +64,9 @@ Finally, use as a regular plugin:
 val markwon = Markwon.builder(context)
   .usePlugin(coilPlugin)
   .build()
-
 ```
+
+:::tip Java
+`CoilImagesPlugin` is written in Kotlin; from Java, call its `create` methods as static methods,
+for example `CoilImagesPlugin.create(context)`.
+:::
