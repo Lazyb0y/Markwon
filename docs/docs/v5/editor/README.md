@@ -95,10 +95,44 @@ public class CustomPunctuationSpan extends ForegroundColorSpan {
 }
 ```
 
+## Edit handlers
+
+An `EditHandler` styles more of the input than its punctuation, for example makes the text between
+`**` bold. The editor comes with these handlers, in `io.noties.markwon.editor.handler`:
+
+| Handler | Since | Styles |
+|---|---|---|
+| `EmphasisEditHandler` | 4.2.0 | text between `*` or `_` |
+| `StrongEmphasisEditHandler` | 4.2.0 | text between `**` or `__` |
+| `StrikethroughEditHandler` | 5.0.0 | text between `~~` or `~`, for markdown rendered with `StrikethroughPlugin` |
+| `CodeEditHandler` | 5.0.0 | inline code with its backticks |
+| `CodeBlockEditHandler` | 5.0.0 | a fenced code block from its opening fence to the closing one, or to the end of the text while it isn't closed, and an indented code block |
+| `HeadingEditHandler` | 5.0.0 | a heading of any level from its first `#` to the end of the line, and a heading underlined with `=` or `-` together with its underline |
+| `BlockQuoteEditHandler` | 5.0.0 | the stripe of a block quote, next to the line where it starts and the following lines that start with `>`, with a stripe for each level of nesting |
+
+```java
+final Markwon markwon = Markwon.builder(this)
+        .usePlugin(StrikethroughPlugin.create())
+        .build();
+
+final MarkwonEditor editor = MarkwonEditor.builder(markwon)
+        .useEditHandler(new EmphasisEditHandler())
+        .useEditHandler(StrongEmphasisEditHandler.create())
+        .useEditHandler(StrikethroughEditHandler.create())
+        .useEditHandler(CodeEditHandler.create())
+        .useEditHandler(CodeBlockEditHandler.create())
+        .useEditHandler(HeadingEditHandler.create())
+        .useEditHandler(BlockQuoteEditHandler.create())
+        .build();
+```
+
+The code, code block, heading and block quote handlers use the same spans as the rendered
+markdown, styled by the theme of the `Markwon` instance that the editor is created with.
+
 ## Additional handling
 
-In order to additionally highlight portions of markdown input (for example make text wrapped with `**`
-symbols **bold**) `EditHandler` can be used:
+To highlight other portions of markdown input, write your own `EditHandler`. For example, this one
+makes text wrapped with `**` symbols **bold**:
 
 ```java
 final MarkwonEditor editor = MarkwonEditor.builder(Markwon.create(this))
