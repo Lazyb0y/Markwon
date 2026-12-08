@@ -81,6 +81,14 @@ public class AsyncDrawableSpan extends ReplacementSpan {
                 theme.applyLinkStyle(paint);
             }
 
+            // @since $SNAPSHOT; the text is drawn, so the line needs the text's height. The layout
+            // doesn't always fill these metrics before asking: in a text with only this span the
+            // line would have no height, the span would never be drawn, and the drawable would
+            // never get the canvas width it waits for to show its result
+            if (fm != null) {
+                paint.getFontMetricsInt(fm);
+            }
+
             // NB, no specific text handling (no new lines, etc)
             size = (int) (paint.measureText(text, start, end) + .5F);
         }
