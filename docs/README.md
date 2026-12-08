@@ -24,6 +24,7 @@ Since version <Badge text="4.2.0" /> **Markwon** comes with an [editor] to _high
 as user types (for example in **EditText**).
 
 Version <Badge text="5.0.0" /> needs Android 7.0 (API 24) or later, and uses commonmark-java 0.33.
+To update an app from 4.x, see the [migration guide](/docs/v5/migration-4-5.md).
 
 [editor]: /docs/v5/editor/
 
