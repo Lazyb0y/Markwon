@@ -17,9 +17,9 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.DefaultItemAnimator
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import io.noties.adapt.Adapt
-import io.noties.adapt.DiffUtilDataSetChanged
 import io.noties.adapt.Item
+import io.noties.adapt.recyclerview.AdaptRecyclerView
+import io.noties.adapt.recyclerview.DiffUtilDataSetChangedHandler
 import io.noties.debug.Debug
 import io.noties.markwon.Markwon
 import io.noties.markwon.app.App
@@ -39,7 +39,6 @@ import io.noties.markwon.app.utils.applyStatusBarInset
 import io.noties.markwon.app.utils.displayName
 import io.noties.markwon.app.utils.hidden
 import io.noties.markwon.app.utils.onPreDraw
-import io.noties.markwon.app.utils.recyclerView
 import io.noties.markwon.app.utils.stackTraceString
 import io.noties.markwon.app.utils.tagDisplayName
 import io.noties.markwon.app.widget.SearchBar
@@ -49,7 +48,7 @@ import kotlinx.parcelize.Parcelize
 
 class SampleListFragment : Fragment() {
 
-    private val adapt: Adapt = Adapt.create(DiffUtilDataSetChanged.create())
+    private lateinit var adapt: AdaptRecyclerView
     private lateinit var markwon: Markwon
 
     private val type: Type by lazy(LazyThreadSafetyMode.NONE) {
@@ -105,7 +104,9 @@ class SampleListFragment : Fragment() {
         recyclerView.layoutManager = LinearLayoutManager(context)
         recyclerView.itemAnimator = DefaultItemAnimator()
         recyclerView.setHasFixedSize(true)
-        recyclerView.adapter = adapt
+        adapt = AdaptRecyclerView.init(recyclerView) {
+            it.dataSetChangeHandler(DiffUtilDataSetChangedHandler.create())
+        }
 
 //        // additional padding for RecyclerView
         // greatly complicates state restoration (items jump and a lot of times state cannot be
@@ -143,7 +144,7 @@ class SampleListFragment : Fragment() {
 
         val state = State(
                 search,
-                adapt.recyclerView?.scrollPosition
+                adapt.recyclerView()?.scrollPosition
         )
         Debug.i(state)
         arguments?.putParcelable(STATE, state)
@@ -162,7 +163,7 @@ class SampleListFragment : Fragment() {
 //
 //        val state = State(
 //                search,
-//                adapt.recyclerView?.scrollPosition
+//                adapt.recyclerView()?.scrollPosition
 //        )
 //        Debug.i(state)
 //        outState.putParcelable(STATE, state)
@@ -236,7 +237,7 @@ class SampleListFragment : Fragment() {
 
         adapt.setItems(items)
 
-        val recyclerView = adapt.recyclerView ?: return
+        val recyclerView = adapt.recyclerView() ?: return
 
         val scrollPosition = pendingRecyclerScrollPosition
 
