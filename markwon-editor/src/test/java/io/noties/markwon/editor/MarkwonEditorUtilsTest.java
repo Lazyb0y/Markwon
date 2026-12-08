@@ -5,7 +5,6 @@ import android.text.SpannableStringBuilder;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
@@ -95,8 +94,6 @@ public class MarkwonEditorUtilsTest {
         assertMatched(input, strike, "~~", 3, 11);
     }
 
-    @Ignore("Known bug: findDelimited does not split a *** run into ** and *. "
-            + "Upstream added this test as failing in 646e708")
     @Test
     public void delimited_triple_asterisks() {
         final String input = "***italic bold bold***";
@@ -108,8 +105,6 @@ public class MarkwonEditorUtilsTest {
         assertMatched(input, em, "*", 0, input.length());
     }
 
-    @Ignore("Known bug: findDelimited does not split a *** run into ** and *. "
-            + "Upstream added this test as failing in 646e708")
     @Test
     public void delimited_triple_asterisks_2() {
         final String input = "***italic bold* bold**";
@@ -119,6 +114,67 @@ public class MarkwonEditorUtilsTest {
 
         assertMatched(input, bold, "**", 0, input.length());
         assertMatched(input, em, "*", 0, 15);
+    }
+
+    @Test
+    public void delimited_triple_asterisks_single_delimiter() {
+        final String input = "***italic bold* bold**";
+
+        final Match bold = findDelimited(input, 0, "**");
+        final Match em = findDelimited(input, 0, "*");
+
+        assertMatched(input, bold, "**", 0, input.length());
+        assertMatched(input, em, "*", 0, 15);
+    }
+
+    @Test
+    public void delimited_closing_run_shared() {
+        final String input = "**bold *italic***";
+
+        final Match bold = findDelimited(input, 0, "**", "__");
+        final Match em = findDelimited(input, 0, "*", "_");
+
+        assertMatched(input, bold, "**", 0, input.length());
+        assertMatched(input, em, "*", 7, input.length());
+    }
+
+    @Test
+    public void delimited_nested_same_character() {
+        final String input = "*a **b** c*";
+
+        final Match em = findDelimited(input, 0, "*", "_");
+        final Match bold = findDelimited(input, 0, "**", "__");
+
+        assertMatched(input, em, "*", 0, input.length());
+        assertMatched(input, bold, "**", 3, 8);
+    }
+
+    @Test
+    public void delimited_skips_run_between_spaces() {
+        final String input = "*a * b*";
+        final Match em = findDelimited(input, 0, "*", "_");
+        assertMatched(input, em, "*", 0, input.length());
+    }
+
+    @Test
+    public void delimited_skips_underscore_inside_word() {
+        final String input = "_a snake_case_";
+        final Match em = findDelimited(input, 0, "*", "_");
+        assertMatched(input, em, "_", 0, input.length());
+    }
+
+    @Test
+    public void delimited_skips_escaped_delimiter() {
+        final String input = "*a \\* b*";
+        final Match em = findDelimited(input, 0, "*", "_");
+        assertMatched(input, em, "*", 0, input.length());
+    }
+
+    @Test
+    public void delimited_no_emphasis() {
+        assertNull(findDelimited("**bold**", 0, "*", "_"));
+        assertNull(findDelimited("2 * 3 * 4", 0, "*", "_"));
+        assertNull(findDelimited("snake_case_name", 0, "*", "_"));
     }
 
     private static void assertMatched(
