@@ -100,7 +100,8 @@ This scheme-handler is registered by default, so you do not need to add it expli
 ### OkHttpNetworkSchemeHandler
 `OkHttpNetworkSchemeHandler` allows obtaining images from `http://` and `https://` uris
 via [okhttp library](https://github.com/square/okhttp). Please note that in order to use
-this scheme-handler you must explicitly add `okhttp` library to your project.
+this scheme-handler you must explicitly add `okhttp` library to your project. Markwon
+<Badge text="5.0.0" /> is compiled against OkHttp 5 and uses only calls that OkHttp 4 also has.
 
 ```java
 // default instance
