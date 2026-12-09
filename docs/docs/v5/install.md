@@ -9,7 +9,7 @@ next: /docs/v5/core/getting-started.md
     <tbody>
         <tr>
             <td><img alt="stable" src="https://img.shields.io/maven-central/v/io.noties.markwon/core.svg?label=stable"></td>
-            <td><a href="https://github.com/noties/Markwon/blob/master/CHANGELOG.md">changelog<OutboundLink/></a></td>
+            <td><a href="https://github.com/Lazyb0y/Markwon/blob/main/CHANGELOG.md">changelog<OutboundLink/></a></td>
         </tr>
     </tbody>
 </table>

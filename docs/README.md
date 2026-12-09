@@ -6,7 +6,7 @@ title: 'Introduction'
 
 <br><br>
 [![markwon](https://img.shields.io/maven-central/v/io.noties.markwon/core.svg?label=markwon)](http://search.maven.org/#search|ga|1|g%3A%22io.noties.markwon%22%20)
-[![Build](https://github.com/noties/Markwon/actions/workflows/build.yml/badge.svg)](https://github.com/noties/Markwon/actions/workflows/build.yml)
+[![Build](https://github.com/Lazyb0y/Markwon/actions/workflows/build.yml/badge.svg)](https://github.com/Lazyb0y/Markwon/actions/workflows/build.yml)
 
 **Markwon** is a markdown library for Android. It parses markdown following <Link name="commonmark-spec" /> with the help of amazing <Link name="commonmark-java" /> library
 and renders result as _Android-native_ Spannables. **No HTML** is involved
@@ -116,4 +116,4 @@ By default configuration uses TextView textColor for styling, so changing textCo
 that is using `Markwon`
 
 
-[awesome_link]: https://github.com/noties/Markwon/issues/new?labels=awesome&body=Please%20provide%20the%20following%3A%0A*%20Project%20name%0A*%20Project%20URL%20(repository%2C%20store%20listing%2C%20web%20page)%0A*%20Optionally%20_brand_%20image%20URL%0A%0APlease%20make%20sure%20that%20there%20is%20the%20**awesome**%20label%20selected%20for%20this%20issue.%0A%0A%F0%9F%99%8C%20
+[awesome_link]: https://github.com/Lazyb0y/Markwon/issues/new?labels=awesome&body=Please%20provide%20the%20following%3A%0A*%20Project%20name%0A*%20Project%20URL%20(repository%2C%20store%20listing%2C%20web%20page)%0A*%20Optionally%20_brand_%20image%20URL%0A%0APlease%20make%20sure%20that%20there%20is%20the%20**awesome**%20label%20selected%20for%20this%20issue.%0A%0A%F0%9F%99%8C%20
