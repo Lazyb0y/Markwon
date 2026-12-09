@@ -18,9 +18,35 @@ class RegistryImpl implements MarkwonPlugin.Registry {
     private final Set<MarkwonPlugin> pending;
 
     RegistryImpl(@NonNull List<MarkwonPlugin> origin) {
-        this.origin = origin;
+        this.origin = withOneCorePlugin(origin);
         this.plugins = new ArrayList<>(origin.size());
         this.pending = new HashSet<>(3);
+    }
+
+    /**
+     * @since $SNAPSHOT a Markwon has one CorePlugin: {@link Markwon#builder} adds one, and one
+     * added again replaces it. Before, both were used: a plugin that required the CorePlugin
+     * (as the linkify plugin does, to add a listener of the text) got one of them, and the
+     * visitors of the other one replaced its own, so what it added was lost
+     */
+    @NonNull
+    private static List<MarkwonPlugin> withOneCorePlugin(@NonNull List<MarkwonPlugin> origin) {
+        MarkwonPlugin core = null;
+        for (MarkwonPlugin plugin : origin) {
+            if (plugin instanceof CorePlugin) {
+                core = plugin;
+            }
+        }
+        if (core == null) {
+            return origin;
+        }
+        final List<MarkwonPlugin> plugins = new ArrayList<>(origin.size());
+        for (MarkwonPlugin plugin : origin) {
+            if (!(plugin instanceof CorePlugin) || plugin == core) {
+                plugins.add(plugin);
+            }
+        }
+        return plugins;
     }
 
     @NonNull
