@@ -36,6 +36,9 @@ public class OrderedListNumberTest {
     private static final int TEXT_SIZE = 30;
     private static final int WIDTH = 400;
 
+    // much wider than a short number, so it's clear at which end of the margin it is
+    private static final int WIDE_MARGIN = 80;
+
     // long enough to fill the first line
     private static final String MARKDOWN = "1000. "
             + "word word word word word word word word word word word word word word word";
@@ -104,6 +107,28 @@ public class OrderedListNumberTest {
         assertEquals(-1, lastColumn(bitmap, WIDTH, bitmap.getWidth()));
     }
 
+    @Test
+    public void number_is_next_to_the_text() {
+        // the margin is on the left; the number is in its half next to the text, with the
+        // space after it between the two
+        final Bitmap bitmap = draw(layout(render("1. one", WIDE_MARGIN)));
+        final int first = firstRedColumn(bitmap);
+        final int last = lastRedColumn(bitmap);
+        assertTrue("number drawn from " + first + " to " + last,
+                first >= WIDE_MARGIN / 2 && last < WIDE_MARGIN - 3);
+    }
+
+    @Test
+    public void right_to_left_number_is_next_to_the_text() {
+        // Hebrew ("shalom") makes the paragraph right-to-left, so the margin is on the right
+        final Bitmap bitmap = draw(layout(render(
+                "1. \u05e9\u05dc\u05d5\u05dd", WIDE_MARGIN)));
+        final int first = firstRedColumn(bitmap);
+        final int last = lastRedColumn(bitmap);
+        assertTrue("number drawn from " + first + " to " + last,
+                first > WIDTH - WIDE_MARGIN + 3 && last < WIDTH - WIDE_MARGIN / 2);
+    }
+
     @NonNull
     private static OrderedListItemSpan span(@NonNull Spanned spanned) {
         final OrderedListItemSpan[] spans = spanned.getSpans(0, spanned.length(), OrderedListItemSpan.class);
@@ -167,13 +192,29 @@ public class OrderedListNumberTest {
 
     private static int lastRedColumn(@NonNull Bitmap bitmap) {
         for (int x = bitmap.getWidth() - 1; x >= 0; x--) {
-            for (int y = 0; y < bitmap.getHeight(); y++) {
-                final int pixel = bitmap.getPixel(x, y);
-                if (Color.alpha(pixel) > 0 && Color.red(pixel) > 128) {
-                    return x;
-                }
+            if (isRedColumn(bitmap, x)) {
+                return x;
             }
         }
         return -1;
+    }
+
+    private static int firstRedColumn(@NonNull Bitmap bitmap) {
+        for (int x = 0; x < bitmap.getWidth(); x++) {
+            if (isRedColumn(bitmap, x)) {
+                return x;
+            }
+        }
+        return -1;
+    }
+
+    private static boolean isRedColumn(@NonNull Bitmap bitmap, int x) {
+        for (int y = 0; y < bitmap.getHeight(); y++) {
+            final int pixel = bitmap.getPixel(x, y);
+            if (Color.alpha(pixel) > 0 && Color.red(pixel) > 128) {
+                return true;
+            }
+        }
+        return false;
     }
 }
