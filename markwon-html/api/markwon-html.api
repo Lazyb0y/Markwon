@@ -76,6 +76,7 @@ public class io/noties/markwon/html/MarkwonHtmlParserImpl : io/noties/markwon/ht
 	protected fun appendEmptyTagReplacement (Ljava/lang/Appendable;Lio/noties/markwon/html/HtmlTagImpl;)V
 	public static fun create ()Lio/noties/markwon/html/MarkwonHtmlParserImpl;
 	public static fun create (Lio/noties/markwon/html/HtmlEmptyTagReplacement;)Lio/noties/markwon/html/MarkwonHtmlParserImpl;
+	protected static fun ensureBlankLine (Ljava/lang/Appendable;)V
 	protected static fun ensureNewLine (Ljava/lang/Appendable;)V
 	protected fun ensureNewLineIfPreviousWasBlock (Ljava/lang/Appendable;)V
 	protected static fun extractAttributes (Lio/noties/markwon/html/jsoup/parser/Token$StartTag;)Ljava/util/Map;

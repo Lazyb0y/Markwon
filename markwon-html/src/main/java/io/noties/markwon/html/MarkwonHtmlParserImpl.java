@@ -128,6 +128,13 @@ public class MarkwonHtmlParserImpl extends MarkwonHtmlParser {
     private int fragment;
     private int paragraphFragment;
 
+    // @since $SNAPSHOT whether the block before was a paragraph of an HTML block, which is
+    // spaced from what follows it by a blank line, as a Markdown paragraph is
+    private boolean previousIsParagraph;
+
+    // @since $SNAPSHOT where the fragment being processed starts in the output
+    private int fragmentStart;
+
     MarkwonHtmlParserImpl(
             @NonNull HtmlEmptyTagReplacement replacement,
             @NonNull TrimmingAppender trimmingAppender) {
@@ -141,6 +148,7 @@ public class MarkwonHtmlParserImpl extends MarkwonHtmlParser {
             @NonNull String htmlFragment) {
 
         fragment += 1;
+        fragmentStart = output.length();
 
         // we might want to reuse tokeniser (at least when the same output is involved)
         // as CharacterReader does a bit of initialization (cache etc) as it's
@@ -266,6 +274,7 @@ public class MarkwonHtmlParserImpl extends MarkwonHtmlParser {
         // a block or an unclosed <pre> at the end of one document must not
         // change how the next one starts
         previousIsBlock = false;
+        previousIsParagraph = false;
         isInsidePreTag = false;
     }
 
@@ -327,11 +336,16 @@ public class MarkwonHtmlParserImpl extends MarkwonHtmlParser {
         // there is only one strong rule -> paragraph cannot contain anything
         // except inline tags
 
+        // @since $SNAPSHOT a blank line before this block, as between Markdown blocks
+        boolean blankLine = false;
+
         if (TAG_PARAGRAPH.equals(currentBlock.name)) {
             // it must be closed here not matter what we are as here we _assume_
             // that it's a block tag
             currentBlock.closeAt(output.length());
             AppendableUtils.appendQuietly(output, '\n');
+            // @since $SNAPSHOT a paragraph of an HTML block is spaced from what follows it
+            blankLine = paragraphFragment == fragment;
             currentBlock = currentBlock.parent;
         } else if (TAG_LIST_ITEM.equals(name)
                 && TAG_LIST_ITEM.equals(currentBlock.name)) {
@@ -342,7 +356,18 @@ public class MarkwonHtmlParserImpl extends MarkwonHtmlParser {
 
         if (isBlockTag(name)) {
             isInsidePreTag = "pre".equals(name);
-            ensureNewLine(output);
+            // @since $SNAPSHOT a paragraph is spaced from the block or the text of this fragment
+            // before it, and a block from the paragraph before it. A paragraph that starts a
+            // fragment in Markdown text is inline HTML, and keeps to a new line
+            final boolean afterBlock = previousIsBlock && isWhitespaceFrom(output, previousBlockEnd);
+            if (blankLine
+                    || (afterBlock && previousIsParagraph)
+                    || (TAG_PARAGRAPH.equals(name)
+                    && (afterBlock || !isWhitespaceFrom(output, fragmentStart)))) {
+                ensureBlankLine(output);
+            } else {
+                ensureNewLine(output);
+            }
         } else {
             ensureNewLineIfPreviousWasBlock(output);
         }
@@ -397,6 +422,8 @@ public class MarkwonHtmlParserImpl extends MarkwonHtmlParser {
             if (!block.isEmpty()) {
                 previousIsBlock = isBlockTag(block.name);
                 previousBlockEnd = output.length();
+                // @since $SNAPSHOT only a paragraph of an HTML block, not inline HTML in Markdown
+                previousIsParagraph = TAG_PARAGRAPH.equals(name) && paragraphFragment == fragment;
             }
 
             // @since $SNAPSHOT a paragraph opened in an earlier fragment is inline HTML in
@@ -471,7 +498,12 @@ public class MarkwonHtmlParserImpl extends MarkwonHtmlParser {
             // Markdown text after the block (outside this parser) has continued its
             // line already, a new line here would split that text
             if (isWhitespaceFrom(output, previousBlockEnd)) {
-                ensureNewLine(output);
+                // @since $SNAPSHOT text after a paragraph is spaced from it
+                if (previousIsParagraph) {
+                    ensureBlankLine(output);
+                } else {
+                    ensureNewLine(output);
+                }
             }
             previousIsBlock = false;
         }
@@ -497,6 +529,20 @@ public class MarkwonHtmlParserImpl extends MarkwonHtmlParser {
 
     protected static boolean isBlockTag(@NonNull String name) {
         return BLOCK_TAGS.contains(name);
+    }
+
+    /**
+     * Ends the output with an empty line, unless it is empty
+     *
+     * @since $SNAPSHOT
+     */
+    protected static <T extends Appendable & CharSequence> void ensureBlankLine(@NonNull T output) {
+        ensureNewLine(output);
+        final int length = output.length();
+        if (length > 1
+                && '\n' != output.charAt(length - 2)) {
+            AppendableUtils.appendQuietly(output, '\n');
+        }
     }
 
     protected static <T extends Appendable & CharSequence> void ensureNewLine(@NonNull T output) {

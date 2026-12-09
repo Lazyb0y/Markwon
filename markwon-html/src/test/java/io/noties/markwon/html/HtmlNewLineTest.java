@@ -69,7 +69,8 @@ public class HtmlNewLineTest {
 
     @Test
     public void paragraph_at_the_end_adds_no_empty_line() {
-        assertEquals("First paragraph\nSecond paragraph",
+        // paragraphs are spaced from each other, as Markdown ones, and none follows the last
+        assertEquals("First paragraph\n\nSecond paragraph",
                 markwon.toMarkdown("<p>First paragraph</p>\n<p>Second paragraph</p>").toString());
         assertEquals("only", markwon.toMarkdown("<p>only</p>").toString());
         assertEquals("a", markwon.toMarkdown("<div><p>a</p></div>").toString());
@@ -78,9 +79,10 @@ public class HtmlNewLineTest {
 
     @Test
     public void paragraph_in_an_html_block_then_more() {
-        assertEquals("First paragraph\nSecond paragraph",
+        // what follows a paragraph is spaced from it by a blank line
+        assertEquals("First paragraph\n\nSecond paragraph",
                 markwon.toMarkdown("<p>First paragraph</p>\n<b>Second paragraph</b>").toString());
-        assertEquals("a\ny", markwon.toMarkdown("<p>a</p> y").toString());
+        assertEquals("a\n\ny", markwon.toMarkdown("<p>a</p> y").toString());
         // an HTML block is spaced from the block after it, as Markdown blocks are
         assertEquals("First\n\nSecond",
                 markwon.toMarkdown("<p>First</p>\n\n<p>Second</p>").toString());
