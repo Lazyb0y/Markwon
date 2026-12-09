@@ -100,12 +100,14 @@ public class io/noties/markwon/ext/tables/TableTheme {
 	protected final field tableEvenRowBackgroundColor I
 	protected final field tableHeaderBorderWidth I
 	protected final field tableHeaderRowBackgroundColor I
+	protected final field tableHeaderTextColor I
 	protected final field tableOddRowBackgroundColor I
 	protected final field tableVerticalBorders Z
 	protected fun <init> (Lio/noties/markwon/ext/tables/TableTheme$Builder;)V
 	public fun applyTableBorderStyle (Landroid/graphics/Paint;)V
 	public fun applyTableEvenRowStyle (Landroid/graphics/Paint;)V
 	public fun applyTableHeaderRowStyle (Landroid/graphics/Paint;)V
+	public fun applyTableHeaderTextStyle (Landroid/graphics/Paint;)V
 	public fun applyTableOddRowStyle (Landroid/graphics/Paint;)V
 	public fun asBuilder ()Lio/noties/markwon/ext/tables/TableTheme$Builder;
 	public static fun buildWithDefaults (Landroid/content/Context;)Lio/noties/markwon/ext/tables/TableTheme$Builder;
@@ -128,6 +130,7 @@ public class io/noties/markwon/ext/tables/TableTheme$Builder {
 	public fun tableEvenRowBackgroundColor (I)Lio/noties/markwon/ext/tables/TableTheme$Builder;
 	public fun tableHeaderBorderWidth (I)Lio/noties/markwon/ext/tables/TableTheme$Builder;
 	public fun tableHeaderRowBackgroundColor (I)Lio/noties/markwon/ext/tables/TableTheme$Builder;
+	public fun tableHeaderTextColor (I)Lio/noties/markwon/ext/tables/TableTheme$Builder;
 	public fun tableOddRowBackgroundColor (I)Lio/noties/markwon/ext/tables/TableTheme$Builder;
 	public fun tableVerticalBorders (Z)Lio/noties/markwon/ext/tables/TableTheme$Builder;
 }

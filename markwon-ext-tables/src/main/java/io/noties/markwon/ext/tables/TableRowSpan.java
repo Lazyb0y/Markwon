@@ -230,6 +230,10 @@ public class TableRowSpan extends ReplacementSpan {
             textPaint.set(paint);
         }
         textPaint.setFakeBoldText(header);
+        // @since $SNAPSHOT the header's text can have its own color
+        if (header) {
+            theme.applyTableHeaderTextStyle(textPaint);
+        }
     }
 
     /**
