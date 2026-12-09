@@ -31,6 +31,12 @@ public interface MarkwonSpansFactory {
 
     interface Builder {
 
+        /**
+         * Set the factory for a node, replacing the one it has, Markwon's own included: the node
+         * then gets only the spans of this factory, or none for {@code null}. A heading given a
+         * factory here loses its heading style. To keep the spans a node gets and add others, use
+         * {@link #appendFactory(Class, SpanFactory)} or {@link #prependFactory(Class, SpanFactory)}.
+         */
         @NonNull
         <N extends Node> Builder setFactory(@NonNull Class<N> node, @Nullable SpanFactory factory);
 
@@ -60,7 +66,7 @@ public interface MarkwonSpansFactory {
 
         /**
          * Prepend a factory to existing one (or make the first one for specified node). Specified factory
-         * will be called <string>before</string> original (if present) factory.
+         * will be called <strong>before</strong> original (if present) factory.
          *
          * @since 4.2.2
          */

@@ -15,6 +15,11 @@ Markwon.builder(context)
         });
 ```
 
+`setFactory` replaces the factory a node has, Markwon's own included: the node then gets only
+the spans of the new factory. A heading given a factory with `setFactory`, for example one that
+returns a line height span, loses its heading style. To keep the spans a node gets and add yours,
+use `appendFactory` or `prependFactory`, described below.
+
 ## SpanFactory
 
 In order to create a _generic_ interface for all possible Nodes, a `SpanFactory`
