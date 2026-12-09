@@ -39,6 +39,21 @@ final Markwon markwon = Markwon.builder(this)
 Please note that usage of inline nodes **require** [MarkwonInlineParserPlugin](../inline-parser/)
 :::
 
+### Single dollar signs <Badge text="5.0.0" />
+An inline formula can also be between single dollar signs, as in Pandoc, once this is enabled:
+```java
+builder.inlinesEnabled(true);
+builder.inlinesWithSingleDollar(true);
+```
+```markdown
+The area is $\pi r^2$.
+```
+
+So that prices stay text, the opening dollar sign must have a non-space character after it,
+and the formula ends at the next dollar sign, which must have a non-space character before it
+and no digit after it. Otherwise there is no formula. `It costs $5 and $10` is text, and so is
+an escaped dollar sign, `\$`. `$$` keeps working as before.
+
 This extension uses [jlatexmath-android](https://github.com/noties/jlatexmath-android) artifact to create LaTeX drawable. 
 
 ## Config
@@ -55,6 +70,9 @@ JLatexMathPlugin.create(textView.getTextSize(), new JLatexMathPlugin.BuilderConf
     public void configureBuilder(@NonNull JLatexMathPlugin.Builder builder) {
         // enable inlines (require `MarkwonInlineParserPlugin`), by default `false`
         builder.inlinesEnabled(true);
+
+        // inline formulas between single dollar signs too, as `$x$`, by default `false`
+        builder.inlinesWithSingleDollar(true);
         
         // use pre-4.3.0 LaTeX block parsing (by default `false`)
         builder.blocksLegacy(true);
