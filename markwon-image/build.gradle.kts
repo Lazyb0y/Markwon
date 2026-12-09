@@ -15,6 +15,7 @@ dependencies {
 
     testImplementation(project(":markwon-test-span"))
     testImplementation(libs.commons.io)
+    testImplementation(libs.androidsvg)
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)

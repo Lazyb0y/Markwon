@@ -3,6 +3,7 @@ package io.noties.markwon.image.svg;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 
@@ -60,8 +61,30 @@ public class SvgMediaDecoder extends MediaDecoder {
             throw new IllegalStateException("Exception decoding SVG", e);
         }
 
-        final float w = svg.getDocumentWidth();
-        final float h = svg.getDocumentHeight();
+        float w = svg.getDocumentWidth();
+        float h = svg.getDocumentHeight();
+
+        // @since $SNAPSHOT an SVG without a width or a height (as in many icon sets) takes
+        // its size, or the missing side, from its viewBox
+        final RectF viewBox = svg.getDocumentViewBox();
+        if (viewBox != null && viewBox.width() > 0 && viewBox.height() > 0) {
+            if (w <= 0 && h <= 0) {
+                w = viewBox.width();
+                h = viewBox.height();
+            } else if (w <= 0) {
+                w = h * viewBox.width() / viewBox.height();
+            } else if (h <= 0) {
+                h = w * viewBox.height() / viewBox.width();
+            }
+        }
+
+        // the size is set on the document, so it is rendered at that size: a side that the
+        // document doesn't give would otherwise be the canvas's, in pixels
+        if (w > 0 && h > 0) {
+            svg.setDocumentWidth(w);
+            svg.setDocumentHeight(h);
+        }
+
         final float density = resources.getDisplayMetrics().density;
 
         final int width = (int) (w * density + .5F);
