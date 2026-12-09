@@ -226,6 +226,10 @@ public class MarkwonHtmlParserImpl extends MarkwonHtmlParser {
     public void reset() {
         inlineTags.clear();
         currentBlock = HtmlTagImpl.BlockImpl.root();
+        // a block or an unclosed <pre> at the end of one document must not
+        // change how the next one starts
+        previousIsBlock = false;
+        isInsidePreTag = false;
     }
 
 
