@@ -322,7 +322,9 @@ public class TableEntry extends MarkwonAdapter.Entry<TableBlock, TableEntry.Hold
 
                 // we should set SpannableFactory during creation (to avoid another setText method)
                 textView.setSpannableFactory(NoCopySpannableFactory.getInstance());
-                tableRow.addView(textView);
+                // @since $SNAPSHOT the cell is the whole layout. Before, the TextView was added
+                // without it, which failed when it wasn't the layout's root
+                tableRow.addView(view);
 
                 diff -= 1;
             }
