@@ -157,7 +157,13 @@ public abstract class InlineProcessor {
         @Override
         public ParsedInline tryParse(InlineParserState inlineParserState) {
             final MarkwonInlineParserContext context = (MarkwonInlineParserContext) inlineParserState;
-            final Node node = processor.parse(context);
+            // @since $SNAPSHOT a processor keeps what it parses in its fields, and one processor
+            // is used by every parser of a factory, so it parses for one thread at a time.
+            // Before, parsers on several threads got each other's input and positions
+            final Node node;
+            synchronized (processor) {
+                node = processor.parse(context);
+            }
             return node != null
                     ? ParsedInline.of(node, context.scanner().position())
                     : ParsedInline.none();
