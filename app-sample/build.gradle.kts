@@ -15,7 +15,7 @@ val releaseRepository = providers.environmentVariable("GITHUB_REPOSITORY").orEls
         commandLine("git", "remote", "get-url", "origin")
         isIgnoreExitValue = true
     }.standardOutput.asText.map { url ->
-        Regex("""github\.com[:/]([^/]+/[^/]+?)(\.git)?/?$""").find(url.trim())?.groupValues?.get(1) ?: "noties/Markwon"
+        Regex("""github\.com[:/]([^/]+/[^/]+?)(\.git)?/?$""").find(url.trim())?.groupValues?.get(1) ?: "Lazyb0y/Markwon"
     }
 )
 
@@ -39,7 +39,7 @@ android {
         versionName = version.toString()
 
         buildConfigField("String", "GIT_SHA", "\"${gitSha.get()}\"")
-        buildConfigField("String", "GIT_REPOSITORY", "\"https://github.com/noties/Markwon\"")
+        buildConfigField("String", "GIT_REPOSITORY", "\"https://github.com/Lazyb0y/Markwon\"")
         buildConfigField("String", "RELEASE_REPOSITORY", "\"${releaseRepository.get()}\"")
 
         val scheme = "markwon"

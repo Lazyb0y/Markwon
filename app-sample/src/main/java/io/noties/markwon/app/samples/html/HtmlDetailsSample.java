@@ -84,7 +84,7 @@ public class HtmlDetailsSample extends MarkwonSample {
       "* list\n" +
       "* with\n" +
       "\n\n" +
-      "![img](" + BuildConfig.GIT_REPOSITORY + "/raw/master/art/markwon_logo.png)\n\n" +
+      "![img](" + BuildConfig.GIT_REPOSITORY + "/raw/main/art/markwon_logo.png)\n\n" +
       "" +
       " 1. nested\n" +
       " 1. items\n" +
