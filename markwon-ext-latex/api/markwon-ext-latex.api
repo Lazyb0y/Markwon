@@ -39,6 +39,7 @@ public class io/noties/markwon/ext/latex/JLatexMathPlugin$Builder {
 	public fun errorHandler (Lio/noties/markwon/ext/latex/JLatexMathPlugin$ErrorHandler;)Lio/noties/markwon/ext/latex/JLatexMathPlugin$Builder;
 	public fun executorService (Ljava/util/concurrent/ExecutorService;)Lio/noties/markwon/ext/latex/JLatexMathPlugin$Builder;
 	public fun inlinesEnabled (Z)Lio/noties/markwon/ext/latex/JLatexMathPlugin$Builder;
+	public fun inlinesWithSingleDollar (Z)Lio/noties/markwon/ext/latex/JLatexMathPlugin$Builder;
 	public fun theme ()Lio/noties/markwon/ext/latex/JLatexMathTheme$Builder;
 }
 
