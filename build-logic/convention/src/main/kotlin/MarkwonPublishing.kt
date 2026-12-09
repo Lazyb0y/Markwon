@@ -14,7 +14,8 @@ import org.gradle.plugins.signing.SigningExtension
  *
  * - `./gradlew publishToMavenLocal` publishes to the local Maven repository.
  * - `./gradlew publish` also publishes to the repository at `MARKWON_MAVEN_URL`, with
- *   `MARKWON_MAVEN_USERNAME` and `MARKWON_MAVEN_PASSWORD`, when that URL is set.
+ *   `MARKWON_MAVEN_USERNAME` and `MARKWON_MAVEN_PASSWORD`, when that URL is set. A plain
+ *   `http://` URL also needs `MARKWON_MAVEN_ALLOW_INSECURE_PROTOCOL=true`.
  * - With `MARKWON_SIGNING_KEY` (an ASCII-armored PGP key) and `MARKWON_SIGNING_PASSWORD`, the
  *   publications are signed, as Maven Central requires.
  *
@@ -46,6 +47,9 @@ internal fun Project.configurePublishing() {
                 maven {
                     name = "markwon"
                     setUrl(url)
+                    // Gradle refuses http:// unless the repository opts in
+                    isAllowInsecureProtocol = providers
+                        .gradleProperty("MARKWON_MAVEN_ALLOW_INSECURE_PROTOCOL").orNull.toBoolean()
                     // a repository without credentials, such as a folder, needs none
                     val username = providers.gradleProperty("MARKWON_MAVEN_USERNAME").orNull
                     if (username != null) {
