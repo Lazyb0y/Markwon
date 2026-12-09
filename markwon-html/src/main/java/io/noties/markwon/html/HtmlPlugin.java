@@ -5,6 +5,7 @@ import androidx.annotation.Nullable;
 
 import org.commonmark.node.HtmlBlock;
 import org.commonmark.node.HtmlInline;
+import org.commonmark.node.ListBlock;
 import org.commonmark.node.Node;
 
 import io.noties.markwon.AbstractMarkwonPlugin;
@@ -162,6 +163,12 @@ public class HtmlPlugin extends AbstractMarkwonPlugin {
                     @Override
                     public void visit(@NonNull MarkwonVisitor visitor, @NonNull HtmlBlock htmlBlock) {
                         visitHtml(visitor, htmlBlock.getLiteral());
+
+                        // @since $SNAPSHOT a block after it is spaced from it, as after a
+                        // paragraph, which in a tight list has no space after it
+                        if (!isInTightList(htmlBlock)) {
+                            visitor.blockEnd(htmlBlock);
+                        }
                     }
                 })
                 .on(HtmlInline.class, new MarkwonVisitor.NodeVisitor<HtmlInline>() {
@@ -170,6 +177,17 @@ public class HtmlPlugin extends AbstractMarkwonPlugin {
                         visitHtml(visitor, htmlInline.getLiteral());
                     }
                 });
+    }
+
+    private static boolean isInTightList(@NonNull Node node) {
+        final Node parent = node.getParent();
+        if (parent != null) {
+            final Node gramps = parent.getParent();
+            if (gramps instanceof ListBlock) {
+                return ((ListBlock) gramps).isTight();
+            }
+        }
+        return false;
     }
 
     private void visitHtml(@NonNull MarkwonVisitor visitor, @Nullable String html) {
