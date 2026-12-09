@@ -180,7 +180,13 @@ public class TableRowSpan extends ReplacementSpan {
             }
         }
 
-        return width;
+        // @since $SNAPSHOT a row takes its width from the text when it is drawn, so it has none
+        // before. Until then it asks for the width at which no cell of its table wraps, so that a
+        // TextView whose width wraps its content makes room for the table
+        if (width > 0) {
+            return width;
+        }
+        return columns.preferredWidth(paint, theme.tableCellPadding(), sizedToContent);
     }
 
     /**
