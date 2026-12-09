@@ -2,7 +2,7 @@
 
 # Markwon
 
-[![Build](https://github.com/noties/Markwon/actions/workflows/build.yml/badge.svg)](https://github.com/noties/Markwon/actions/workflows/build.yml)
+[![Build](https://github.com/Lazyb0y/Markwon/actions/workflows/build.yml/badge.svg)](https://github.com/Lazyb0y/Markwon/actions/workflows/build.yml)
 
 **Markwon** is a markdown library for Android. It parses markdown
 following [commonmark-spec] with the help of amazing [commonmark-java]

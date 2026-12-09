@@ -195,7 +195,7 @@ to your project:
 
 For [security reasons](https://github.com/noties/Markwon/issues/186) it's advisable to use latest 
 versions of these libraries. If you notice compilation and/or runtime issues when used with Markwon, 
-please [create an issue](https://github.com/noties/Markwon/issues/new) specifying library and library version used.
+please [create an issue](https://github.com/Lazyb0y/Markwon/issues/new) specifying library and library version used.
 :::
 
 
