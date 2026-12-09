@@ -5,6 +5,10 @@ plugins {
 android {
     namespace = "io.noties.markwon.ext.latex"
 
+    defaultConfig {
+        consumerProguardFiles("consumer-rules.pro")
+    }
+
     // the LaTeX library reads its fonts and settings from its assets
     testOptions.unitTests.isIncludeAndroidResources = true
 }
