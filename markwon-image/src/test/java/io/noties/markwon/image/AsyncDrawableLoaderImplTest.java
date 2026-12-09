@@ -330,8 +330,9 @@ public class AsyncDrawableLoaderImplTest {
 
         captor.getValue().run();
 
+        // @since $SNAPSHOT set as an error result, which keeps the bounds it is given
         verify(asyncDrawable, times(1))
-                .setResult(eq(drawable));
+                .setErrorResult(eq(drawable));
     }
 
     @Test

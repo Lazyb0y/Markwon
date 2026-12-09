@@ -88,6 +88,9 @@ class AsyncDrawableLoaderImpl extends AsyncDrawableLoader {
 
                 Drawable drawable = null;
 
+                // @since $SNAPSHOT the error handler's drawable keeps the bounds it is given
+                boolean error = false;
+
                 try {
 
                     final String scheme = uri.getScheme();
@@ -140,6 +143,7 @@ class AsyncDrawableLoaderImpl extends AsyncDrawableLoader {
                 } catch (Throwable t) {
                     if (errorHandler != null) {
                         drawable = errorHandler.handleError(destination, t);
+                        error = true;
                     } else {
                         // else simply log the error
                         Log.e("MARKWON-IMAGE", "Error loading image: " + destination, t);
@@ -147,9 +151,11 @@ class AsyncDrawableLoaderImpl extends AsyncDrawableLoader {
                 }
 
                 final Drawable out = drawable;
+                final boolean isError = error;
 
                 // @since 4.0.0 apply intrinsic bounds (but only if they are empty)
-                if (out != null) {
+                //  an error drawable gets them when it is set
+                if (out != null && !isError) {
                     final Rect bounds = out.getBounds();
                     //noinspection ConstantConditions
                     if (bounds == null
@@ -169,7 +175,11 @@ class AsyncDrawableLoaderImpl extends AsyncDrawableLoader {
                         if (future != null
                                 && out != null
                                 && asyncDrawable.isAttached()) {
-                            asyncDrawable.setResult(out);
+                            if (isError) {
+                                asyncDrawable.setErrorResult(out);
+                            } else {
+                                asyncDrawable.setResult(out);
+                            }
                         }
                     }
                 }, asyncDrawable, SystemClock.uptimeMillis());
