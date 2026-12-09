@@ -6,7 +6,7 @@ Main principle: _difference_ between input text and rendered markdown is conside
 _punctuation_.
 
 
-[https://noties.io/Markwon/docs/v4/editor/](https://noties.io/Markwon/docs/v4/editor/)
+[https://lazyb0y.github.io/Markwon/docs/v5/editor/](https://lazyb0y.github.io/Markwon/docs/v5/editor/)
 
 
 ## Limitations

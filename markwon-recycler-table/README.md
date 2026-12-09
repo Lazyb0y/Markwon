@@ -1,3 +1,3 @@
 # Recycler Table
 
-https://noties.io/Markwon/docs/v4/recycler-table/
+https://lazyb0y.github.io/Markwon/docs/v5/recycler-table/

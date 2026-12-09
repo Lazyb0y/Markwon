@@ -1,3 +1,3 @@
 # Simple Extension
 
-https://noties.io/Markwon/docs/v4/simple-ext/
+https://lazyb0y.github.io/Markwon/docs/v5/simple-ext/
