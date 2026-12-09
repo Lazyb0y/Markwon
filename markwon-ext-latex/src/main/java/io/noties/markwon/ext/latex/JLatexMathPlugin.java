@@ -17,6 +17,7 @@ import androidx.annotation.VisibleForTesting;
 import org.commonmark.parser.Parser;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -204,14 +205,17 @@ public class JLatexMathPlugin extends AbstractMarkwonPlugin {
 
                 final MarkwonConfiguration configuration = visitor.configuration();
 
+                final JLatextAsyncDrawable drawable = new JLatextAsyncDrawable(
+                        latex,
+                        jLatextAsyncDrawableLoader,
+                        jLatexBlockImageSizeResolver,
+                        null,
+                        true);
+                jLatextAsyncDrawableLoader.applyLaidOut(drawable);
+
                 final AsyncDrawableSpan span = new JLatexAsyncDrawableSpan(
                         configuration.theme(),
-                        new JLatextAsyncDrawable(
-                                latex,
-                                jLatextAsyncDrawableLoader,
-                                jLatexBlockImageSizeResolver,
-                                null,
-                                true),
+                        drawable,
                         config.theme.blockTextColor()
                 );
 
@@ -242,14 +246,17 @@ public class JLatexMathPlugin extends AbstractMarkwonPlugin {
 
                 final MarkwonConfiguration configuration = visitor.configuration();
 
+                final JLatextAsyncDrawable drawable = new JLatextAsyncDrawable(
+                        latex,
+                        jLatextAsyncDrawableLoader,
+                        inlineImageSizeResolver,
+                        null,
+                        false);
+                jLatextAsyncDrawableLoader.applyLaidOut(drawable);
+
                 final AsyncDrawableSpan span = new JLatexInlineAsyncDrawableSpan(
                         configuration.theme(),
-                        new JLatextAsyncDrawable(
-                                latex,
-                                jLatextAsyncDrawableLoader,
-                                inlineImageSizeResolver,
-                                null,
-                                false),
+                        drawable,
                         config.theme.inlineTextColor()
                 );
 
@@ -356,18 +363,62 @@ public class JLatexMathPlugin extends AbstractMarkwonPlugin {
     // @since 4.0.0
     static class JLatextAsyncDrawableLoader extends AsyncDrawableLoader {
 
+        // @since $SNAPSHOT the number of formulas laid out lately that are kept
+        private static final int LAID_OUT_SIZE = 64;
+
         private final Config config;
         private final Handler handler = new Handler(Looper.getMainLooper());
         private final Map<AsyncDrawable, Future<?>> cache = new HashMap<>(3);
 
+        // @since $SNAPSHOT formulas laid out lately, by kind and LaTeX, the least recently used
+        // first. A text set again, as one that streams in, gets the formulas it had from them
+        // when it is rendered, so it shows them from its first layout. Before, every update laid
+        // its formulas out again in the background, and showed their text in their place until then
+        private final Map<String, JLatexMathDrawable> laidOut =
+                new LinkedHashMap<String, JLatexMathDrawable>(16, 0.75F, true) {
+                    @Override
+                    protected boolean removeEldestEntry(Map.Entry<String, JLatexMathDrawable> eldest) {
+                        return size() > LAID_OUT_SIZE;
+                    }
+                };
+
         JLatextAsyncDrawableLoader(@NonNull Config config) {
             this.config = config;
+        }
+
+        /**
+         * Gives a drawable the formula laid out for it before, if there is one. Can be called
+         * from any thread.
+         *
+         * @return if the drawable has its formula
+         * @since $SNAPSHOT
+         */
+        boolean applyLaidOut(@NonNull JLatextAsyncDrawable drawable) {
+            final JLatexMathDrawable formula;
+            synchronized (laidOut) {
+                formula = laidOut.get(laidOutKey(drawable));
+            }
+            if (formula == null) {
+                return false;
+            }
+            drawable.setResult(formula);
+            return true;
+        }
+
+        @NonNull
+        private static String laidOutKey(@NonNull JLatextAsyncDrawable drawable) {
+            return (drawable.isBlock() ? "block:" : "inline:") + drawable.getDestination();
         }
 
         @Override
         public void load(@NonNull final AsyncDrawable drawable) {
 
             // this method must be called from main-thread only (thus synchronization can be skipped)
+
+            // @since $SNAPSHOT a formula laid out before is shown at once
+            if (applyLaidOut((JLatextAsyncDrawable) drawable)) {
+                return;
+            }
 
             // check for currently running tasks associated with provided drawable
             final Future<?> future = cache.get(drawable);
@@ -416,6 +467,10 @@ public class JLatexMathPlugin extends AbstractMarkwonPlugin {
                             jLatexMathDrawable = createBlockDrawable(jLatextAsyncDrawable);
                         } else {
                             jLatexMathDrawable = createInlineDrawable(jLatextAsyncDrawable);
+                        }
+
+                        synchronized (laidOut) {
+                            laidOut.put(laidOutKey(jLatextAsyncDrawable), jLatexMathDrawable);
                         }
 
                         setResult(drawable, jLatexMathDrawable);
