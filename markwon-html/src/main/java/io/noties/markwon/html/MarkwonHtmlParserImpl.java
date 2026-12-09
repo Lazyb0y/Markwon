@@ -119,6 +119,8 @@ public class MarkwonHtmlParserImpl extends MarkwonHtmlParser {
     // but not after, so another tag will be placed on the same line (which is wrong)
     private boolean previousIsBlock;
 
+    // where that block ended in the output
+    private int previousBlockEnd;
 
     MarkwonHtmlParserImpl(
             @NonNull HtmlEmptyTagReplacement replacement,
@@ -356,6 +358,7 @@ public class MarkwonHtmlParserImpl extends MarkwonHtmlParser {
             // if it's empty -> we do no care about if it's block or not
             if (!block.isEmpty()) {
                 previousIsBlock = isBlockTag(block.name);
+                previousBlockEnd = output.length();
             }
 
             if (TAG_PARAGRAPH.equals(name)) {
@@ -421,9 +424,22 @@ public class MarkwonHtmlParserImpl extends MarkwonHtmlParser {
 
     protected <T extends Appendable & CharSequence> void ensureNewLineIfPreviousWasBlock(@NonNull T output) {
         if (previousIsBlock) {
-            ensureNewLine(output);
+            // Markdown text after the block (outside this parser) has continued its
+            // line already, a new line here would split that text
+            if (isWhitespaceFrom(output, previousBlockEnd)) {
+                ensureNewLine(output);
+            }
             previousIsBlock = false;
         }
+    }
+
+    private static boolean isWhitespaceFrom(@NonNull CharSequence output, int start) {
+        for (int i = start, length = output.length(); i < length; i++) {
+            if (!Character.isWhitespace(output.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 
     // name here must lower case
