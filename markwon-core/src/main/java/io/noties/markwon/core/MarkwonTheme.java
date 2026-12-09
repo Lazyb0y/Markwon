@@ -559,7 +559,9 @@ public class MarkwonTheme {
             this.codeBlockBackgroundColor = theme.codeBlockBackgroundColor;
             this.codeBlockMargin = theme.codeBlockMargin;
             this.codeTypeface = theme.codeTypeface;
+            this.codeBlockTypeface = theme.codeBlockTypeface;
             this.codeTextSize = theme.codeTextSize;
+            this.codeBlockTextSize = theme.codeBlockTextSize;
             this.codeHorizontalPadding = theme.codeHorizontalPadding;
             this.headingBreakHeight = theme.headingBreakHeight;
             this.headingBreakColor = theme.headingBreakColor;
