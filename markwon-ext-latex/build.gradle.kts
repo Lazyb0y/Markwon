@@ -4,6 +4,9 @@ plugins {
 
 android {
     namespace = "io.noties.markwon.ext.latex"
+
+    // the LaTeX library reads its fonts and settings from its assets
+    testOptions.unitTests.isIncludeAndroidResources = true
 }
 
 dependencies {
