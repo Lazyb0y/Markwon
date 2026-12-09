@@ -347,6 +347,46 @@ public class MarkwonHtmlParserImplTest {
     }
 
     @Test
+    public void flushClosedInlineTags() {
+
+        final MarkwonHtmlParserImpl impl = MarkwonHtmlParserImpl.create(new HtmlEmptyTagReplacement());
+
+        final StringBuilder output = new StringBuilder();
+
+        impl.processFragment(output, "<b>");
+        output.append("a ");
+        impl.processFragment(output, "<i>");
+        output.append("b");
+        impl.processFragment(output, "</i>");
+
+        // the closed tag only, the open one is kept
+        final CaptureInlineTagsAction closed = new CaptureInlineTagsAction();
+        impl.flushClosedInlineTags(closed);
+        assertTrue(closed.called);
+        assertEquals(closed.tags.toString(), 1, closed.tags.size());
+        assertEquals("i", closed.tags.get(0).name());
+        assertEquals(2, closed.tags.get(0).start());
+        assertEquals(3, closed.tags.get(0).end());
+
+        // a tag is given once
+        final CaptureInlineTagsAction none = new CaptureInlineTagsAction();
+        impl.flushClosedInlineTags(none);
+        assertTrue(none.called);
+        assertEquals(none.tags.toString(), 0, none.tags.size());
+
+        output.append(" c");
+        impl.processFragment(output, "</b>");
+
+        final CaptureInlineTagsAction rest = new CaptureInlineTagsAction();
+        impl.flushInlineTags(output.length(), rest);
+        assertTrue(rest.called);
+        assertEquals(rest.tags.toString(), 1, rest.tags.size());
+        assertEquals("b", rest.tags.get(0).name());
+        assertEquals(0, rest.tags.get(0).start());
+        assertEquals(5, rest.tags.get(0).end());
+    }
+
+    @Test
     public void paragraphCannotContainAnythingButInlines() {
 
         final MarkwonHtmlParserImpl impl = MarkwonHtmlParserImpl.create();
