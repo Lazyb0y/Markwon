@@ -63,6 +63,25 @@ public class AsyncDrawableTest {
     }
 
     @Test
+    public void error_result_keeps_its_bounds() {
+        // an error result with bounds isn't sized as the image is
+
+        final AsyncDrawable drawable = new AsyncDrawable("",
+                mock(AsyncDrawableLoader.class),
+                imageSizeResolver,
+                new ImageSize(new ImageSize.Dimension(100.F, "%"), null));
+        drawable.initWithKnownDimensions(100, 1);
+
+        final Drawable error = new AbstractDrawable();
+        error.setBounds(0, 0, 10, 20);
+        drawable.setErrorResult(error);
+
+        assertEquals(error, drawable.getResult());
+        assertEquals(new Rect(0, 0, 10, 20), drawable.getBounds());
+        assertEquals(new Rect(0, 0, 10, 20), error.getBounds());
+    }
+
+    @Test
     public void previous_result_detached() {
         // when result is present it will be detached (setCallback(null))
 

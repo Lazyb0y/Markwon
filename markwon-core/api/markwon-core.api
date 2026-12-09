@@ -534,6 +534,7 @@ public class io/noties/markwon/image/AsyncDrawable : android/graphics/drawable/D
 	public fun setAlpha (I)V
 	public fun setCallback2 (Landroid/graphics/drawable/Drawable$Callback;)V
 	public fun setColorFilter (Landroid/graphics/ColorFilter;)V
+	public fun setErrorResult (Landroid/graphics/drawable/Drawable;)V
 	protected fun setPlaceholderResult (Landroid/graphics/drawable/Drawable;)V
 	public fun setResult (Landroid/graphics/drawable/Drawable;)V
 	public fun toString ()Ljava/lang/String;
