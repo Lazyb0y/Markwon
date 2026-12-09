@@ -5,8 +5,10 @@ import androidx.annotation.NonNull;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -156,6 +158,45 @@ public class RegistryImplTest {
         final List<MarkwonPlugin> plugins = impl.process();
         assertEquals(3, plugins.size());
         assertEquals(plugin, plugins.get(0));
+    }
+
+    @Test
+    public void one_core_plugin_the_last_added() {
+        // Markwon#builder adds a CorePlugin, and one added again replaces it
+
+        final CorePlugin first = CorePlugin.create();
+        final CorePlugin last = CorePlugin.create();
+        final MarkwonPlugin other = mock(MarkwonPlugin.class);
+
+        final RegistryImpl impl = new RegistryImpl(Arrays.asList(first, other, last));
+
+        final List<MarkwonPlugin> plugins = impl.process();
+        assertEquals(2, plugins.size());
+        assertEquals(last, plugins.get(0));
+        assertEquals(other, plugins.get(1));
+    }
+
+    @Test
+    public void core_plugin_added_again_keeps_what_plugins_add_to_it() {
+        // a plugin that adds a text listener to the CorePlugin, as the linkify plugin does,
+        // has it called when the builder has a CorePlugin added again
+
+        final List<String> added = new ArrayList<>();
+
+        final Markwon markwon = Markwon.builder(RuntimeEnvironment.getApplication())
+                .usePlugin(CorePlugin.create())
+                .usePlugin(new AbstractMarkwonPlugin() {
+                    @Override
+                    public void configure(@NonNull Registry registry) {
+                        registry.require(CorePlugin.class, core -> core.addOnTextAddedListener(
+                                (visitor, text, start) -> added.add(text)));
+                    }
+                })
+                .build();
+
+        markwon.toMarkdown("some text");
+
+        assertEquals(Collections.singletonList("some text"), added);
     }
 
     @Test
