@@ -1,5 +1,7 @@
 package io.noties.markwon.app.samples.tasklist;
 
+import android.text.Selection;
+import android.text.Spannable;
 import android.text.Spanned;
 import android.text.TextPaint;
 import android.text.style.ClickableSpan;
@@ -87,6 +89,12 @@ public class TaskListMutateSample extends MarkwonTextViewSample {
       final TextView textView = (TextView) widget;
       // it must be spanned
       final Spanned spanned = (Spanned) textView.getText();
+
+      // LinkMovementMethod selects the clicked text, remove the selection so the
+      // item isn't left highlighted
+      if (spanned instanceof Spannable) {
+        Selection.removeSelection((Spannable) spanned);
+      }
 
       // actual text of the span (this can be used along with the  `span`)
       final CharSequence task = spanned.subSequence(
