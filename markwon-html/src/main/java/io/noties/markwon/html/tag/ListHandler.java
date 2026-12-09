@@ -1,11 +1,14 @@
 package io.noties.markwon.html.tag;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import org.commonmark.node.ListItem;
 
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import io.noties.markwon.MarkwonConfiguration;
 import io.noties.markwon.MarkwonVisitor;
@@ -41,7 +44,8 @@ public class ListHandler extends TagHandler {
         final RenderProps renderProps = visitor.renderProps();
         final SpanFactory spanFactory = configuration.spansFactory().get(ListItem.class);
 
-        int number = 1;
+        // @since $SNAPSHOT an ordered list starts at its `start` attribute
+        int number = ol ? start(block.attributes().get("start")) : 1;
         final int bulletLevel = currentBulletListLevel(block);
 
         for (HtmlTag.Block child : block.children()) {
@@ -73,6 +77,29 @@ public class ListHandler extends TagHandler {
     public Collection<String> supportedTags() {
         return Arrays.asList("ol", "ul");
     }
+
+    /**
+     * The number of an ordered list's first item, from its {@code start} attribute read as a
+     * browser reads an integer: whitespace, an optional minus sign and digits, whatever follows
+     * them ignored. 1 without one.
+     */
+    private static int start(@Nullable String start) {
+        if (start == null) {
+            return 1;
+        }
+        final Matcher matcher = START.matcher(start);
+        if (!matcher.lookingAt()) {
+            return 1;
+        }
+        try {
+            return Integer.parseInt(matcher.group(1));
+        } catch (NumberFormatException e) {
+            // more digits than an int holds
+            return 1;
+        }
+    }
+
+    private static final Pattern START = Pattern.compile("\\s*(-?\\d+)");
 
     private static int currentBulletListLevel(@NonNull HtmlTag.Block block) {
         int level = 0;
