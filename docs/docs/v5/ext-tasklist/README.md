@@ -126,6 +126,10 @@ final Markwon markwon = Markwon.builder(context)
                                         // toggle VISUAL state
                                         span.setDone(!span.isDone());
 
+                                        // LinkMovementMethod selects the clicked text,
+                                        // remove the selection so the item isn't left highlighted
+                                        Selection.removeSelection((Spannable) ((TextView) widget).getText());
+
                                         // do not forget to invalidate widget
                                         widget.invalidate();
 
