@@ -1,5 +1,9 @@
 package io.noties.markwon.ext.latex;
 
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
@@ -28,5 +32,19 @@ class JLatextAsyncDrawable extends AsyncDrawable {
 
     public boolean isBlock() {
         return isBlock;
+    }
+
+    // @since $SNAPSHOT a formula laid out once is the result of every drawable of the same
+    // formula, so it is drawn at the bounds of the drawable that draws it
+    @Override
+    public void draw(@NonNull Canvas canvas) {
+        final Drawable result = getResult();
+        if (result != null) {
+            final Rect bounds = getBounds();
+            if (!bounds.isEmpty() && !bounds.equals(result.getBounds())) {
+                result.setBounds(bounds);
+            }
+        }
+        super.draw(canvas);
     }
 }
