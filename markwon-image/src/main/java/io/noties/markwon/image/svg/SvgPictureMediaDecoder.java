@@ -40,6 +40,10 @@ public class SvgPictureMediaDecoder extends MediaDecoder {
             throw new IllegalStateException("Exception decoding SVG", e);
         }
 
+        // @since $SNAPSHOT an SVG without a width or a height takes them from its viewBox
+        // (else the picture has a default size, 512x512)
+        SvgDocumentSize.apply(svg);
+
         final Picture picture = svg.renderToPicture();
         return new FitBoundsPictureDrawable(picture);
     }

@@ -34,6 +34,12 @@ public class SvgPictureMediaDecoderTest {
     }
 
     @Test
+    public void view_box_only() {
+        assertScalesTo(40, 20, decode("<svg xmlns=\"http://www.w3.org/2000/svg\" "
+                + "viewBox=\"0 0 40 20\">" + RECT));
+    }
+
+    @Test
     public void width_and_view_box() {
         assertScalesTo(40, 20, decode("<svg xmlns=\"http://www.w3.org/2000/svg\" "
                 + "width=\"40\" viewBox=\"0 0 4 2\">" + RECT));
