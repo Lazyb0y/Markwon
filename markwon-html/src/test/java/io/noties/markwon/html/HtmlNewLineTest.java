@@ -28,13 +28,14 @@ public class HtmlNewLineTest {
 
     @Test
     public void block_then_paragraph_with_inline_html() {
-        assertEquals("block\nSome inline code",
+        // an HTML block is spaced from the Markdown block after it, as Markdown blocks are
+        assertEquals("block\n\nSome inline code",
                 markwon.toMarkdown("<div>block</div>\n\nSome <code>inline code</code>").toString());
     }
 
     @Test
     public void block_then_paragraph_starting_with_inline_html() {
-        assertEquals("block\ninline code",
+        assertEquals("block\n\ninline code",
                 markwon.toMarkdown("<div>block</div>\n\n<code>inline code</code>").toString());
     }
 
@@ -80,11 +81,12 @@ public class HtmlNewLineTest {
         assertEquals("First paragraph\nSecond paragraph",
                 markwon.toMarkdown("<p>First paragraph</p>\n<b>Second paragraph</b>").toString());
         assertEquals("a\ny", markwon.toMarkdown("<p>a</p> y").toString());
-        assertEquals("First\nSecond",
+        // an HTML block is spaced from the block after it, as Markdown blocks are
+        assertEquals("First\n\nSecond",
                 markwon.toMarkdown("<p>First</p>\n\n<p>Second</p>").toString());
-        assertEquals("First\nSecond",
+        assertEquals("First\n\nSecond",
                 markwon.toMarkdown("<p>First</p>\n\n<span>Second</span>").toString());
-        assertEquals("First\nmarkdown after",
+        assertEquals("First\n\nmarkdown after",
                 markwon.toMarkdown("<p>First</p>\n\nmarkdown after").toString());
     }
 
