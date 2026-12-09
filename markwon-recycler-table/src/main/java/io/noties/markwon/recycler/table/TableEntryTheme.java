@@ -65,4 +65,13 @@ public class TableEntryTheme extends TableTheme {
     public int tableHeaderRowBackgroundColor() {
         return tableHeaderRowBackgroundColor;
     }
+
+    /**
+     * @return the color of the header's text, 0 to keep the color of the text
+     * @since $SNAPSHOT;
+     */
+    @ColorInt
+    public int tableHeaderTextColor() {
+        return tableHeaderTextColor;
+    }
 }

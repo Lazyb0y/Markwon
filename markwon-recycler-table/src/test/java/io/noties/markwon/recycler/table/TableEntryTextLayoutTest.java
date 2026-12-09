@@ -2,6 +2,7 @@ package io.noties.markwon.recycler.table;
 
 import android.content.Context;
 import android.content.ContextWrapper;
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -28,7 +29,8 @@ import static org.junit.Assert.assertTrue;
 
 // A cell's layout given with the id of its TextView, which isn't the layout's root: the cell is
 // the whole layout, with its text in that TextView. Before, the TextView was added to the row
-// without the rest of its layout, and adding it failed as it already had a parent.
+// without the rest of its layout, and adding it failed as it already had a parent. The header's
+// cells get the color of the header's text when the theme has one.
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest = Config.NONE)
 public class TableEntryTextLayoutTest {
@@ -67,6 +69,35 @@ public class TableEntryTextLayoutTest {
                 final TextView textView = cell.findViewById(TEXT_ID);
                 assertEquals(cells[y][x], textView.getText().toString());
             }
+        }
+    }
+
+    @Test
+    public void header_text_color() {
+        // the theme's color of the header's text is given to the header's cells only
+        final Inflater inflater = new Inflater(RuntimeEnvironment.getApplication());
+        final Context context = inflater.getContext();
+
+        final Markwon markwon = Markwon.builder(context)
+                .usePlugin(TableEntryPlugin.create(builder -> builder.tableHeaderTextColor(Color.RED)))
+                .build();
+        final Node document = markwon.parse("| a | b |\n|---|---|\n| c | d |");
+        final TableBlock table = (TableBlock) document.getFirstChild();
+
+        final TableEntry entry = TableEntry.create(builder -> builder
+                .tableLayoutIsRoot(TABLE_LAYOUT)
+                .textLayout(TEXT_LAYOUT, TEXT_ID));
+        final TableEntry.Holder holder = entry.createHolder(inflater, new FrameLayout(context));
+        // the color a cell's TextView has from its layout
+        final int textColor = new TextView(context).getCurrentTextColor();
+        entry.bindHolder(markwon, holder, table);
+
+        final TableLayout layout = holder.tableLayout;
+        for (int x = 0; x < 2; x++) {
+            final TextView header = ((TableRow) layout.getChildAt(0)).getChildAt(x).findViewById(TEXT_ID);
+            assertEquals(Color.RED, header.getCurrentTextColor());
+            final TextView body = ((TableRow) layout.getChildAt(1)).getChildAt(x).findViewById(TEXT_ID);
+            assertEquals(textColor, body.getCurrentTextColor());
         }
     }
 
