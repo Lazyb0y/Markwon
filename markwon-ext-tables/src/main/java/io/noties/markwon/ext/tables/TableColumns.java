@@ -1,5 +1,7 @@
 package io.noties.markwon.ext.tables;
 
+import android.graphics.Paint;
+import android.graphics.Typeface;
 import android.text.Layout;
 import android.text.TextDirectionHeuristic;
 import android.text.TextPaint;
@@ -12,11 +14,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * What the rows of one table share: the table's direction, and its column widths when columns are
- * sized to their content ({@link TableTheme#tableColumnsSizedToContent()}). As in the automatic
- * table layout of HTML, a column needs at least the width of its longest word, and would like its
- * whole text on one line; the table's width is split between the columns from these two
- * measurements.
+ * What the rows of one table share: the table's direction, its preferred width, and its column
+ * widths when columns are sized to their content ({@link TableTheme#tableColumnsSizedToContent()}).
+ * As in the automatic table layout of HTML, a column needs at least the width of its longest word,
+ * and would like its whole text on one line; the table's width is split between the columns from
+ * these two measurements.
  */
 final class TableColumns {
 
@@ -28,6 +30,13 @@ final class TableColumns {
     private int cachedTableWidth = -1;
     private int[] cachedWidths;
     private int version;
+
+    // the preferred width, and what it was measured with
+    private int preferredWidth = -1;
+    private float preferredTextSize;
+    private Typeface preferredTypeface;
+    private int preferredCellPadding;
+    private boolean preferredSizedToContent;
 
     // the direction for rtlHeuristic
     private TextDirectionHeuristic rtlHeuristic;
@@ -45,6 +54,7 @@ final class TableColumns {
     void invalidate() {
         cachedTableWidth = -1;
         cachedWidths = null;
+        preferredWidth = -1;
         version += 1;
     }
 
@@ -81,6 +91,63 @@ final class TableColumns {
             cachedTableWidth = tableWidth;
         }
         return cachedWidths;
+    }
+
+    /**
+     * @return the width at which no cell wraps its text, including the cell padding: the widest
+     * cell of each column added up when columns are sized to their content, else the widest cell
+     * for each of the equal columns. A table that isn't given a width, in a TextView whose width
+     * wraps its content, asks for this one.
+     */
+    int preferredWidth(@NonNull Paint paint, int cellPadding, boolean sizedToContent) {
+        if (preferredWidth < 0
+                || preferredTextSize != paint.getTextSize()
+                || preferredTypeface != paint.getTypeface()
+                || preferredCellPadding != cellPadding
+                || preferredSizedToContent != sizedToContent) {
+            preferredWidth = measurePreferredWidth(paint, cellPadding, sizedToContent);
+            preferredTextSize = paint.getTextSize();
+            preferredTypeface = paint.getTypeface();
+            preferredCellPadding = cellPadding;
+            preferredSizedToContent = sizedToContent;
+        }
+        return preferredWidth;
+    }
+
+    private int measurePreferredWidth(@NonNull Paint paint, int cellPadding, boolean sizedToContent) {
+
+        int columns = 0;
+        for (List<TableRowSpan.Cell> cells : rows) {
+            columns = Math.max(columns, cells.size());
+        }
+
+        final int[] max = new int[columns];
+
+        for (int row = 0, size = rows.size(); row < size; row++) {
+            measurePaint.set(paint);
+            measurePaint.setFakeBoldText(headers.get(row));
+            final List<TableRowSpan.Cell> cells = rows.get(row);
+            for (int column = 0; column < cells.size(); column++) {
+                final CharSequence text = cells.get(column).text();
+                max[column] = Math.max(max[column], (int) Math.ceil(Layout.getDesiredWidth(text, measurePaint)));
+            }
+        }
+
+        final int padding = cellPadding * 2;
+
+        if (sizedToContent) {
+            int width = 0;
+            for (int column = 0; column < columns; column++) {
+                width += max[column] + padding;
+            }
+            return width;
+        }
+
+        int widest = 0;
+        for (int column = 0; column < columns; column++) {
+            widest = Math.max(widest, max[column]);
+        }
+        return (widest + padding) * columns;
     }
 
     @NonNull
