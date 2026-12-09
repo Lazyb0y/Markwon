@@ -67,6 +67,10 @@ public class TableTheme {
     // by default true
     protected final boolean tableVerticalBorders;
 
+    // @since $SNAPSHOT;
+    // by default 0: the header has the color of the text
+    protected final int tableHeaderTextColor;
+
     protected TableTheme(@NonNull Builder builder) {
         this.tableCellPadding = builder.tableCellPadding;
         this.tableBorderColor = builder.tableBorderColor;
@@ -77,6 +81,7 @@ public class TableTheme {
         this.tableColumnsSizedToContent = builder.tableColumnsSizedToContent;
         this.tableHeaderBorderWidth = builder.tableHeaderBorderWidth;
         this.tableVerticalBorders = builder.tableVerticalBorders;
+        this.tableHeaderTextColor = builder.tableHeaderTextColor;
     }
 
     /**
@@ -93,7 +98,8 @@ public class TableTheme {
                 .tableHeaderRowBackgroundColor(tableHeaderRowBackgroundColor)
                 .tableColumnsSizedToContent(tableColumnsSizedToContent)
                 .tableHeaderBorderWidth(tableHeaderBorderWidth)
-                .tableVerticalBorders(tableVerticalBorders);
+                .tableVerticalBorders(tableVerticalBorders)
+                .tableHeaderTextColor(tableHeaderTextColor);
     }
 
     /**
@@ -186,6 +192,18 @@ public class TableTheme {
         paint.setStyle(Paint.Style.FILL);
     }
 
+    /**
+     * Applies the style of the header's text to the paint of its cells: its color, when the
+     * theme has one.
+     *
+     * @since $SNAPSHOT;
+     */
+    public void applyTableHeaderTextStyle(@NonNull Paint paint) {
+        if (tableHeaderTextColor != 0) {
+            paint.setColor(tableHeaderTextColor);
+        }
+    }
+
     public static class Builder {
 
         private int tableCellPadding;
@@ -197,6 +215,7 @@ public class TableTheme {
         private boolean tableColumnsSizedToContent; // @since $SNAPSHOT;
         private int tableHeaderBorderWidth = -1; // @since $SNAPSHOT;
         private boolean tableVerticalBorders = true; // @since $SNAPSHOT;
+        private int tableHeaderTextColor; // @since $SNAPSHOT;
 
         @NonNull
         public Builder tableCellPadding(@Px int tableCellPadding) {
@@ -261,6 +280,18 @@ public class TableTheme {
         @NonNull
         public Builder tableVerticalBorders(boolean tableVerticalBorders) {
             this.tableVerticalBorders = tableVerticalBorders;
+            return this;
+        }
+
+        /**
+         * The color of the header's text. 0, the default, keeps the color of the text.
+         *
+         * @see TableTheme#applyTableHeaderTextStyle(Paint)
+         * @since $SNAPSHOT;
+         */
+        @NonNull
+        public Builder tableHeaderTextColor(@ColorInt int tableHeaderTextColor) {
+            this.tableHeaderTextColor = tableHeaderTextColor;
             return this;
         }
 

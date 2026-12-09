@@ -123,6 +123,12 @@ Background of header table row
 
 <ThemeProperty name="tableHeaderRowBackgroundColor" type="@ColorInt int" defaults="0" />
 
+### Header text color <Badge text="5.0.0" />
+
+Color of the text of the header row. The header keeps the color of the text when it is 0
+
+<ThemeProperty name="tableHeaderTextColor" type="@ColorInt int" defaults="0" />
+
 ### Columns sized to content <Badge text="5.0.0" />
 
 Gives the columns widths that fit their content, as browsers lay out tables, instead of equal
