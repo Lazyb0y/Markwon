@@ -123,6 +123,11 @@ public class MarkwonHtmlParserImpl extends MarkwonHtmlParser {
     // where that block ended in the output
     private int previousBlockEnd;
 
+    // @since $SNAPSHOT the fragment being processed, and the one that opened the current
+    // paragraph (there is one at most, as a paragraph cannot contain another)
+    private int fragment;
+    private int paragraphFragment;
+
     MarkwonHtmlParserImpl(
             @NonNull HtmlEmptyTagReplacement replacement,
             @NonNull TrimmingAppender trimmingAppender) {
@@ -134,6 +139,8 @@ public class MarkwonHtmlParserImpl extends MarkwonHtmlParser {
     public <T extends Appendable & CharSequence> void processFragment(
             @NonNull T output,
             @NonNull String htmlFragment) {
+
+        fragment += 1;
 
         // we might want to reuse tokeniser (at least when the same output is involved)
         // as CharacterReader does a bit of initialization (cache etc) as it's
@@ -360,6 +367,9 @@ public class MarkwonHtmlParserImpl extends MarkwonHtmlParser {
         // if not void start filling-in children
         if (!isVoid) {
             this.currentBlock = block;
+            if (TAG_PARAGRAPH.equals(name)) {
+                paragraphFragment = fragment;
+            }
         }
     }
 
@@ -389,7 +399,13 @@ public class MarkwonHtmlParserImpl extends MarkwonHtmlParser {
                 previousBlockEnd = output.length();
             }
 
-            if (TAG_PARAGRAPH.equals(name)) {
+            // @since $SNAPSHOT a paragraph opened in an earlier fragment is inline HTML in
+            // Markdown text: the Markdown text after it must start a new line, and only this
+            // parser can put one there. A paragraph that opens and closes in one fragment is
+            // part of an HTML block. What follows it is more HTML, which starts a new line as
+            // after any block, a new Markdown block, or the end of the text, where a new line
+            // would be an empty line at the bottom
+            if (TAG_PARAGRAPH.equals(name) && paragraphFragment != fragment) {
                 AppendableUtils.appendQuietly(output, '\n');
             }
 
