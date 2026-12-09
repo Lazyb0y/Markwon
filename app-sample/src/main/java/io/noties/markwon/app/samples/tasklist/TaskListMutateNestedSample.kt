@@ -1,7 +1,10 @@
 package io.noties.markwon.app.samples.tasklist
 
+import android.text.Selection
+import android.text.Spannable
 import android.text.style.ClickableSpan
 import android.view.View
+import android.widget.TextView
 import io.noties.debug.Debug
 import io.noties.markwon.AbstractMarkwonPlugin
 import io.noties.markwon.Markwon
@@ -150,6 +153,9 @@ class TaskListMutateNestedSample : MarkwonTextViewSample() {
   ) : ClickableSpan() {
     override fun onClick(widget: View) {
       span.isDone = !span.isDone
+      // LinkMovementMethod selects the clicked text, remove the selection so the
+      // item isn't left highlighted
+      ((widget as? TextView)?.text as? Spannable)?.let { Selection.removeSelection(it) }
       widget.invalidate()
       Debug.i("task-list click, isDone: ${span.isDone}, content: '$content'")
     }
