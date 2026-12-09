@@ -29,7 +29,7 @@ public class TableLinkifySample extends MarkwonTextViewSample {
       "|   测试  |   测试   |   123445   |\n" +
       "|   测试  |   测试   |   (650) 555-1212   |\n" +
       "|   测试  |   测试   |   mail@ma.il   |\n" +
-      "|   测试  |   测试   |   some text that goes here is very very very very important [link](https://noties.io/Markwon)   |\n" +
+      "|   测试  |   测试   |   some text that goes here is very very very very important [link](https://lazyb0y.github.io/Markwon)   |\n" +
       "\n" +
       "测试\n" +
       "\n" +

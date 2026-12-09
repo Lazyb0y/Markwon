@@ -23,10 +23,10 @@ sealed class Deeplink {
                         else -> null
                     }
                 }
-                // https deeplink, `https://noties.io/Markwon/sample`
+                // https deeplink, `https://lazyb0y.github.io/Markwon/sample`
                 "https" -> {
-                    // https://noties.io/Markwon/app/sample/ID
-                    // https://noties.io/Markwon/app/search?a=core
+                    // https://lazyb0y.github.io/Markwon/app/sample/ID
+                    // https://lazyb0y.github.io/Markwon/app/search?a=core
                     val segments = data.pathSegments
                     if (segments.size >= 3
                             && "Markwon" == segments[0]
