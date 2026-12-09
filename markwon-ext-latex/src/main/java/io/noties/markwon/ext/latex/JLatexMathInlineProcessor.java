@@ -13,7 +13,9 @@ import io.noties.markwon.inlineparser.InlineProcessor;
  */
 class JLatexMathInlineProcessor extends InlineProcessor {
 
-    private static final Pattern RE = Pattern.compile("(\\${2})([\\s\\S]+?)\\1");
+    // @since $SNAPSHOT anchored: the formula starts where the parser is, so a dollar sign that
+    // opens no formula is text, and so is the text after it
+    private static final Pattern RE = Pattern.compile("^(\\${2})([\\s\\S]+?)\\1");
 
     @Override
     public char specialCharacter() {
