@@ -117,6 +117,12 @@ JLatexMathPlugin.create(textView.getTextSize(), new JLatexMathPlugin.BuilderConf
 });
 ```
 
+## Minified apps
+
+The LaTeX library finds its commands and environments by name, by reflection. Starting with
+<Badge text="5.0.0" /> this module brings the rules that keep them in a minified app, so formulas
+that use them, as matrices, render without rules of your own.
+
 :::tip
 Sometimes it is enough to use rendered to an image LaTeX formula and 
 inline it directly in your markdown document. For this markdown references can be useful. For example:
