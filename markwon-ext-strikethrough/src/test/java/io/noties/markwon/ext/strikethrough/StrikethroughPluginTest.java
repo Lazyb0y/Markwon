@@ -43,6 +43,8 @@ import static io.noties.markwon.test.TestSpan.text;
 @Config(manifest = Config.NONE)
 public class StrikethroughPluginTest {
 
+    private static final String RANGES = "It takes 5~10 minutes, or 20~30 with traffic.";
+
     @Test
     public void plugin_parser_extension_registered() {
         // configure parser is called with proper parser extension
@@ -101,9 +103,72 @@ public class StrikethroughPluginTest {
 
         final String input = "Hello ~~strike~~ and ~~through~~";
 
-        final Markwon markwon = Markwon.builder(RuntimeEnvironment.application)
+        final Markwon markwon = markwon(StrikethroughPlugin.create());
+
+        final TestSpan.Document document = document(
+                text("Hello "),
+                span("strikethrough", text("strike")),
+                text(" and "),
+                span("strikethrough", text("through"))
+        );
+
+        TestSpanMatcher.matches(markwon.toMarkdown(input), document);
+    }
+
+    @Test
+    public void single_tildes() {
+        TestSpanMatcher.matches(
+                markwon(StrikethroughPlugin.create()).toMarkdown("Hello ~strike~"),
+                document(
+                        text("Hello "),
+                        span("strikethrough", text("strike"))
+                ));
+    }
+
+    @Test
+    public void single_tildes_in_ranges() {
+        // a tilde between two words can open and close
+        TestSpanMatcher.matches(
+                markwon(StrikethroughPlugin.create()).toMarkdown(RANGES),
+                document(
+                        text("It takes 5"),
+                        span("strikethrough", text("10 minutes, or 20")),
+                        text("30 with traffic.")
+                ));
+    }
+
+    @Test
+    public void require_two_tildes_skips_single_tildes() {
+        TestSpanMatcher.matches(
+                markwon(StrikethroughPlugin.create(true)).toMarkdown(RANGES),
+                document(text(RANGES)));
+    }
+
+    @Test
+    public void require_two_tildes_keeps_two_tildes() {
+        TestSpanMatcher.matches(
+                markwon(StrikethroughPlugin.create(true)).toMarkdown("Hello ~~strike~~"),
+                document(
+                        text("Hello "),
+                        span("strikethrough", text("strike"))
+                ));
+    }
+
+    @Test
+    public void require_two_tildes_false_takes_single_tildes() {
+        TestSpanMatcher.matches(
+                markwon(StrikethroughPlugin.create(false)).toMarkdown("Hello ~strike~"),
+                document(
+                        text("Hello "),
+                        span("strikethrough", text("strike"))
+                ));
+    }
+
+    @NonNull
+    private static Markwon markwon(@NonNull StrikethroughPlugin plugin) {
+        return Markwon.builder(RuntimeEnvironment.application)
                 .usePlugin(CorePlugin.create())
-                .usePlugin(StrikethroughPlugin.create())
+                .usePlugin(plugin)
                 .usePlugin(new AbstractMarkwonPlugin() {
                     @Override
                     public void configureSpansFactory(@NonNull MarkwonSpansFactory.Builder builder) {
@@ -116,14 +181,5 @@ public class StrikethroughPluginTest {
                     }
                 })
                 .build();
-
-        final TestSpan.Document document = document(
-                text("Hello "),
-                span("strikethrough", text("strike")),
-                text(" and "),
-                span("strikethrough", text("through"))
-        );
-
-        TestSpanMatcher.matches(markwon.toMarkdown(input), document);
     }
 }

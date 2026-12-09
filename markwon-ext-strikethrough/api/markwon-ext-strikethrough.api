@@ -4,5 +4,6 @@ public class io/noties/markwon/ext/strikethrough/StrikethroughPlugin : io/noties
 	public fun configureSpansFactory (Lio/noties/markwon/MarkwonSpansFactory$Builder;)V
 	public fun configureVisitor (Lio/noties/markwon/MarkwonVisitor$Builder;)V
 	public static fun create ()Lio/noties/markwon/ext/strikethrough/StrikethroughPlugin;
+	public static fun create (Z)Lio/noties/markwon/ext/strikethrough/StrikethroughPlugin;
 }
 

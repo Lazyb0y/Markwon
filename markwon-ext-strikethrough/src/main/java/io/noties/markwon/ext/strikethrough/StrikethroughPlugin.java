@@ -23,18 +23,47 @@ import io.noties.markwon.SpanFactory;
  * visitor
  *
  * @see #create()
+ * @see #create(boolean)
  * @since 3.0.0
  */
 public class StrikethroughPlugin extends AbstractMarkwonPlugin {
 
+    /**
+     * Text between one ({@code ~text~}) or two ({@code ~~text~~}) tildes on each side is
+     * struck through.
+     */
     @NonNull
     public static StrikethroughPlugin create() {
         return new StrikethroughPlugin();
     }
 
+    /**
+     * @param requireTwoTildes {@code true} to strike through only text between two tildes on each
+     *                         side ({@code ~~text~~}), as 4.x did; {@code false} to take one
+     *                         ({@code ~text~}) too, as {@link #create()} does
+     * @since $SNAPSHOT
+     */
+    @NonNull
+    public static StrikethroughPlugin create(boolean requireTwoTildes) {
+        return new StrikethroughPlugin(requireTwoTildes);
+    }
+
+    private final boolean requireTwoTildes;
+
+    public StrikethroughPlugin() {
+        this(false);
+    }
+
+    // @since $SNAPSHOT
+    StrikethroughPlugin(boolean requireTwoTildes) {
+        this.requireTwoTildes = requireTwoTildes;
+    }
+
     @Override
     public void configureParser(@NonNull Parser.Builder builder) {
-        builder.extensions(Collections.singleton(StrikethroughExtension.create()));
+        builder.extensions(Collections.singleton(StrikethroughExtension.builder()
+                .requireTwoTildes(requireTwoTildes)
+                .build()));
     }
 
     @Override
