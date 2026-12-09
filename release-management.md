@@ -25,7 +25,8 @@ a snapshot.
 ```
 
 `publish` uploads to the repository at `MARKWON_MAVEN_URL`, with `MARKWON_MAVEN_USERNAME` and
-`MARKWON_MAVEN_PASSWORD`; without `MARKWON_MAVEN_URL` it publishes nowhere. With
+`MARKWON_MAVEN_PASSWORD`; without `MARKWON_MAVEN_URL` it publishes nowhere. Gradle refuses a
+plain `http://` repository unless `MARKWON_MAVEN_ALLOW_INSECURE_PROTOCOL` is `true`. With
 `MARKWON_SIGNING_KEY` (an ASCII-armored PGP private key) and `MARKWON_SIGNING_PASSWORD`, the
 publications are signed, as Maven Central requires. Set these as Gradle properties in
 `~/.gradle/gradle.properties` or as `ORG_GRADLE_PROJECT_<name>` environment variables, never in
