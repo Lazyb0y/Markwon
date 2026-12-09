@@ -106,9 +106,9 @@ export default defineConfig({
           },
         ],
       },
-      { text: 'Changelog', link: 'https://github.com/noties/Markwon/blob/master/CHANGELOG.md' },
+      { text: 'Changelog', link: 'https://github.com/Lazyb0y/Markwon/blob/main/CHANGELOG.md' },
     ],
-    socialLinks: [{ icon: 'github', link: 'https://github.com/noties/Markwon' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/Lazyb0y/Markwon' }],
     search: { provider: 'local' },
     outline: [2, 3],
     sidebar: {
