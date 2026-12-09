@@ -47,7 +47,7 @@ class VersionItem : Item<VersionItem.Holder>(42L) {
 
     private val text: Spanned by lazy(LazyThreadSafetyMode.NONE) {
         val md = """
-            <a href="${BuildConfig.GIT_REPOSITORY}/blob/master/CHANGELOG.md">
+            <a href="${BuildConfig.GIT_REPOSITORY}/blob/main/CHANGELOG.md">
             
             
             ![stable](https://img.shields.io/maven-central/v/io.noties.markwon/core.svg?label=stable)
