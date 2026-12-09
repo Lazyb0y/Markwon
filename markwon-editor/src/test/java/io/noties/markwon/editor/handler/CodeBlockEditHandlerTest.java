@@ -42,6 +42,19 @@ public class CodeBlockEditHandlerTest {
     }
 
     @Test
+    public void heading_right_before() {
+        // no blank line between them: the block's span starts in text only the render has
+        assertSpans(process(CodeBlockEditHandler.create(), "## Heading\n```\ncode\n```"),
+                CodeBlockSpan.class, 11, 23);
+    }
+
+    @Test
+    public void text_right_before() {
+        assertSpans(process(CodeBlockEditHandler.create(), "text\n```\ncode\n```"),
+                CodeBlockSpan.class, 5, 17);
+    }
+
+    @Test
     public void text_before() {
         assertSpans(process(CodeBlockEditHandler.create(), "text\n\n```\na\n```"),
                 CodeBlockSpan.class, 6, 15);
