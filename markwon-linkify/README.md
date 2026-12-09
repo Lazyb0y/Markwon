@@ -1,3 +1,3 @@
 # Linkify
 
-https://noties.io/Markwon/docs/v4/linkify/
+https://lazyb0y.github.io/Markwon/docs/v5/linkify/

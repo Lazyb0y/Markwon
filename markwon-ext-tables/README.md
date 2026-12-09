@@ -1,3 +1,3 @@
 # Tables Extension
 
-https://noties.io/Markwon/docs/v4/ext-tables/
+https://lazyb0y.github.io/Markwon/docs/v5/ext-tables/

@@ -1,3 +1,3 @@
 # Markwon Core
 
-https://noties.io/Markwon/docs/v4/core/getting-started.html
+https://lazyb0y.github.io/Markwon/docs/v5/core/getting-started.html
