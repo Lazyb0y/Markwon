@@ -256,6 +256,10 @@ public class AsyncDrawable extends Drawable {
             result.setCallback(null);
             this.result = null;
 
+            // @since $SNAPSHOT; a result set before the canvas width was known waits for it, and
+            // the next draw would resolve bounds for a result that is gone
+            waitingForDimensions = false;
+
             // clear bounds
             setBounds(0, 0, 0, 0);
         }

@@ -201,6 +201,34 @@ public class AsyncDrawableTest {
         assertTrue(drawable.getBounds().isEmpty());
     }
 
+    @Test
+    public void result_cleared_while_waiting_for_dimensions() {
+        // a result set before the drawable is drawn waits for the canvas width. An image loader
+        // can clear it meanwhile (Glide does, when a RecyclerView reuses the view): the next
+        // draw must not try to resolve bounds for it
+
+        final AsyncDrawable drawable = new AsyncDrawable(
+                "",
+                mock(AsyncDrawableLoader.class),
+                imageSizeResolver,
+                null
+        );
+
+        drawable.setResult(new AbstractDrawable());
+        drawable.clearResult();
+        assertFalse(drawable.hasResult());
+
+        drawable.initWithKnownDimensions(100, 1);
+        assertFalse(drawable.hasResult());
+        assertTrue(drawable.getBounds().isEmpty());
+
+        // a new result gets its bounds right away, the width is known
+        final Drawable result = new AbstractDrawable();
+        result.setBounds(0, 0, 10, 20);
+        drawable.setResult(result);
+        assertEquals(new Rect(0, 0, 10, 20), drawable.getBounds());
+    }
+
     private static class AbstractDrawable extends Drawable {
 
         @Override
