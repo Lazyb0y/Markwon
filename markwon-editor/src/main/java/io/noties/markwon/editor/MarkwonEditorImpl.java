@@ -62,6 +62,10 @@ class MarkwonEditorImpl extends MarkwonEditor {
             int inputLength = 0;
             int markdownLength = 0;
 
+            // @since $SNAPSHOT where the input text the diff deleted last starts, when the diff
+            //  inserted nothing since: rendered text inserted right after it takes its place
+            int deletedStart = -1;
+
             for (Diff diff : diffs) {
 
                 switch (diff.operation) {
@@ -70,6 +74,7 @@ class MarkwonEditorImpl extends MarkwonEditor {
 
                         final int start = inputLength;
                         inputLength += diff.text.length();
+                        deletedStart = start;
 
                         editable.setSpan(
                                 persistedSpans.get(punctuationSpanType),
@@ -107,8 +112,31 @@ class MarkwonEditorImpl extends MarkwonEditor {
                         break;
 
                     case INSERT:
-                        // no special handling here, but still we must advance the markdownLength
+                        final int insertedStart = markdownLength;
                         markdownLength += diff.text.length();
+
+                        // @since $SNAPSHOT a span that starts in text only the render has, as a
+                        //  code block's padding line where the input has its fence, starts in the
+                        //  input where the text the render has instead was deleted, or where the
+                        //  text is inserted. Before, such a span was never handled
+                        if (hasAdditionalSpans) {
+                            final int insertedInputStart = deletedStart >= 0 ? deletedStart : inputLength;
+                            final Object[] spans = renderedMarkdown.getSpans(insertedStart, markdownLength, Object.class);
+                            for (Object span : spans) {
+                                final int spanStart = renderedMarkdown.getSpanStart(span);
+                                if (spanStart >= insertedStart && spanStart < markdownLength) {
+                                    spansHandler.handle(
+                                            persistedSpans,
+                                            editable,
+                                            input,
+                                            span,
+                                            insertedInputStart,
+                                            renderedMarkdown.getSpanEnd(span) - spanStart);
+                                    renderedMarkdown.removeSpan(span);
+                                }
+                            }
+                        }
+                        deletedStart = -1;
                         break;
 
                     case EQUAL:
@@ -117,6 +145,7 @@ class MarkwonEditorImpl extends MarkwonEditor {
                         final int markdownStart = markdownLength;
                         inputLength += length;
                         markdownLength += length;
+                        deletedStart = -1;
 
                         // it is possible that there are spans for the text that is the same
                         //  for example, if some links were _autolinked_ (text is the same,
