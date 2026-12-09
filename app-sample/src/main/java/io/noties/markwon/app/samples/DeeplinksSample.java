@@ -18,7 +18,7 @@ public class DeeplinksSample extends MarkwonTextViewSample {
   public void render() {
     final String md = "" +
       "# Deeplinks\n\n" +
-      "The [link](https://noties.io/Markwon/app/sample/20200826122247) to self";
+      "The [link](https://lazyb0y.github.io/Markwon/app/sample/20200826122247) to self";
 
     // nothing special is required
     final Markwon markwon = Markwon.builder(context)
