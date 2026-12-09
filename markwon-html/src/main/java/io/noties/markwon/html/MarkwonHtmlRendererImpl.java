@@ -38,8 +38,13 @@ class MarkwonHtmlRendererImpl extends MarkwonHtmlRenderer {
             public void apply(@NonNull List<HtmlTag.Inline> tags) {
 
                 TagHandler handler;
+                HtmlTag.Inline inline;
 
-                for (HtmlTag.Inline inline : tags) {
+                // last opened first: an inner tag's spans are set before the outer
+                // tag's, as for nested Markdown, so the inner tag's style wins
+                for (int i = tags.size() - 1; i >= 0; i--) {
+
+                    inline = tags.get(i);
 
                     // if tag is not closed -> do not render
                     if (!inline.isClosed()) {
