@@ -8,6 +8,11 @@ import android.text.Spanned;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import org.commonmark.node.AbstractVisitor;
+import org.commonmark.node.HardLineBreak;
+import org.commonmark.node.Node;
+import org.commonmark.node.SoftLineBreak;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -42,7 +47,7 @@ class MarkwonEditorImpl extends MarkwonEditor {
         // NB, we cast to Spannable here without prior checks
         //  if by some occasion Markwon stops returning here a Spannable our tests will catch that
         //  (we need Spannable in order to remove processed spans, so they do not appear multiple times)
-        final Spannable renderedMarkdown = (Spannable) markwon.toMarkdown(input);
+        final Spannable renderedMarkdown = (Spannable) render(input);
 
         final String markdown = renderedMarkdown.toString();
 
@@ -149,6 +154,41 @@ class MarkwonEditorImpl extends MarkwonEditor {
         } finally {
             persistedSpans.removeUnused();
         }
+    }
+
+    /**
+     * Renders the input with its soft breaks as the new lines they are in the input. A Markwon
+     * renders a soft break as a space, and the diff then took the delimiters around a line's end
+     * with it, as in {@code **b**\n**c**} rendered as {@code b c}: a span that started after them
+     * was given the wrong start in the input, and its style was lost.
+     *
+     * @since $SNAPSHOT
+     */
+    @NonNull
+    private Spanned render(@NonNull String input) {
+
+        final Node document = markwon.parse(input);
+
+        final List<SoftLineBreak> softLineBreaks = new ArrayList<>();
+        document.accept(new AbstractVisitor() {
+            @Override
+            public void visit(SoftLineBreak softLineBreak) {
+                softLineBreaks.add(softLineBreak);
+            }
+        });
+        for (SoftLineBreak softLineBreak : softLineBreaks) {
+            softLineBreak.insertBefore(new HardLineBreak());
+            softLineBreak.unlink();
+        }
+
+        final Spanned rendered = markwon.render(document);
+
+        // as Markwon#toMarkdown does, which can give the input back when nothing is rendered
+        if (rendered.length() == 0 && input.length() > 0) {
+            return markwon.toMarkdown(input);
+        }
+
+        return rendered;
     }
 
     @Override
