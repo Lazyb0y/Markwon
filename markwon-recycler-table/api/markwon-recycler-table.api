@@ -43,6 +43,7 @@ public class io/noties/markwon/recycler/table/TableEntryTheme : io/noties/markwo
 	public fun tableCellPadding ()I
 	public fun tableEvenRowBackgroundColor ()I
 	public fun tableHeaderRowBackgroundColor ()I
+	public fun tableHeaderTextColor ()I
 	public fun tableOddRowBackgroundColor (Landroid/graphics/Paint;)I
 }
 

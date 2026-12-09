@@ -209,6 +209,13 @@ public class TableEntry extends MarkwonAdapter.Entry<TableBlock, TableEntry.Hold
                 final TextView textView = ensureTextView(layout, y, x);
                 textView.setGravity(textGravity(column.alignment(), cellTextCenterVertical));
                 textView.getPaint().setFakeBoldText(row.header());
+                // @since $SNAPSHOT the header's text can have its own color
+                if (row.header()) {
+                    final int color = theme.tableHeaderTextColor();
+                    if (color != 0) {
+                        textView.setTextColor(color);
+                    }
+                }
 
                 // apply padding only if not specified in theme (otherwise just use the value from layout)
                 if (cellPadding > 0) {
