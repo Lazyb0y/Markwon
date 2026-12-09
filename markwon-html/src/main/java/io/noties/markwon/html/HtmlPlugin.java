@@ -175,6 +175,14 @@ public class HtmlPlugin extends AbstractMarkwonPlugin {
     private void visitHtml(@NonNull MarkwonVisitor visitor, @Nullable String html) {
         if (html != null) {
             htmlParser.processFragment(visitor.builder(), html);
+
+            // @since $SNAPSHOT inline tags are rendered as soon as they are closed, while their
+            // text is where the parser put it: a table takes the text of each cell out of the
+            // document when the cell has been visited
+            final MarkwonHtmlRenderer htmlRenderer = this.htmlRenderer;
+            if (htmlRenderer != null) {
+                htmlRenderer.renderClosedInlineTags(visitor, htmlParser);
+            }
         }
     }
 }

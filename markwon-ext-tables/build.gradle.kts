@@ -11,6 +11,8 @@ dependencies {
 
     api(libs.commonmarkExtGfmTables)
 
+    testImplementation(project(":markwon-html"))
+
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
 }
