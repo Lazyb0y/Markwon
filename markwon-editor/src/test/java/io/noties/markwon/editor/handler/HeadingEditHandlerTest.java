@@ -77,4 +77,21 @@ public class HeadingEditHandlerTest {
         assertSpans(process(HeadingEditHandler.create(), "# One\n\ntext\n\n## Two"),
                 HeadingSpan.class, 0, 5, 13, 19);
     }
+
+    // an empty heading's span is placed at the end of the text, after the blank lines
+    @Test
+    public void empty_heading_before_blank_lines() {
+        assertSpans(process(HeadingEditHandler.create(), EMPTY_HEADING + "## \n\n\n"),
+                HeadingSpan.class, 0, 13, 66, 77, 78, 85);
+    }
+
+    @Test
+    public void typing_in_an_empty_heading() {
+        assertSpans(process(HeadingEditHandler.create(), EMPTY_HEADING + "## t\n\n\n"),
+                HeadingSpan.class, 0, 13, 66, 77, 78, 85, 86, 90);
+    }
+
+    private static final String EMPTY_HEADING = "Repro\n=======\n\n"
+            + "https://test.test/likfkfjfjfjfkfkfkfkfknfnnfkfnnf\n\n"
+            + "# Test Test\n## Test\n";
 }

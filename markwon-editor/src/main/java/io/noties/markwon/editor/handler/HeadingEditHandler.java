@@ -99,7 +99,9 @@ public class HeadingEditHandler implements EditHandler<HeadingSpan> {
         final int start;
         final int end;
 
-        final int hash = atxStart(input, from);
+        // from the start of the line: when the heading's text is found elsewhere too, the span
+        // can start after the `#`s
+        final int hash = atxStart(input, Runs.lineStart(input, from));
         if (hash >= 0) {
             start = hash;
             end = Runs.lineEnd(input, hash);
@@ -125,12 +127,12 @@ public class HeadingEditHandler implements EditHandler<HeadingSpan> {
     }
 
     // the first `#` of the line, if only markers, such as `>`, come before it there
-    private static int atxStart(@NonNull String input, int spanStart) {
-        final int hash = Runs.findOnLine(input, spanStart, '#');
+    private static int atxStart(@NonNull String input, int lineStart) {
+        final int hash = Runs.findOnLine(input, lineStart, '#');
         if (hash < 0) {
             return -1;
         }
-        for (int i = spanStart; i < hash; i++) {
+        for (int i = lineStart; i < hash; i++) {
             if (Character.isLetter(input.charAt(i))) {
                 // `C# rocks` underlined with `=` is not a `#` heading
                 return -1;
