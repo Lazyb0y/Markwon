@@ -195,14 +195,11 @@ public class CorePlugin extends AbstractMarkwonPlugin {
             final Spannable spannable = (Spannable) markdown;
             TextViewSpan.applyTo(spannable, textView);
         }
-    }
 
-    @Override
-    public void afterSetText(@NonNull TextView textView) {
-        // let's ensure that there is a movement method applied
-        // we do it `afterSetText` so any user-defined movement method won't be
-        // replaced (it should be done in `beforeSetText` or manually on a TextView)
+        // let's ensure that there is a movement method applied, unless the TextView has one
         // @since 4.5.0 we additionally check if we should apply _implicit_ movement method
+        // It is set before the text: a TextView given a movement method sets its current
+        // text again, and after a text future that could replace the new text with the old
         if (!hasExplicitMovementMethod && textView.getMovementMethod() == null) {
             textView.setMovementMethod(LinkMovementMethod.getInstance());
         }

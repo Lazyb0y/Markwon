@@ -237,7 +237,6 @@ public class io/noties/markwon/SpannableBuilder$Span {
 public class io/noties/markwon/core/CorePlugin : io/noties/markwon/AbstractMarkwonPlugin {
 	protected fun <init> ()V
 	public fun addOnTextAddedListener (Lio/noties/markwon/core/CorePlugin$OnTextAddedListener;)Lio/noties/markwon/core/CorePlugin;
-	public fun afterSetText (Landroid/widget/TextView;)V
 	public fun beforeSetText (Landroid/widget/TextView;Landroid/text/Spanned;)V
 	public fun configureSpansFactory (Lio/noties/markwon/MarkwonSpansFactory$Builder;)V
 	public fun configureVisitor (Lio/noties/markwon/MarkwonVisitor$Builder;)V
