@@ -96,14 +96,16 @@ public class OrderedListItemSpan implements LeadingMarginSpan {
             numberWidth = Math.min(width, (int) (paint.measureText(number) + .5F));
         }
 
-        final int left;
-        if (dir > 0) {
-            left = x + (width * dir) - numberWidth;
-        } else {
-            left = x + (width * dir) + (width - numberWidth);
-        }
-
         // @since 1.1.1 we are using `baseline` argument to position text
-        c.drawText(number, left, baseline, paint);
+        if (dir > 0) {
+            // the number ends where the text starts
+            c.drawText(number, x + width - numberWidth, baseline, paint);
+        } else {
+            // @since $SNAPSHOT; right-to-left the margin goes from x - width to x, and the number
+            // starts where the text ends. It's drawn right-to-left, as the paragraph is (and as
+            // the same characters would be in the text), so the space after it faces the text
+            c.drawTextRun(number, 0, number.length(), 0, number.length(),
+                    x - width, baseline, true, paint);
+        }
     }
 }
