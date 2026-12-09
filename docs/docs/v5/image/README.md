@@ -307,6 +307,12 @@ final Markwon markwon = Markwon.builder(context)
         .build();
 ```
 
+:::tip
+An error drawable with bounds keeps them, as a placeholder does, instead of being sized as the
+image would be (for example to the full width of the text). One without bounds gets its
+intrinsic size and is sized as the image would be <Badge text="5.0.0" />
+:::
+
 ## PlaceholderProvider
 
 To display a placeholder during image loading `PlaceholderProvider` can be used:
