@@ -1,5 +1,6 @@
 package io.noties.markwon.core;
 
+import android.text.SpannableStringBuilder;
 import android.text.method.MovementMethod;
 import android.widget.TextView;
 
@@ -236,7 +237,7 @@ public class CorePluginTest {
     }
 
     @Test
-    public void implicit_movement_method_after_set_text_added() {
+    public void implicit_movement_method_before_set_text_added() {
         // validate that CorePlugin will implicitly add LinkMovementMethod if one is missing
         final TextView textView = mock(TextView.class);
         when(textView.getMovementMethod()).thenReturn(null);
@@ -245,7 +246,7 @@ public class CorePluginTest {
 
         assertNull(textView.getMovementMethod());
 
-        plugin.afterSetText(textView);
+        plugin.beforeSetText(textView, new SpannableStringBuilder());
 
         final ArgumentCaptor<MovementMethod> captor = ArgumentCaptor.forClass(MovementMethod.class);
         verify(textView, times(1)).setMovementMethod(captor.capture());
@@ -254,7 +255,7 @@ public class CorePluginTest {
     }
 
     @Test
-    public void implicit_movement_method_after_set_text_no_op() {
+    public void implicit_movement_method_before_set_text_no_op() {
         // validate that CorePlugin won't change movement method if one is present on a TextView
 
         final TextView textView = mock(TextView.class);
@@ -262,7 +263,7 @@ public class CorePluginTest {
 
         final CorePlugin plugin = CorePlugin.create();
 
-        plugin.afterSetText(textView);
+        plugin.beforeSetText(textView, new SpannableStringBuilder());
 
         verify(textView, times(0)).setMovementMethod(any(MovementMethod.class));
     }
@@ -272,7 +273,7 @@ public class CorePluginTest {
         final TextView textView = mock(TextView.class);
         final CorePlugin plugin = CorePlugin.create()
                 .hasExplicitMovementMethod(true);
-        plugin.afterSetText(textView);
+        plugin.beforeSetText(textView, new SpannableStringBuilder());
         verify(textView, never()).setMovementMethod(any(MovementMethod.class));
     }
 
