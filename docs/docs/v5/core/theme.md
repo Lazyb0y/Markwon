@@ -65,6 +65,13 @@ Color of a blockquote stripe
 
 <ThemeProperty name="blockQuoteColor" type="@ColorInt int" defaults="textColor with <code>25</code> (0-255) alpha value" />
 
+### Background <Badge text="5.0.0" />
+
+Color of a blockquote background, drawn from the start of the quote to the end of the text's
+width, under the stripe and the text. A nested quote draws its own background on its parent's
+
+<ThemeProperty name="blockQuoteBackgroundColor" type="@ColorInt int" defaults="0 (no background)" />
+
 ## List
 
 ### List item color

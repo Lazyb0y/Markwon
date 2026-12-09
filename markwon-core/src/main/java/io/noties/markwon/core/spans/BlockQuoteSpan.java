@@ -47,6 +47,22 @@ public class BlockQuoteSpan implements LeadingMarginSpan {
 
         paint.set(p);
 
+        // @since $SNAPSHOT; the background, from the start of the quote to the end of the text's
+        //  width, under the stripe and the text (leading margins are drawn before a line's text)
+        final int background = theme.getBlockQuoteBackgroundColor();
+        if (background != 0) {
+            final int textWidth = layout != null ? layout.getWidth() : c.getWidth();
+            if (dir > 0) {
+                rect.set(x, top, textWidth, bottom);
+            } else {
+                rect.set(0, top, x, bottom);
+            }
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(background);
+            c.drawRect(rect, paint);
+            paint.set(p);
+        }
+
         theme.applyBlockQuoteStyle(paint);
 
         final int left;

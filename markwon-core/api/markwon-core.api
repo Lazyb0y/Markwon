@@ -273,6 +273,7 @@ public class io/noties/markwon/core/MarkwonTheme {
 	protected static final field HEADING_DEF_BREAK_COLOR_ALPHA I
 	protected static final field THEMATIC_BREAK_DEF_ALPHA I
 	protected final field blockMargin I
+	protected final field blockQuoteBackgroundColor I
 	protected final field blockQuoteColor I
 	protected final field blockQuoteStripeOffset I
 	protected final field blockQuoteWidth I
@@ -313,6 +314,7 @@ public class io/noties/markwon/core/MarkwonTheme {
 	public static fun create (Landroid/content/Context;)Lio/noties/markwon/core/MarkwonTheme;
 	public static fun emptyBuilder ()Lio/noties/markwon/core/MarkwonTheme$Builder;
 	public fun getBlockMargin ()I
+	public fun getBlockQuoteBackgroundColor ()I
 	public fun getBlockQuoteStripeOffset ()I
 	public fun getBlockQuoteWidth ()I
 	public fun getBulletWidth (I)I
@@ -325,6 +327,7 @@ public class io/noties/markwon/core/MarkwonTheme {
 
 public class io/noties/markwon/core/MarkwonTheme$Builder {
 	public fun blockMargin (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
+	public fun blockQuoteBackgroundColor (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
 	public fun blockQuoteColor (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
 	public fun blockQuoteStripeOffset (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
 	public fun blockQuoteWidth (I)Lio/noties/markwon/core/MarkwonTheme$Builder;
