@@ -12,6 +12,15 @@ final Markwon markwon = Markwon.builder(context)
     .build();
 ```
 
+`StrikethroughPlugin.create(true)` <Badge text="5.0.0" /> takes two tildes only, as 4.x did, so a
+single tilde in text, as in `5~10 minutes`, stays as it is:
+
+```java
+final Markwon markwon = Markwon.builder(context)
+    .usePlugin(StrikethroughPlugin.create(true))
+    .build();
+```
+
 This plugin registers `SpanFactory` for `Strikethrough` node, so it's possible to customize Strikethrough Span that is used in rendering:
 
 ```java

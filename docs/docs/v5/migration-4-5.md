@@ -111,6 +111,7 @@ an optional dependency that the app adds.
   `MarkwonTheme.Builder#bulletWidth` sets the size: a value of half the line height or more gives
   the 4.x size, since a bullet is never wider than half the line height or half the block margin.
 * With the strikethrough extension, text between single tildes (`~text~`) is struck through too.
+  `StrikethroughPlugin.create(true)` takes two tildes only, as 4.x did.
 * Table cells are centered vertically between the row's borders, and right-to-left tables start
   on the right. See [Tables](/docs/v5/ext-tables/#layout).
 * An ordered list number that is wider than the block margin and wasn't measured before the text
