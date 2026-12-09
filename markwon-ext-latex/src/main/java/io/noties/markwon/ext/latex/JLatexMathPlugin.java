@@ -121,6 +121,9 @@ public class JLatexMathPlugin extends AbstractMarkwonPlugin {
         final boolean blocksLegacy;
         final boolean inlinesEnabled;
 
+        // @since $SNAPSHOT
+        final boolean inlinesWithSingleDollar;
+
         // @since 4.3.0
         final ErrorHandler errorHandler;
 
@@ -131,6 +134,7 @@ public class JLatexMathPlugin extends AbstractMarkwonPlugin {
             this.blocksEnabled = builder.blocksEnabled;
             this.blocksLegacy = builder.blocksLegacy;
             this.inlinesEnabled = builder.inlinesEnabled;
+            this.inlinesWithSingleDollar = builder.inlinesWithSingleDollar;
             this.errorHandler = builder.errorHandler;
             // @since 4.0.0
             ExecutorService executorService = builder.executorService;
@@ -161,7 +165,7 @@ public class JLatexMathPlugin extends AbstractMarkwonPlugin {
         if (config.inlinesEnabled) {
             registry.require(MarkwonInlineParserPlugin.class)
                     .factoryBuilder()
-                    .addInlineProcessor(new JLatexMathInlineProcessor());
+                    .addInlineProcessor(new JLatexMathInlineProcessor(config.inlinesWithSingleDollar));
         }
     }
 
@@ -293,6 +297,9 @@ public class JLatexMathPlugin extends AbstractMarkwonPlugin {
         private boolean blocksLegacy;
         private boolean inlinesEnabled;
 
+        // @since $SNAPSHOT
+        private boolean inlinesWithSingleDollar;
+
         // @since 4.3.0
         private ErrorHandler errorHandler;
 
@@ -335,6 +342,22 @@ public class JLatexMathPlugin extends AbstractMarkwonPlugin {
         @NonNull
         public Builder inlinesEnabled(boolean inlinesEnabled) {
             this.inlinesEnabled = inlinesEnabled;
+            return this;
+        }
+
+        /**
+         * Whether an inline formula can also be between single dollar signs, as {@code $x^2$},
+         * besides two. As in Pandoc, the opening dollar sign must have a non-space character
+         * after it, and the closing one a non-space character before it and no digit after it,
+         * so prices, as {@code $5 and $10}, stay text. An escaped dollar sign, {@code \$}, is text.
+         * Applies when inlines are enabled ({@link #inlinesEnabled(boolean)}). {@code false} by
+         * default
+         *
+         * @since $SNAPSHOT
+         */
+        @NonNull
+        public Builder inlinesWithSingleDollar(boolean inlinesWithSingleDollar) {
+            this.inlinesWithSingleDollar = inlinesWithSingleDollar;
             return this;
         }
 
