@@ -15,6 +15,7 @@ import android.text.TextDirectionHeuristics;
 import android.text.TextPaint;
 import android.text.style.ReplacementSpan;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.IntDef;
@@ -147,6 +148,21 @@ public class TableRowSpan extends ReplacementSpan {
         // it's our absolute requirement to have width of the canvas here... because, well, it changes
         // the way we draw text. So, if we do not know the width of canvas we cannot correctly measure our text
 
+        // @since $SNAPSHOT a row that hasn't been drawn yet lays out its cells here, at the width
+        // it will be drawn at when that is known, so the layout that measures it gives it its
+        // height. Before, a row got its height only after its first draw, and a table set again
+        // and again (as a text that streams in) showed its rows squashed for a frame each time
+        if (layouts.isEmpty()) {
+            final TextView textView = TextViewSpan.textViewOf(text);
+            final int expected = expectedWidth(textView);
+            if (expected > 0) {
+                width = expected;
+                rtl = columns.isRtl(textDirection(textView));
+                setTextPaint(paint);
+                makeNewLayouts();
+            }
+        }
+
         if (layouts.size() > 0) {
 
             if (fm != null) {
@@ -190,6 +206,33 @@ public class TableRowSpan extends ReplacementSpan {
     }
 
     /**
+     * The width a row that hasn't been drawn yet will be drawn at: its TextView's width less
+     * padding, as {@link SpanUtils#width} gives when drawing. 0 when it isn't known: the TextView
+     * hasn't been laid out yet, or its width wraps its content, so it depends on the new text.
+     */
+    private static int expectedWidth(@Nullable TextView textView) {
+        if (textView == null) {
+            return 0;
+        }
+        final ViewGroup.LayoutParams params = textView.getLayoutParams();
+        if (params != null && params.width == ViewGroup.LayoutParams.WRAP_CONTENT) {
+            return 0;
+        }
+        return Math.max(0, textView.getWidth() - textView.getPaddingLeft() - textView.getPaddingRight());
+    }
+
+    private void setTextPaint(@NonNull Paint paint) {
+        // @since 4.3.1 it's important to cast to TextPaint in order to display links, etc
+        if (paint instanceof TextPaint) {
+            // there must be a reason why this method receives Paint instead of TextPaint...
+            textPaint.set((TextPaint) paint);
+        } else {
+            textPaint.set(paint);
+        }
+        textPaint.setFakeBoldText(header);
+    }
+
+    /**
      * @return the line spacing that a layout would add below this row if it weren't the last line
      * of the text, as {@code StaticLayout} computes it, or 0
      */
@@ -227,16 +270,12 @@ public class TableRowSpan extends ReplacementSpan {
         // a TextView narrower than its horizontal padding leaves a negative width
         final int spanWidth = Math.max(0, SpanUtils.width(canvas, text));
         final boolean spanRtl = columns.isRtl(textDirection(TextViewSpan.textViewOf(text)));
+        // @since $SNAPSHOT the paint is taken at every draw: layouts made while the row was
+        // measured have the measuring paint, without the colors that only drawing sets
+        setTextPaint(p);
         if (recreateLayouts(spanWidth, spanRtl)) {
             width = spanWidth;
             rtl = spanRtl;
-            // @since 4.3.1 it's important to cast to TextPaint in order to display links, etc
-            if (p instanceof TextPaint) {
-                // there must be a reason why this method receives Paint instead of TextPaint...
-                textPaint.set((TextPaint) p);
-            } else {
-                textPaint.set(p);
-            }
             makeNewLayouts();
         }
 
