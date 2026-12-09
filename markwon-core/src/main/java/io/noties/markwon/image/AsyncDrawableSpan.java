@@ -3,7 +3,10 @@ package io.noties.markwon.image;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
+import android.text.Layout;
+import android.text.Spanned;
 import android.text.style.ReplacementSpan;
+import android.widget.TextView;
 
 import androidx.annotation.IntDef;
 import androidx.annotation.IntRange;
@@ -14,6 +17,8 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
 import io.noties.markwon.core.MarkwonTheme;
+import io.noties.markwon.core.spans.TextLayoutSpan;
+import io.noties.markwon.core.spans.TextViewSpan;
 import io.noties.markwon.utils.SpanUtils;
 
 @SuppressWarnings("WeakerAccess")
@@ -109,8 +114,9 @@ public class AsyncDrawableSpan extends ReplacementSpan {
             @NonNull Paint paint) {
 
         // @since 4.4.0 use SpanUtils instead of `canvas.getWidth`
+        // @since $SNAPSHOT the width of the span's paragraph
         drawable.initWithKnownDimensions(
-                SpanUtils.width(canvas, text),
+                paragraphWidth(canvas, text, start),
                 paint.getTextSize()
         );
 
@@ -153,6 +159,30 @@ public class AsyncDrawableSpan extends ReplacementSpan {
     @NonNull
     public AsyncDrawable getDrawable() {
         return drawable;
+    }
+
+    // The width the paragraph has: inside a quote or a list item, the text's width less the
+    // margin, so an image fitted to it doesn't run past the edge
+    private static int paragraphWidth(@NonNull Canvas canvas, CharSequence text, int start) {
+        if (text instanceof Spanned) {
+            final Spanned spanned = (Spanned) text;
+            Layout layout = TextLayoutSpan.layoutOf(spanned);
+            if (layout == null) {
+                final TextView textView = TextViewSpan.textViewOf(spanned);
+                if (textView != null) {
+                    layout = textView.getLayout();
+                }
+            }
+            // only the layout that draws this text, the TextView may show another one by now
+            if (layout != null && layout.getText() == text) {
+                final int line = layout.getLineForOffset(start);
+                final int width = layout.getParagraphRight(line) - layout.getParagraphLeft(line);
+                if (width > 0) {
+                    return width;
+                }
+            }
+        }
+        return SpanUtils.width(canvas, text);
     }
 
     private static float textCenterY(int top, int bottom, @NonNull Paint paint) {
