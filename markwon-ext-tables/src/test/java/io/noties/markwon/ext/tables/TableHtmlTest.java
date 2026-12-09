@@ -90,6 +90,24 @@ public class TableHtmlTest {
         assertEquals(1, cell.getSpanEnd(spans[0]));
     }
 
+    @Test
+    public void inline_html_at_the_end_of_a_cell() {
+        // a tag right before the cell's border, after text of more than one script
+        final TextView textView = textView("| Feature | Dyson |\n| - | - |\n"
+                + "| 你好，世界!  <b>1</b>| Intelligent heat control |");
+
+        final Spanned first = cellText(textView, 1);
+        assertEquals("你好，世界!  1", first.toString());
+        final StrongEmphasisSpan[] spans = first.getSpans(0, first.length(), StrongEmphasisSpan.class);
+        assertEquals(1, spans.length);
+        assertEquals(first.length() - 1, first.getSpanStart(spans[0]));
+        assertEquals(first.length(), first.getSpanEnd(spans[0]));
+
+        final Spanned second = cellText(textView, 1, WIDTH * 3 / 4);
+        assertEquals("Intelligent heat control", second.toString());
+        assertEquals(0, second.getSpans(0, second.length(), StrongEmphasisSpan.class).length);
+    }
+
     @NonNull
     private TextView textView(@NonNull String markdown) {
         final TextView textView = new TextView(context);
@@ -107,10 +125,16 @@ public class TableHtmlTest {
     // the text of the first cell of a row, as the row lays it out
     @NonNull
     private static Spanned cellText(@NonNull TextView textView, int row) {
+        return cellText(textView, row, 1);
+    }
+
+    // the text of the cell of a row at a horizontal offset, as the row lays it out
+    @NonNull
+    private static Spanned cellText(@NonNull TextView textView, int row, int x) {
         final Spanned text = (Spanned) textView.getText();
         final TableRowSpan[] rows = text.getSpans(0, text.length(), TableRowSpan.class);
         Arrays.sort(rows, Comparator.comparingInt(text::getSpanStart));
-        final Layout layout = rows[row].findLayoutForHorizontalOffset(1);
+        final Layout layout = rows[row].findLayoutForHorizontalOffset(x);
         assertNotNull(layout);
         return (Spanned) layout.getText();
     }
