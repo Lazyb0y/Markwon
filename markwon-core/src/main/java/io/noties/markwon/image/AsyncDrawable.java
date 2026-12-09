@@ -244,6 +244,40 @@ public class AsyncDrawable extends Drawable {
     }
 
     /**
+     * Sets a drawable to show instead of the image, such as one for an error. One with bounds
+     * keeps them, as a placeholder with bounds does: the size of the image, such as a width of
+     * 100%, is the image's own. One without bounds gets its intrinsic bounds and is sized as the
+     * image would be, as with {@link #setResult(Drawable)}.
+     *
+     * @since $SNAPSHOT
+     */
+    public void setErrorResult(@NonNull Drawable error) {
+
+        final Rect bounds = error.getBounds();
+        if (bounds.isEmpty()) {
+            DrawableUtils.applyIntrinsicBounds(error);
+            setResult(error);
+            return;
+        }
+
+        wasPlayingBefore = false;
+
+        if (this.result != null) {
+            this.result.setCallback(null);
+        }
+
+        this.result = error;
+        this.result.setCallback(callback);
+
+        // its own bounds, so there are no dimensions to wait for
+        waitingForDimensions = false;
+
+        setBounds(bounds);
+
+        invalidateSelf();
+    }
+
+    /**
      * Remove result from this drawable (for example, in case of cancellation)
      *
      * @since 3.0.1
