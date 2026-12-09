@@ -436,7 +436,8 @@ public class MarkwonHtmlParserImplTest {
             public void apply(@NonNull HtmlTag.Block block) {
                 assertEquals("p", block.name());
                 assertEquals(0, block.start());
-                assertEquals(output.indexOf("in-div") - 1, block.end());
+                // @since $SNAPSHOT a blank line between the paragraph and the block after it
+                assertEquals(output.indexOf("in-div") - 2, block.end());
             }
         });
 
