@@ -55,7 +55,9 @@ public class PrecomputedFutureTextSetterCompat implements Markwon.TextSetter {
                     appCompatTextView.getTextMetricsParamsCompat(),
                     executor);
             appCompatTextView.setTextFuture(future);
-            // `setTextFuture` is actually a synchronous call, so we should call onComplete now
+            // `setTextFuture` only keeps the future, the TextView sets the text when it is
+            // measured or its text is read (a plugin reading it in afterSetText gets the new
+            // one), so we call onComplete now
             onComplete.run();
         } else {
             throw new IllegalStateException("TextView provided is not an instance of AppCompatTextView, " +
