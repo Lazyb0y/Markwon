@@ -9,6 +9,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -197,6 +198,33 @@ public class MarkwonHtmlParserImpl extends MarkwonHtmlParser {
 
             action.apply(Collections.unmodifiableList((List<? extends HtmlTag.Inline>) inlineTags));
             inlineTags.clear();
+        } else {
+            action.apply(Collections.<HtmlTag.Inline>emptyList());
+        }
+    }
+
+    /**
+     * @since $SNAPSHOT
+     */
+    @Override
+    public void flushClosedInlineTags(@NonNull FlushAction<HtmlTag.Inline> action) {
+
+        List<HtmlTag.Inline> closed = null;
+
+        final Iterator<HtmlTagImpl.InlineImpl> iterator = inlineTags.iterator();
+        while (iterator.hasNext()) {
+            final HtmlTagImpl.InlineImpl inline = iterator.next();
+            if (inline.isClosed()) {
+                if (closed == null) {
+                    closed = new ArrayList<>(2);
+                }
+                closed.add(inline);
+                iterator.remove();
+            }
+        }
+
+        if (closed != null) {
+            action.apply(Collections.unmodifiableList(closed));
         } else {
             action.apply(Collections.<HtmlTag.Inline>emptyList());
         }

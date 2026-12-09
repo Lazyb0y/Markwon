@@ -61,6 +61,7 @@ public abstract interface class io/noties/markwon/html/HtmlTag$Inline : io/notie
 public abstract class io/noties/markwon/html/MarkwonHtmlParser {
 	public fun <init> ()V
 	public abstract fun flushBlockTags (ILio/noties/markwon/html/MarkwonHtmlParser$FlushAction;)V
+	public fun flushClosedInlineTags (Lio/noties/markwon/html/MarkwonHtmlParser$FlushAction;)V
 	public abstract fun flushInlineTags (ILio/noties/markwon/html/MarkwonHtmlParser$FlushAction;)V
 	public abstract fun processFragment (Ljava/lang/Appendable;Ljava/lang/String;)V
 	public abstract fun reset ()V
@@ -81,6 +82,7 @@ public class io/noties/markwon/html/MarkwonHtmlParserImpl : io/noties/markwon/ht
 	protected fun findOpenBlockTag (Ljava/lang/String;)Lio/noties/markwon/html/HtmlTagImpl$BlockImpl;
 	protected fun findOpenInlineTag (Ljava/lang/String;)Lio/noties/markwon/html/HtmlTagImpl$InlineImpl;
 	public fun flushBlockTags (ILio/noties/markwon/html/MarkwonHtmlParser$FlushAction;)V
+	public fun flushClosedInlineTags (Lio/noties/markwon/html/MarkwonHtmlParser$FlushAction;)V
 	public fun flushInlineTags (ILio/noties/markwon/html/MarkwonHtmlParser$FlushAction;)V
 	protected static fun isBlockTag (Ljava/lang/String;)Z
 	protected static fun isEmpty (Ljava/lang/Appendable;Lio/noties/markwon/html/HtmlTagImpl;)Z
@@ -98,6 +100,7 @@ public class io/noties/markwon/html/MarkwonHtmlParserImpl : io/noties/markwon/ht
 public abstract class io/noties/markwon/html/MarkwonHtmlRenderer {
 	public fun <init> ()V
 	public abstract fun render (Lio/noties/markwon/MarkwonVisitor;Lio/noties/markwon/html/MarkwonHtmlParser;)V
+	public fun renderClosedInlineTags (Lio/noties/markwon/MarkwonVisitor;Lio/noties/markwon/html/MarkwonHtmlParser;)V
 	public abstract fun tagHandler (Ljava/lang/String;)Lio/noties/markwon/html/TagHandler;
 }
 

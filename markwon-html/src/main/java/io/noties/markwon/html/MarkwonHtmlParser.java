@@ -2,6 +2,7 @@ package io.noties.markwon.html;
 
 import androidx.annotation.NonNull;
 
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -31,6 +32,22 @@ public abstract class MarkwonHtmlParser {
     public abstract void flushInlineTags(
             int documentLength,
             @NonNull FlushAction<HtmlTag.Inline> action);
+
+    /**
+     * Calls the action with the inline tags that are closed so far, in the order they were
+     * opened, and forgets them. Tags still open are kept for
+     * {@link #flushInlineTags(int, FlushAction)}. This lets inline tags be rendered while
+     * their text is where the parser put it: Markdown can take text out of the document
+     * before the end, as a table does with the text of its cells.
+     * <p>
+     * This implementation calls the action with no tags, so all of them wait for
+     * {@link #flushInlineTags(int, FlushAction)}.
+     *
+     * @since $SNAPSHOT
+     */
+    public void flushClosedInlineTags(@NonNull FlushAction<HtmlTag.Inline> action) {
+        action.apply(Collections.<HtmlTag.Inline>emptyList());
+    }
 
     /**
      * After this method exists a {@link MarkwonHtmlParser} will clear internal state for stored tags.
