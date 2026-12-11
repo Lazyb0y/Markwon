@@ -33,6 +33,7 @@ public class io/noties/markwon/ext/latex/JLatexMathPlugin : io/noties/markwon/Ab
 }
 
 public class io/noties/markwon/ext/latex/JLatexMathPlugin$Builder {
+	public fun backslashDelimiters (Z)Lio/noties/markwon/ext/latex/JLatexMathPlugin$Builder;
 	public fun blocksEnabled (Z)Lio/noties/markwon/ext/latex/JLatexMathPlugin$Builder;
 	public fun blocksLegacy (Z)Lio/noties/markwon/ext/latex/JLatexMathPlugin$Builder;
 	public fun build ()Lio/noties/markwon/ext/latex/JLatexMathPlugin$Config;
