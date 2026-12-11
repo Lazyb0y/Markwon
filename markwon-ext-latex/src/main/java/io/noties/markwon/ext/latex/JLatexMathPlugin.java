@@ -123,6 +123,7 @@ public class JLatexMathPlugin extends AbstractMarkwonPlugin {
 
         // @since $SNAPSHOT
         final boolean inlinesWithSingleDollar;
+        final boolean backslashDelimiters;
 
         // @since 4.3.0
         final ErrorHandler errorHandler;
@@ -135,6 +136,7 @@ public class JLatexMathPlugin extends AbstractMarkwonPlugin {
             this.blocksLegacy = builder.blocksLegacy;
             this.inlinesEnabled = builder.inlinesEnabled;
             this.inlinesWithSingleDollar = builder.inlinesWithSingleDollar;
+            this.backslashDelimiters = builder.backslashDelimiters;
             this.errorHandler = builder.errorHandler;
             // @since 4.0.0
             ExecutorService executorService = builder.executorService;
@@ -178,6 +180,16 @@ public class JLatexMathPlugin extends AbstractMarkwonPlugin {
             } else {
                 builder.customBlockParserFactory(new JLatexMathBlockParser.Factory());
             }
+            // @since $SNAPSHOT
+            if (config.backslashDelimiters) {
+                builder.customBlockParserFactory(new JLatexMathBracketBlockParser.Factory());
+            }
+        }
+
+        // @since $SNAPSHOT added to the parser builder, so it is tried before the backslash
+        // escapes of the inline parser
+        if (config.inlinesEnabled && config.backslashDelimiters) {
+            builder.customInlineContentParserFactory(new JLatexMathBackslashInlineParser.Factory());
         }
     }
 
@@ -299,6 +311,7 @@ public class JLatexMathPlugin extends AbstractMarkwonPlugin {
 
         // @since $SNAPSHOT
         private boolean inlinesWithSingleDollar;
+        private boolean backslashDelimiters;
 
         // @since 4.3.0
         private ErrorHandler errorHandler;
@@ -358,6 +371,23 @@ public class JLatexMathPlugin extends AbstractMarkwonPlugin {
         @NonNull
         public Builder inlinesWithSingleDollar(boolean inlinesWithSingleDollar) {
             this.inlinesWithSingleDollar = inlinesWithSingleDollar;
+            return this;
+        }
+
+        /**
+         * Whether formulas can also be written with LaTeX's own delimiters: {@code \( x^2 \)}
+         * inline, and {@code \[ x^2 \]} as a block, when {@code \[} and {@code \]} are each on a
+         * line of their own or the formula is a whole line, and inline elsewhere. Without this,
+         * these are Markdown escapes and show as {@code (x^2)} and {@code [x^2]}; a {@code \(}
+         * or {@code \[} with no closing one after it still is. Inline formulas need inlines
+         * enabled ({@link #inlinesEnabled(boolean)}), and blocks need blocks enabled
+         * ({@link #blocksEnabled(boolean)}). {@code false} by default
+         *
+         * @since $SNAPSHOT
+         */
+        @NonNull
+        public Builder backslashDelimiters(boolean backslashDelimiters) {
+            this.backslashDelimiters = backslashDelimiters;
             return this;
         }
 
