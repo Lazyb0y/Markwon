@@ -54,6 +54,28 @@ and the formula ends at the next dollar sign, which must have a non-space charac
 and no digit after it. Otherwise there is no formula. `It costs $5 and $10` is text, and so is
 an escaped dollar sign, `\$`. `$$` keeps working as before.
 
+### LaTeX's own delimiters <Badge text="5.0.0" />
+Formulas can also be written as in LaTeX, as many chat models write them, once this is enabled:
+```java
+builder.inlinesEnabled(true);
+builder.backslashDelimiters(true);
+```
+```markdown
+The area is \(\pi r^2\), and
+
+\[
+E = mc^2
+\]
+```
+
+`\( … \)` is an inline formula. `\[ … \]` is a block when `\[` and `\]` are each on a line of
+their own, or when the formula is a whole line, as `\[ E = mc^2 \]`; elsewhere in a line it is
+an inline formula. Inline formulas need inlines enabled, and blocks need blocks enabled.
+
+Without this option, `\(` and `\[` are Markdown escapes, so `\[note\]` shows as `[note]`. With
+it, that is a formula, which is why it's off by default. A `\(` or `\[` with no closing one after
+it is still an escape.
+
 This extension uses [jlatexmath-android](https://github.com/noties/jlatexmath-android) artifact to create LaTeX drawable. 
 
 ## Config
@@ -73,6 +95,9 @@ JLatexMathPlugin.create(textView.getTextSize(), new JLatexMathPlugin.BuilderConf
 
         // inline formulas between single dollar signs too, as `$x$`, by default `false`
         builder.inlinesWithSingleDollar(true);
+
+        // formulas between `\(` and `\)`, and `\[` and `\]`, too, by default `false`
+        builder.backslashDelimiters(true);
         
         // use pre-4.3.0 LaTeX block parsing (by default `false`)
         builder.blocksLegacy(true);
