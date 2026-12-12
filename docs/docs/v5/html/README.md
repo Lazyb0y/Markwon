@@ -49,7 +49,7 @@ HTML parsing _in-markwon-house_
 * `<sub>`
 * `<sup>`
 * `<b>, <strong>`
-* `<s>, <del>`
+* `<s>, <del>, <strike>` (`<strike>` <Badge text="5.0.0" />)
 * `<u>, <ins>`
 * `<ul>, <ol>`
 * `<i>, <cite>, <em>, <dfn>`

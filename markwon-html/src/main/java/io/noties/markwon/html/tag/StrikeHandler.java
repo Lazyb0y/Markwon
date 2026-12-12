@@ -56,7 +56,8 @@ public class StrikeHandler extends TagHandler {
     @NonNull
     @Override
     public Collection<String> supportedTags() {
-        return Arrays.asList("s", "del");
+        // @since $SNAPSHOT; also the older <strike>
+        return Arrays.asList("s", "del", "strike");
     }
 
     @Nullable
