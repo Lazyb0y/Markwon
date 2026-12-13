@@ -47,6 +47,11 @@ public class TableTheme {
     // by default paint.color * TABLE_ODD_ROW_DEF_ALPHA
     protected final int tableOddRowBackgroundColor;
 
+    // @since $SNAPSHOT;
+    // whether tableOddRowBackgroundColor was set: when it was, it's used as is, so that 0
+    // (transparent) leaves odd rows with no background instead of the default
+    protected final boolean tableOddRowBackgroundColorSet;
+
     // @since 1.1.1
     // by default no background
     protected final int tableEvenRowBackgroundColor;
@@ -76,6 +81,7 @@ public class TableTheme {
         this.tableBorderColor = builder.tableBorderColor;
         this.tableBorderWidth = builder.tableBorderWidth;
         this.tableOddRowBackgroundColor = builder.tableOddRowBackgroundColor;
+        this.tableOddRowBackgroundColorSet = builder.tableOddRowBackgroundColorSet;
         this.tableEvenRowBackgroundColor = builder.tableEvenRowBackgroundColor;
         this.tableHeaderRowBackgroundColor = builder.tableHeaderRowBackgroundColor;
         this.tableColumnsSizedToContent = builder.tableColumnsSizedToContent;
@@ -89,11 +95,14 @@ public class TableTheme {
      */
     @NonNull
     public Builder asBuilder() {
-        return new Builder()
+        final Builder builder = new Builder();
+        if (tableOddRowBackgroundColorSet) {
+            builder.tableOddRowBackgroundColor(tableOddRowBackgroundColor);
+        }
+        return builder
                 .tableCellPadding(tableCellPadding)
                 .tableBorderColor(tableBorderColor)
                 .tableBorderWidth(tableBorderWidth)
-                .tableOddRowBackgroundColor(tableOddRowBackgroundColor)
                 .tableEvenRowBackgroundColor(tableEvenRowBackgroundColor)
                 .tableHeaderRowBackgroundColor(tableHeaderRowBackgroundColor)
                 .tableColumnsSizedToContent(tableColumnsSizedToContent)
@@ -166,10 +175,10 @@ public class TableTheme {
 
     public void applyTableOddRowStyle(@NonNull Paint paint) {
         final int color;
-        if (tableOddRowBackgroundColor == 0) {
-            color = ColorUtils.applyAlpha(paint.getColor(), TABLE_ODD_ROW_DEF_ALPHA);
-        } else {
+        if (tableOddRowBackgroundColorSet) {
             color = tableOddRowBackgroundColor;
+        } else {
+            color = ColorUtils.applyAlpha(paint.getColor(), TABLE_ODD_ROW_DEF_ALPHA);
         }
         paint.setColor(color);
         paint.setStyle(Paint.Style.FILL);
@@ -210,6 +219,7 @@ public class TableTheme {
         private int tableBorderColor;
         private int tableBorderWidth = -1;
         private int tableOddRowBackgroundColor;
+        private boolean tableOddRowBackgroundColorSet; // @since $SNAPSHOT;
         private int tableEvenRowBackgroundColor; // @since 1.1.1
         private int tableHeaderRowBackgroundColor; // @since 1.1.1
         private boolean tableColumnsSizedToContent; // @since $SNAPSHOT;
@@ -235,9 +245,15 @@ public class TableTheme {
             return this;
         }
 
+        /**
+         * The background of odd rows. Not set, it's the text color with
+         * {@link TableTheme#TABLE_ODD_ROW_DEF_ALPHA} alpha. Since $SNAPSHOT; a color that is set
+         * is used as is, so {@code Color.TRANSPARENT} (0) leaves odd rows with no background.
+         */
         @NonNull
         public Builder tableOddRowBackgroundColor(@ColorInt int tableOddRowBackgroundColor) {
             this.tableOddRowBackgroundColor = tableOddRowBackgroundColor;
+            this.tableOddRowBackgroundColorSet = true;
             return this;
         }
 

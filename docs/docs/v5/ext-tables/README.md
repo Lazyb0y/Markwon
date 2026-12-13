@@ -111,6 +111,9 @@ Background of an odd table row
 
 <ThemeProperty name="tableOddRowBackgroundColor" type="@ColorInt int" defaults="(text color) with 22 (0-255) alpha" />
 
+<Badge text="5.0.0" /> Set to `Color.TRANSPARENT`, odd rows have no background. Before, `0`
+meant the default background.
+
 ### Even row background <Badge text="1.1.1" />
 
 Background of an even table row

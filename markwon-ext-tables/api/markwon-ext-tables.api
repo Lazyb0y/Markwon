@@ -102,6 +102,7 @@ public class io/noties/markwon/ext/tables/TableTheme {
 	protected final field tableHeaderRowBackgroundColor I
 	protected final field tableHeaderTextColor I
 	protected final field tableOddRowBackgroundColor I
+	protected final field tableOddRowBackgroundColorSet Z
 	protected final field tableVerticalBorders Z
 	protected fun <init> (Lio/noties/markwon/ext/tables/TableTheme$Builder;)V
 	public fun applyTableBorderStyle (Landroid/graphics/Paint;)V
