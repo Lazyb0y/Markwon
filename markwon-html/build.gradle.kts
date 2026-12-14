@@ -15,6 +15,8 @@ dependencies {
     // for that in case if different implementation is used)
     compileOnly(libs.commonmarkExtGfmStrikethrough)
 
+    // on the test classpath, so tests cover StrikeHandler's lookup of the Markdown span
+    testImplementation(libs.commonmarkExtGfmStrikethrough)
     testImplementation(libs.ixjava)
 
     testImplementation(libs.junit)

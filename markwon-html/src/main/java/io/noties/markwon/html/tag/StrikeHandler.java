@@ -45,9 +45,16 @@ public class StrikeHandler extends TagHandler {
             visitChildren(visitor, renderer, tag.getAsBlock());
         }
 
+        // @since $SNAPSHOT; a StrikethroughSpan also when the extension is on the classpath but
+        //  no span is set up for Markdown strikethrough (the extension's plugin isn't used)
+        Object spans = HAS_MARKDOWN_IMPLEMENTATION ? getMarkdownSpans(visitor) : null;
+        if (spans == null) {
+            spans = new StrikethroughSpan();
+        }
+
         SpannableBuilder.setSpans(
                 visitor.builder(),
-                HAS_MARKDOWN_IMPLEMENTATION ? getMarkdownSpans(visitor) : new StrikethroughSpan(),
+                spans,
                 tag.start(),
                 tag.end()
         );
