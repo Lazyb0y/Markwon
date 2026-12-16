@@ -26,6 +26,11 @@ class MarkwonAndroidLibraryPlugin : Plugin<Project> {
 
             defaultConfig {
                 minSdk = version("minSdk")
+
+                // written into the AAR, and checked by the build of each app that uses it
+                aarMetadata {
+                    minCompileSdk = version("minCompileSdk")
+                }
             }
 
             // libraries have no targetSdk of their own, so lint checks them against the sample's

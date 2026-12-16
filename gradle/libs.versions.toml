@@ -1,5 +1,8 @@
 [versions]
-compileSdk = "36"
+compileSdk = "37"
+# the compileSdk that apps using the libraries need at least. Without it, AGP would ask apps for the
+#  libraries' own compileSdk, though no public API of theirs needs a newer one
+minCompileSdk = "36"
 targetSdk = "36"
 minSdk = "24"
 agp = "9.5.3"
