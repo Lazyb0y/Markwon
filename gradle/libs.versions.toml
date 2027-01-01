@@ -6,10 +6,10 @@ minCompileSdk = "36"
 targetSdk = "36"
 minSdk = "24"
 agp = "9.5.3"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 # libraries with Kotlin code compile for this language and API version and declare this kotlin-stdlib,
 #  so apps on an older Kotlin can use them
-kotlinLibraries = "2.0.21"
+kotlinLibraries = "2.5.0"
 gradleVersionsPlugin = "0.67.0"
 annotation = "1.11.0"
 recyclerview = "1.4.0"
