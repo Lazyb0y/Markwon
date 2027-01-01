@@ -1,7 +1,10 @@
 package io.noties.markwon;
 
+import android.text.GetChars;
+import android.text.NoCopySpan;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
+import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -11,8 +14,10 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Deque;
+import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 
 /**
  * This class is used to _revert_ order of applied spans. Original SpannableStringBuilder
@@ -315,6 +320,14 @@ public class SpannableBuilder implements Appendable, CharSequence {
 
         // as we do not expose builder and do no apply spans to it, we are safe to NOT to convert to String
 
+        // @since $SNAPSHOT; spans are given all at once when they can be: SpannableStringBuilder
+        // sorts and indexes all its spans after each #setSpan, which for a long text took most of
+        // the time to render it
+        final SpannedSource source = SpannedSource.create(builder, spans);
+        if (source != null) {
+            return new SpannableStringBuilderReversed(source);
+        }
+
         final SpannableStringBuilderReversed reversed = new SpannableStringBuilderReversed(builder);
 
         // NB, as e are using Deque -> iteration will be started with last element
@@ -401,6 +414,114 @@ public class SpannableBuilder implements Appendable, CharSequence {
     static class SpannableStringBuilderReversed extends SpannableStringBuilder {
         SpannableStringBuilderReversed(CharSequence text) {
             super(text);
+        }
+    }
+
+    /**
+     * The text and its spans in the order they are applied (the last added is the first), for
+     * {@link SpannableStringBuilder} to copy in its constructor.
+     *
+     * @since $SNAPSHOT;
+     */
+    private static class SpannedSource implements Spanned, GetChars {
+
+        /**
+         * @return null if the constructor would treat a span differently than
+         * {@link SpannableStringBuilder#setSpan(Object, int, int, int)} does
+         */
+        @Nullable
+        static SpannedSource create(@NonNull StringBuilder text, @NonNull Deque<Span> spans) {
+
+            final int length = text.length();
+            final Object[] objects = new Object[spans.size()];
+            final Map<Object, Span> map = new IdentityHashMap<>(objects.length);
+
+            int i = 0;
+            for (Span span : spans) {
+                if (span.what instanceof NoCopySpan // is not copied
+                        // is ignored at a wrong position, instead of throwing
+                        || (span.flags & Spanned.SPAN_PARAGRAPH) == Spanned.SPAN_PARAGRAPH
+                        || span.start < 0
+                        || span.end < span.start
+                        || span.end > length
+                        // is added twice, instead of being moved
+                        || map.put(span.what, span) != null) {
+                    return null;
+                }
+                objects[i++] = span.what;
+            }
+
+            return new SpannedSource(text, objects, map);
+        }
+
+        private final StringBuilder text;
+        private final Object[] objects;
+        private final Map<Object, Span> map;
+
+        private SpannedSource(
+                @NonNull StringBuilder text,
+                @NonNull Object[] objects,
+                @NonNull Map<Object, Span> map) {
+            this.text = text;
+            this.objects = objects;
+            this.map = map;
+        }
+
+        // only the constructor calls it, for all the spans of the whole text
+        @SuppressWarnings("unchecked")
+        @Override
+        public <T> T[] getSpans(int start, int end, Class<T> type) {
+            return (T[]) objects;
+        }
+
+        @Override
+        public int getSpanStart(Object tag) {
+            final Span span = map.get(tag);
+            return span != null ? span.start : -1;
+        }
+
+        @Override
+        public int getSpanEnd(Object tag) {
+            final Span span = map.get(tag);
+            return span != null ? span.end : -1;
+        }
+
+        @Override
+        public int getSpanFlags(Object tag) {
+            final Span span = map.get(tag);
+            return span != null ? span.flags : 0;
+        }
+
+        @Override
+        public int nextSpanTransition(int start, int limit, Class type) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        public void getChars(int start, int end, char[] dest, int destoff) {
+            TextUtils.getChars(text, start, end, dest, destoff);
+        }
+
+        @Override
+        public int length() {
+            return text.length();
+        }
+
+        @Override
+        public char charAt(int index) {
+            return text.charAt(index);
+        }
+
+        @NonNull
+        @Override
+        public CharSequence subSequence(int start, int end) {
+            return text.subSequence(start, end);
+        }
+
+        @NonNull
+        @Override
+        public String toString() {
+            return text.toString();
         }
     }
 

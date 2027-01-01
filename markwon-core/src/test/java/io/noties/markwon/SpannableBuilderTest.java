@@ -1,6 +1,7 @@
 package io.noties.markwon;
 
 import androidx.annotation.NonNull;
+import android.text.NoCopySpan;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 
@@ -16,6 +17,7 @@ import java.util.List;
 import ix.Ix;
 import ix.IxFunction;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -335,6 +337,90 @@ public class SpannableBuilderTest {
             // in the end order should be as we expect in order to properly render it
             // (no matter if reversed is used or not)
             assertEquals(length - 1 - i, spans[i]);
+        }
+    }
+
+    // the spans are given to SpannableStringBuilder at once. The result must be the same as of
+    // adding them one by one, the last added first
+
+    @Test
+    public void spans_as_added_one_by_one() {
+        builder.append("0123456789");
+        final Object[] spans = new Object[7];
+        for (int i = 0; i < spans.length; i++) {
+            spans[i] = new Object();
+        }
+        builder.setSpan(spans[0], 0, 10);
+        builder.setSpan(spans[1], 4, 6, Spanned.SPAN_INCLUSIVE_INCLUSIVE);
+        builder.setSpan(spans[2], 2, 8, Spanned.SPAN_EXCLUSIVE_INCLUSIVE);
+        builder.setSpan(spans[3], 2, 3, Spanned.SPAN_INCLUSIVE_EXCLUSIVE | (1 << Spanned.SPAN_PRIORITY_SHIFT));
+        builder.setSpan(spans[4], 9, 10);
+        // an empty span is kept only if it can grow
+        builder.setSpan(spans[5], 5, 5);
+        builder.setSpan(spans[6], 5, 5, Spanned.SPAN_INCLUSIVE_INCLUSIVE);
+
+        assertSameAsOneByOne();
+    }
+
+    @Test
+    public void span_added_twice_is_moved() {
+        builder.append("0123456789");
+        final Object span = new Object();
+        builder.setSpan(span, 1, 2);
+        builder.setSpan(new Object(), 0, 10);
+        builder.setSpan(span, 4, 6);
+
+        assertSameAsOneByOne();
+        assertEquals(1, builder.spannableStringBuilder().getSpanStart(span));
+    }
+
+    @Test
+    public void no_copy_span_is_kept() {
+        builder.append("0123456789");
+        final Object span = new NoCopySpan.Concrete();
+        builder.setSpan(new Object(), 0, 10);
+        builder.setSpan(span, 4, 6);
+
+        assertSameAsOneByOne();
+        assertEquals(4, builder.spannableStringBuilder().getSpanStart(span));
+    }
+
+    @Test(expected = IndexOutOfBoundsException.class)
+    public void span_out_of_text_throws() {
+        builder.append("0123");
+        builder.setSpan(new Object(), 2, 6);
+        builder.spannableStringBuilder();
+    }
+
+    @Test(expected = RuntimeException.class)
+    public void paragraph_span_inside_a_paragraph_throws() {
+        builder.append("0123");
+        builder.setSpan(new Object(), 1, 4, Spanned.SPAN_PARAGRAPH);
+        builder.spannableStringBuilder();
+    }
+
+    private void assertSameAsOneByOne() {
+        final SpannableStringBuilder expected = new SpannableStringBuilder(builder.toString());
+        final List<SpannableBuilder.Span> added = builder.getSpans(0, builder.length());
+        for (int i = added.size() - 1; i >= 0; i--) {
+            final SpannableBuilder.Span span = added.get(i);
+            expected.setSpan(span.what, span.start, span.end, span.flags);
+        }
+
+        final SpannableStringBuilder actual = builder.spannableStringBuilder();
+        assertEquals(expected.toString(), actual.toString());
+
+        for (int start = 0; start < expected.length(); start++) {
+            for (int end = start; end <= expected.length(); end++) {
+                assertArrayEquals(
+                        expected.getSpans(start, end, Object.class),
+                        actual.getSpans(start, end, Object.class));
+            }
+        }
+        for (Object span : expected.getSpans(0, expected.length(), Object.class)) {
+            assertEquals(expected.getSpanStart(span), actual.getSpanStart(span));
+            assertEquals(expected.getSpanEnd(span), actual.getSpanEnd(span));
+            assertEquals(expected.getSpanFlags(span), actual.getSpanFlags(span));
         }
     }
 
